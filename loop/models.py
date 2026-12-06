@@ -6,7 +6,7 @@ what a run would have cost on a paid tier ("equivalent paid cost").
 
 import os
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, replace
 from datetime import UTC, date, datetime
 from functools import cache
 from pathlib import Path
@@ -63,8 +63,11 @@ def providers() -> dict[str, Provider]:
 
 def variants() -> dict[str, Variant]:
     found = {}
+    settings = {f.name for f in fields(Provider)} - {"name"}
     for name, raw in _config()["variants"].items():
         provider = providers()[raw["provider"]] if "provider" in raw else None
+        if provider is not None:  # a variant may override the model or any setting
+            provider = replace(provider, **{k: v for k, v in raw.items() if k in settings})
         model = raw.get("model") or (provider.model if provider else "none")
         found[name] = Variant(name=name, kind=raw["kind"], model=model, provider=provider)
     return found

@@ -34,10 +34,20 @@ eval_sleep_s = 0
 # --- Variants (what run_agent / run_evals accept) ---------------------------------------
 # kind: raw-api (loop/raw_agent.py), baseline (loop/baseline_agent.py, no model),
 #       claude-code (headless Claude Code CLI; paid, needs ANTHROPIC_API_KEY)
+# A raw-api variant may override the provider's model and any provider setting.
 
-[variants.raw-api-gemini]
+[variants.raw-api-gemini]           # default: gemini-3.5-flash-lite
 kind = "raw-api"
 provider = "gemini"
+
+# Strongest Flash model with a free tier (stable, released 2026-09-02). Its free tier is
+# reported at ~5 requests/minute and ~20/day, so it is throttled harder.
+[variants.raw-api-gemini-flash]
+kind = "raw-api"
+provider = "gemini"
+model = "gemini-3.8-flash"
+min_interval_s = 13
+eval_sleep_s = 60
 
 [variants.raw-ollama]
 kind = "raw-api"

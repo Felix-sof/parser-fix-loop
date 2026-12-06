@@ -129,16 +129,18 @@ def run_tool(workdir: Path, name: str, args: dict) -> str:
 
 
 class Throttle:
-    """Keeps at least `min_interval_s` between calls to one provider, across runs."""
+    """Keeps at least `min_interval_s` between calls to one model, across runs.
+    (Free-tier quotas are per project and model.)"""
 
     _last: dict[str, float] = {}
 
     @classmethod
     def wait(cls, provider: Provider, sleep=time.sleep) -> None:
-        gap = time.monotonic() - cls._last.get(provider.name, -1e9)
+        key = f"{provider.name}:{provider.model}"
+        gap = time.monotonic() - cls._last.get(key, -1e9)
         if gap < provider.min_interval_s:
             sleep(provider.min_interval_s - gap)
-        cls._last[provider.name] = time.monotonic()
+        cls._last[key] = time.monotonic()
 
 
 def backoff_delay(attempt: int, provider: Provider, error: Exception | None = None) -> float:
