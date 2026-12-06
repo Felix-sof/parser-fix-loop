@@ -1,0 +1,27 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets: keys come only from env or GitHub secrets
+.env
+.env.*
+*.pem
+
+# Loop runtime output (CI uploads these as artifacts; fixtures are added on purpose by the harness)
+snapshots/
+failure.json
+run_result.json
+evals/workdirs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

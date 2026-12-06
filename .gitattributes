@@ -1,0 +1,6 @@
+# LF everywhere, so Windows checkouts match CI and diff-guard line counts are stable.
+* text=auto eol=lf
+
+# Fixtures and eval cases must stay byte-exact as fetched: no EOL conversion.
+tests/offline/fixtures/** -text
+evals/cases/** -text

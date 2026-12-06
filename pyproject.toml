@@ -1,0 +1,44 @@
+[project]
+name = "parser-fix-loop"
+version = "0.1.0"
+description = "A self-healing scraper loop: detect a broken parser, let an agent fix it, verify independently, hand off to a human."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2",
+    "selectolax>=1.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["tests/offline/fixtures", "evals/cases", "snapshots"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "B",   # bugbear
+    "UP",  # pyupgrade
+    "SIM", # simplify
+]
+
+[tool.pytest.ini_options]
+# Repo root on sys.path so `parsers`, `loop`, `schemas` import without packaging.
+pythonpath = ["."]
+testpaths = ["tests"]
+# Live canaries hit the network; skipped unless run with `-m live`
+# (a later -m on the command line overrides this one).
+addopts = "-m 'not live' -ra"
+markers = [
+    "live: fetches a real page over the network (run with -m live)",
+]
