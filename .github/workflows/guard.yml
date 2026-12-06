@@ -1,0 +1,29 @@
+# Diff guard on loop PRs: only parsers/*.py and new harness fixtures may change.
+# PRs opened by the loop use GITHUB_TOKEN, which does not trigger pull_request runs,
+# so the handoff job dispatches this workflow on the branch as well.
+name: guard
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diff-guard:
+    if: startsWith(github.head_ref || github.ref_name, 'loop/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Guard the branch diff against main
+        run: uv run python -m loop.guard --base origin/main

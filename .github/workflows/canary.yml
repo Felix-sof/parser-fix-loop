@@ -1,0 +1,245 @@
+# The loop: detect -> fix (agent, read-only) -> handoff (PR or issue) -> ledger.
+# Each job has only the permissions it needs. The agent runs in `fix`, which has a
+# read-only token that is never persisted or passed to the agent process.
+name: canary
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours
+  workflow_dispatch:
+    inputs:
+      force_break_target:
+        description: "Demo: break this target's page on purpose before parsing"
+        type: choice
+        options: ["", hn, gh_trending, pypi]
+        default: ""
+      variant:
+        description: "Agent variant"
+        type: choice
+        options: [claude-code-sonnet, claude-code-haiku, raw-api-sonnet]
+        default: claude-code-sonnet
+
+permissions: {}
+
+concurrency:
+  group: canary
+  cancel-in-progress: false
+
+env:
+  VARIANT: ${{ inputs.variant || 'claude-code-sonnet' }}
+  CLAUDE_CODE_VERSION: "2.1.337"
+
+jobs:
+  detect:
+    # Kill switch: set the repo variable LOOP_ENABLED to anything but 'true' to stop the loop.
+    if: vars.LOOP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # only for the budget-exceeded issue
+    outputs:
+      status: ${{ steps.detect.outputs.status || steps.budget_stop.outputs.status }}
+      broken_target: ${{ steps.detect.outputs.broken_target }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: echo "LOOP_OUT=$RUNNER_TEMP/loop" >> "$GITHUB_ENV" && mkdir -p "$RUNNER_TEMP/loop"
+
+      - name: Load ledger from the ledger branch
+        run: |
+          if git fetch -q --depth=1 origin ledger; then
+            git show FETCH_HEAD:runs/ledger.jsonl > "$LOOP_OUT/ledger.jsonl" || : > "$LOOP_OUT/ledger.jsonl"
+          else
+            : > "$LOOP_OUT/ledger.jsonl"
+          fi
+          wc -l "$LOOP_OUT/ledger.jsonl"
+
+      - name: Budget check
+        id: budget
+        run: >
+          uv run python -m loop.ledger budget
+          --ledger "$LOOP_OUT/ledger.jsonl"
+          --monthly-usd "${{ vars.MONTHLY_BUDGET_USD || '20' }}"
+
+      - name: Budget exceeded -> open issue and stop
+        id: budget_stop
+        if: steps.budget.outputs.over_budget == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPENT: ${{ steps.budget.outputs.month_spent_usd }}
+        run: |
+          gh label create loop-budget-exceeded --color b60205 --force
+          open=$(gh issue list --label loop-budget-exceeded --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh issue create --label loop-budget-exceeded \
+              --title "loop: monthly budget reached (\$$SPENT)" \
+              --body "This month's loop spend is \$$SPENT, at or above MONTHLY_BUDGET_USD. The loop stops before calling any model until next month or until the variable is raised."
+          fi
+          echo '{"status": "budget_exceeded", "results": []}' > "$LOOP_OUT/detect.json"
+          echo "status=budget_exceeded" >> "$GITHUB_OUTPUT"
+
+      - name: Detect (live canaries)
+        id: detect
+        if: steps.budget.outputs.over_budget != 'true'
+        env:
+          FORCE: ${{ inputs.force_break_target }}
+        run: uv run python -m loop.detect --out-dir "$LOOP_OUT" ${FORCE:+--force-break "$FORCE"}
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: detect
+          path: ${{ runner.temp }}/loop
+          include-hidden-files: true
+
+  fix:
+    needs: detect
+    if: needs.detect.outputs.status == 'broken'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false # the agent must not find a token in .git/config
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          activate-environment: true
+      - run: uv sync --locked
+      - run: echo "LOOP_OUT=$RUNNER_TEMP/loop" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v8
+        with:
+          name: detect
+          path: ${{ runner.temp }}/loop
+
+      - name: Prepare case (harness adds the failing fixture)
+        id: prepare
+        run: |
+          uv run python -m loop.prepare_case --out-dir "$LOOP_OUT"
+          fixture=$(jq -r .fixture "$LOOP_OUT/case.json")
+          cp "$fixture" "$LOOP_OUT/fixture.html"
+          git add "$fixture"
+          git -c user.name=loop-harness -c user.email=harness@localhost commit -qm "harness: add failing fixture"
+          echo "prepared=true" >> "$GITHUB_OUTPUT"
+
+      - name: Install Claude Code
+        if: steps.prepare.outputs.prepared == 'true' && startsWith(env.VARIANT, 'claude-code')
+        run: npm install -g --allow-scripts=@anthropic-ai/claude-code "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+
+      - name: Agent (no GitHub token; only ANTHROPIC_API_KEY)
+        if: steps.prepare.outputs.prepared == 'true'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RUN_BUDGET_USD: ${{ vars.RUN_BUDGET_USD || '2' }}
+        run: uv run python -m loop.run_agent --variant "$VARIANT" --out-dir "$LOOP_OUT"
+
+      - name: Capture agent diff, then reset to pristine harness
+        if: steps.prepare.outputs.prepared == 'true'
+        run: |
+          git add -A -N
+          git diff --binary HEAD > "$LOOP_OUT/agent.patch"
+          git reset -q --hard HEAD
+          git clean -ffdxq   # also drops .venv: nothing the agent touched survives
+          uv sync --locked -q
+          git diff --stat HEAD || true
+          wc -l "$LOOP_OUT/agent.patch"
+
+      - name: Diff guard (pristine guard reads the patch as text)
+        if: steps.prepare.outputs.prepared == 'true'
+        run: >
+          uv run python -m loop.guard --patch "$LOOP_OUT/agent.patch"
+          --snapshot "$LOOP_OUT/fixture.html" --json-out "$LOOP_OUT/guard.json" || true
+
+      - name: Independent self-check (pristine tests + agent's parsers/ only)
+        if: steps.prepare.outputs.prepared == 'true'
+        run: |
+          git apply --include='parsers/*.py' "$LOOP_OUT/agent.patch" || echo "agent patch did not apply"
+          uv run python -m loop.selfcheck --out-dir "$LOOP_OUT" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: fix
+          path: |
+            ${{ runner.temp }}/loop
+            !${{ runner.temp }}/loop/snapshots
+            !${{ runner.temp }}/loop/ledger.jsonl
+
+  handoff:
+    needs: [detect, fix]
+    if: always() && needs.detect.outputs.status == 'broken'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the loop/* branch (main is protected)
+      pull-requests: write
+      issues: write
+      actions: write # dispatch ci/guard on the branch (PRs by GITHUB_TOKEN trigger nothing)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: echo "LOOP_OUT=$RUNNER_TEMP/loop" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "{detect,fix}"
+          merge-multiple: true
+          path: ${{ runner.temp }}/loop
+      - name: Open PR (verified) or issue (not verified). Never merges.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run python -m loop.handoff --out-dir "$LOOP_OUT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: handoff
+          path: ${{ runner.temp }}/loop/handoff*
+
+  ledger:
+    needs: [detect, fix, handoff]
+    if: always() && needs.detect.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push to the ledger branch only
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: echo "LOOP_OUT=$RUNNER_TEMP/loop" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+          path: ${{ runner.temp }}/loop
+      - name: Build ledger row
+        run: >
+          uv run python -m loop.ledger record --out-dir "$LOOP_OUT"
+          --ledger "$LOOP_OUT/new_row.jsonl"
+          --run-budget-usd "${{ vars.RUN_BUDGET_USD || '2' }}"
+      - name: Append row to the ledger branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin ledger; then
+            git switch -q -C ledger FETCH_HEAD
+          else
+            git switch -q --orphan ledger
+          fi
+          mkdir -p runs
+          cat "$LOOP_OUT/new_row.jsonl" >> runs/ledger.jsonl
+          git add runs/ledger.jsonl
+          git commit -qm "ledger: run ${GITHUB_RUN_ID}"
+          git push -q origin ledger
