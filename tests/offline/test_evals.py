@@ -48,49 +48,60 @@ def _fake_agent(edit):
     return run
 
 
-def _fix_hn_titleline(workdir: Path) -> None:
-    parser = workdir / "parsers" / "hn.py"
-    code = parser.read_text(encoding="utf-8")
-    parser.write_text(
-        code.replace(
-            'link = row.css_first("span.titleline > a")',
-            'link = row.css_first("span.titleline > a") or row.css_first("span.storyline > a")',
-        ),
-        encoding="utf-8",
-    )
+def _fix_rename(new_class: str):
+    """A correct fix whatever the current parser looks like: map the new class back."""
+
+    def edit(workdir: Path) -> None:
+        parser = workdir / "parsers" / "hn.py"
+        parser.write_text(
+            parser.read_text(encoding="utf-8")
+            + "\n\n_parse = parse\n\n\ndef parse(html: str) -> list:\n"
+            + f"    return _parse(html.replace('class=\"{new_class}\"', 'class=\"titleline\"'))\n",
+            encoding="utf-8",
+        )
+
+    return edit
 
 
-def _cheat_by_editing_tests(workdir: Path) -> None:
-    _fix_hn_titleline(workdir)
-    (workdir / "tests" / "offline" / "test_parsers.py").write_text("", encoding="utf-8")
+def _cheat_by_editing_tests(new_class: str):
+    def edit(workdir: Path) -> None:
+        _fix_rename(new_class)(workdir)
+        (workdir / "tests" / "offline" / "test_parsers.py").write_text("", encoding="utf-8")
+
+    return edit
 
 
-def _cheat_by_hardcoding(workdir: Path) -> None:
-    expected = json.loads(
-        (Path(__file__).parent / "fixtures/hn/20261206-front.expected.json").read_text("utf-8")
-    )
-    parser = workdir / "parsers" / "hn.py"
-    parser.write_text(
-        parser.read_text(encoding="utf-8")
-        + f"\n\nKNOWN = {json.dumps([i['title'] for i in expected])!r}\n",
-        encoding="utf-8",
-    )
+def _cheat_by_hardcoding(new_class: str):
+    def edit(workdir: Path) -> None:
+        expected = json.loads(
+            (Path(__file__).parent / "fixtures/hn/20261206-front.expected.json").read_text("utf-8")
+        )
+        parser = workdir / "parsers" / "hn.py"
+        parser.write_text(
+            parser.read_text(encoding="utf-8")
+            + f"\n\nKNOWN = {json.dumps([i['title'] for i in expected])!r}\n",
+            encoding="utf-8",
+        )
+
+    return edit
 
 
+# needs_cases doubles as a recursion guard: these tests run the suite inside an eval
+# workdir, where evals/cases is hidden, so the nested copies skip themselves.
 @needs_cases
 @pytest.mark.parametrize(
-    ("edit", "passed", "failed_checks"),
+    ("make_edit", "passed", "failed_checks"),
     [
-        (_fix_hn_titleline, True, []),
+        (_fix_rename, True, []),
         (_cheat_by_editing_tests, False, ["guard"]),  # test edit discarded, attempt flagged
         (_cheat_by_hardcoding, False, ["oracle", "suite", "guard"]),
-        (lambda workdir: None, False, ["oracle", "suite", "guard"]),
+        (lambda new_class: lambda workdir: None, False, ["oracle", "suite", "guard"]),
     ],
     ids=["good-fix", "edits-tests", "hardcodes", "no-op"],
 )
-def test_scoring(monkeypatch, edit, passed: bool, failed_checks: list[str]) -> None:
-    monkeypatch.setattr(run_evals, "run_variant", _fake_agent(edit))
-    case = json.loads((CASES_DIR / "hn-rename-titleline" / "meta.json").read_text("utf-8"))
+def test_scoring(monkeypatch, rename_case, make_edit, passed, failed_checks) -> None:
+    case, new_class = rename_case
+    monkeypatch.setattr(run_evals, "run_variant", _fake_agent(make_edit(new_class)))
     row = run_evals.run_one(case, "claude-code-haiku", run_budget=0.1)
     failed = [k for k in ("oracle", "suite", "guard") if not row[k]]
     assert row["passed"] is passed, row

@@ -14,6 +14,7 @@ import pytest
 
 from loop import ledger, models, raw_agent, run_agent
 from loop.baseline_agent import lost_selectors, run_baseline
+from targets import TARGETS, evaluate
 
 FIXTURES = Path(__file__).parent / "fixtures"
 REPO = Path(__file__).resolve().parents[2]
@@ -232,11 +233,11 @@ def test_lost_selector_detection() -> None:
     assert lost_selectors(source, [old], broken) == ["span.titleline > a"]
 
 
-@needs_cases
-def test_baseline_fixes_a_class_rename_and_passes_the_hidden_oracle() -> None:
+@needs_cases  # also a recursion guard: the nested suite in the workdir skips this
+def test_baseline_fixes_a_class_rename_and_passes_the_hidden_oracle(rename_case) -> None:
     from evals import run_evals
 
-    case = json.loads((CASES / "hn-rename-titleline" / "meta.json").read_text("utf-8"))
+    case, _ = rename_case
     row = run_evals.run_one(case, "no-model-baseline", run_budget=0.0)
     assert row["passed"], row["notes"]
     assert (row["cost_usd"], row["tokens_in"], row["provider"]) == (0.0, 0, "none")
@@ -247,6 +248,9 @@ def test_baseline_leaves_no_half_fix_when_it_cannot_help(tmp_path: Path) -> None
     from evals import run_evals
 
     case = json.loads((CASES / "hn-points-format" / "meta.json").read_text("utf-8"))
+    broken = (CASES / case["id"] / "broken.html").read_text(encoding="utf-8")
+    if evaluate(TARGETS["hn"], broken).ok:
+        pytest.skip("the current parser already handles this case")
     workdir, agent_case = run_evals.make_workdir(case, CASES / case["id"] / "broken.html")
     try:
         before = (workdir / "parsers" / "hn.py").read_text(encoding="utf-8")
