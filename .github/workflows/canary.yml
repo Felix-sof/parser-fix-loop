@@ -16,8 +16,9 @@ on:
       variant:
         description: "Agent variant"
         type: choice
-        options: [claude-code-sonnet, claude-code-haiku, raw-api-sonnet]
-        default: claude-code-sonnet
+        # raw-ollama is not offered: it is local-only and refuses to run in CI.
+        options: [raw-api-gemini, no-model-baseline, claude-code-sonnet, claude-code-haiku]
+        default: raw-api-gemini
 
 permissions: {}
 
@@ -26,7 +27,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VARIANT: ${{ inputs.variant || 'claude-code-sonnet' }}
+  # Default is the Gemini free tier ($0). Scheduled runs can be switched with vars.LOOP_VARIANT.
+  VARIANT: ${{ inputs.variant || vars.LOOP_VARIANT || 'raw-api-gemini' }}
   CLAUDE_CODE_VERSION: "2.1.337"
 
 jobs:
@@ -65,7 +67,8 @@ jobs:
         run: >
           uv run python -m loop.ledger budget
           --ledger "$LOOP_OUT/ledger.jsonl"
-          --monthly-usd "${{ vars.MONTHLY_BUDGET_USD || '20' }}"
+          --monthly-usd "${{ vars.MONTHLY_BUDGET_USD || '0' }}"
+          --variant "$VARIANT"
 
       - name: Budget exceeded -> open issue and stop
         id: budget_stop
@@ -79,7 +82,7 @@ jobs:
           if [ "$open" = "0" ]; then
             gh issue create --label loop-budget-exceeded \
               --title "loop: monthly budget reached (\$$SPENT)" \
-              --body "This month's loop spend is \$$SPENT, at or above MONTHLY_BUDGET_USD. The loop stops before calling any model until next month or until the variable is raised."
+              --body "This month's loop spend is \$$SPENT, at or above MONTHLY_BUDGET_USD, and the variant $VARIANT is paid. The loop stops before calling any model until next month, until the variable is raised, or until a free variant is selected."
           fi
           echo '{"status": "budget_exceeded", "results": []}' > "$LOOP_OUT/detect.json"
           echo "status=budget_exceeded" >> "$GITHUB_OUTPUT"
@@ -134,12 +137,15 @@ jobs:
         if: steps.prepare.outputs.prepared == 'true' && startsWith(env.VARIANT, 'claude-code')
         run: npm install -g --allow-scripts=@anthropic-ai/claude-code "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
 
-      - name: Agent (no GitHub token; only ANTHROPIC_API_KEY)
+      - name: Agent (no GitHub token; only the model provider's key)
         if: steps.prepare.outputs.prepared == 'true'
         continue-on-error: true
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          RUN_BUDGET_USD: ${{ vars.RUN_BUDGET_USD || '2' }}
+          # Only the key the variant needs. A claude-code variant without a key or with a
+          # $0 budget is recorded as skipped and ends in an issue, never in a paid call.
+          GEMINI_API_KEY: ${{ env.VARIANT == 'raw-api-gemini' && secrets.GEMINI_API_KEY || '' }}
+          ANTHROPIC_API_KEY: ${{ startsWith(env.VARIANT, 'claude-code') && secrets.ANTHROPIC_API_KEY || '' }}
+          RUN_BUDGET_USD: ${{ vars.RUN_BUDGET_USD || '0' }}
         run: uv run python -m loop.run_agent --variant "$VARIANT" --out-dir "$LOOP_OUT"
 
       - name: Capture agent diff, then reset to pristine harness
@@ -228,7 +234,7 @@ jobs:
         run: >
           uv run python -m loop.ledger record --out-dir "$LOOP_OUT"
           --ledger "$LOOP_OUT/new_row.jsonl"
-          --run-budget-usd "${{ vars.RUN_BUDGET_USD || '2' }}"
+          --run-budget-usd "${{ vars.RUN_BUDGET_USD || '0' }}"
       - name: Append row to the ledger branch
         run: |
           git config user.name "github-actions[bot]"

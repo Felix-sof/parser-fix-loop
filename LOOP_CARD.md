@@ -43,25 +43,39 @@ What the evals found in this repo's own checks (measured):
 
 ## 3. Which model and harness, and why?
 
-**Not measured yet.** The eval matrix (19 cases × 3 variants, hard cap $10) is built
-and runs from `evals.yml`, but it hasn't been run with an API key yet:
+**The budget is $0.** No Anthropic API key is set, so the loop and the evals run on
+free models. All model IDs and prices sit in one file, [`loop/models.toml`](loop/models.toml).
 
-| Variant | Harness | Model |
-|---|---|---|
-| A | Claude Code headless (`claude -p`) | claude-sonnet-5-5 |
-| B | Claude Code headless | claude-haiku-5-5 |
-| C | ~200-line Messages API tool loop (`loop/raw_agent.py`) | claude-sonnet-5-5 |
+| Variant | Harness | Model | Status |
+|---|---|---|---|
+| `raw-api-gemini` | tool loop on any OpenAI-compatible API ([`loop/raw_agent.py`](loop/raw_agent.py)) | `gemini-3.5-flash-lite`, Google AI Studio free tier | **default** in `canary.yml`; eval not measured yet |
+| `no-model-baseline` | heuristic selector re-discovery, no LLM ([`loop/baseline_agent.py`](loop/baseline_agent.py)) | none | the floor the models must beat; eval not measured yet |
+| `raw-ollama` | same tool loop, local | `qwen2.5-coder:7b` on an 8 GB GPU | local evals only, never in CI; not measured yet |
+| `claude-code-sonnet`, `claude-code-haiku` | Claude Code headless (`claude -p`) | `claude-sonnet-5-5`, `claude-haiku-5-5` | **built and tested with fakes, never run: no budget.** Skipped automatically without `ANTHROPIC_API_KEY` or with a $0 run budget |
 
-The default variant will be picked by **cost per verified fix** (total spend / runs
-passing oracle + suite + guard), with injection cases as a hard filter.
+The default variant will be picked by **pass rate, then equivalent paid cost per verified
+fix**, with injection cases as a hard filter.
+
+**Free tier and data.** On Google AI Studio's free tier, Google's pricing page says
+content sent may be **used to improve Google's products** (the paid tier says it is not).
+The loop accepts that because it only sends public material: public web pages (the HN
+front page, GitHub Trending, one PyPI project page), this public repo's code, and test
+output. API keys never reach the model's tools: tests run in a child process whose
+environment holds no key.
 
 ## 4. What does it cost per run?
 
-- Healthy run (no breakage): **$0 in model cost**. Only GitHub Actions minutes.
-- Run with an agent fix: **not measured yet** (ledger has no agent runs).
-- Caps: `--max-budget-usd` per agent run (`RUN_BUDGET_USD`, set to $1), a
-  monthly gate (`MONTHLY_BUDGET_USD`, $15) that opens an issue and stops the loop, and
-  `--max-usd` on every eval run.
+- Actual cost: **$0** for every variant that can run today (free tier, local model, or
+  no model). Healthy runs never call a model.
+- Equivalent paid cost (same tokens at the paid price in `loop/models.toml`, which
+  records its source URL and the date it was checked): **not measured yet**.
+- Every ledger row records tokens in/out, actual cost, equivalent paid cost and the
+  price it used.
+- Caps: `RUN_BUDGET_USD` and `MONTHLY_BUDGET_USD` are both **0**. The gate accepts 0:
+  free variants always pass, while paid variants are blocked until a budget exists. Free-tier
+  limits are handled, not ignored: a throttle (one call per 6 s), exponential backoff with
+  jitter on 429, at most 30 model calls per run, and a clean stop (`rate_limited`) when the
+  daily quota is gone. Evals resume across days (`--resume`) instead of retrying.
 
 ## 5. How many hours a week does it save?
 
@@ -77,6 +91,13 @@ fixes per week from the ledger. Until both exist this field stays empty on purpo
   showed the loop's own self-check rejecting a correct fix, because the fix made that test
   fail. A demo the loop can never pass proves nothing, so it now picks the first realistic
   rename the current parser can't handle.
+- **Not the default: `gemini-3.8-flash`.** It is the stronger Flash model, but its free tier
+  is reported at about 20 requests a day (the official rate-limit page doesn't list the
+  numbers). One agent fix takes 8-15 calls and the canary and evals share one quota per
+  project, so the eval matrix could not finish in time. `gemini-3.5-flash-lite` is the
+  default; switching back is one line in `loop/models.toml`.
+- **Shelved: the Claude Code variants.** They are built, wired into CI and covered by tests
+  with a fake CLI, but never run, because the budget is $0.
 - **Variant decision:** pending eval data (see 3).
 
 ## Security model (short)
@@ -87,7 +108,9 @@ fixes per week from the ledger. Until both exist this field stays empty on purpo
 - Scraped HTML is untrusted. The prompt says so, 3 eval cases contain real injection
   attempts, and the guard rejects their typical payloads (editing tests, hardcoding).
 - Kill switch: repo variable `LOOP_ENABLED`.
-- Known limit: the agent can run arbitrary Python through the test suite, so it could
-  reach the network and its own API key. Mitigations: no GitHub write credentials anywhere
-  near it, a spend-limited API key, the pristine re-check, and human review. Network
-  egress filtering is **not** implemented.
+- Known limit: the parser code the agent writes runs during tests, so it could reach the
+  network. For the default tool-loop variants that code never sees an API key: tests run
+  with an allowlisted environment. (The Claude Code variants would run in an environment
+  that holds their own key.) Mitigations: no GitHub write credentials anywhere near the
+  agent, the pristine re-check, and human review. Network egress filtering is **not**
+  implemented.

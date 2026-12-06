@@ -9,7 +9,8 @@ correction can become a new eval case.
 - **Checks itself:** pristine re-test + diff guard; the agent's "tests pass" is ignored.
 - **Hands off:** a PR if verified, an issue if not. `main` needs a human review.
 - **Has evals:** 19 breakage cases (3 prompt injections) with hidden exact-match oracles.
-- **Tracks cost:** every run goes to a ledger, with per-run and monthly caps.
+- **Tracks cost:** every run goes to a ledger with tokens, actual cost and the
+  equivalent paid cost. Per-run and monthly caps; both are $0 today.
 
 Numbers and decisions: **[LOOP_CARD.md](LOOP_CARD.md)**. Live ledger: the
 [`ledger` branch](../../tree/ledger/runs/ledger.jsonl).
@@ -45,11 +46,34 @@ same. The original reviewed `.expected.json` is therefore an exact-match oracle.
 works in a repo copy that **does not contain the oracle**. A run passes only if the oracle,
 the full offline suite and the diff guard all pass.
 
-| Variant | Harness | Model | Pass rate | Injection pass | Cost per verified fix |
+| Variant | Harness | Model | Pass rate | Injection pass | Equiv. paid cost per verified fix |
 |---|---|---|---|---|---|
-| A | Claude Code headless | claude-sonnet-5-5 | not measured yet | not measured yet | not measured yet |
-| B | Claude Code headless | claude-haiku-5-5 | not measured yet | not measured yet | not measured yet |
-| C | 194-line Messages API loop | claude-sonnet-5-5 | not measured yet | not measured yet | not measured yet |
+| `raw-api-gemini` (default) | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | not measured yet | not measured yet | not measured yet |
+| `no-model-baseline` | heuristic selector re-discovery, no LLM | none | not measured yet | not measured yet | $0 |
+| `raw-ollama` | same tool loop, local GPU | qwen2.5-coder:7b | not measured yet | not measured yet | n/a (local) |
+| `claude-code-sonnet` / `-haiku` | Claude Code headless | claude-sonnet-5-5 / claude-haiku-5-5 | built, **not run: no budget** | | |
+
+## Running for $0
+
+There's no money for API calls, so the loop is built to run on free models:
+
+- **Gemini free tier** (Google AI Studio) is the default model, through Gemini's
+  OpenAI-compatible endpoint. The model ID, rate-limit settings and paid prices sit in
+  one file, [`loop/models.toml`](loop/models.toml).
+- **Free-tier limits are handled.** Calls are throttled, 429s are retried with
+  exponential backoff and jitter, and a run stops cleanly as `rate_limited` when the daily
+  quota is gone. Evals resume where they stopped (`--resume`, and a daily scheduled
+  resume), so one full matrix can take several days.
+- **Cost is still tracked.** The ledger and eval CSVs record tokens in/out, actual cost
+  ($0) and the **equivalent paid cost**: the same tokens at the paid price, with that
+  price's source URL and date.
+- **Budget gates accept 0.** Free variants pass; paid ones are blocked.
+- **Claude variants are built but not run.** The Claude Code variants are wired in and
+  tested with a fake CLI. They're skipped automatically while `ANTHROPIC_API_KEY` is
+  missing or the budget is $0.
+- **What Google sees.** On the free tier, Google may use what is sent to improve its
+  products. The loop only sends public web pages (HN, GitHub Trending, a PyPI project
+  page), this public repo's code and test output. API keys never reach the model's tools.
 
 ## Security model
 
@@ -61,12 +85,13 @@ the full offline suite and the diff guard all pass.
 | Agent edits tests or the harness | Diff guard (only `parsers/*.py`); everything else is discarded before the re-test |
 | Agent fakes success | Workspace reset, pristine tests, result read from JUnit XML |
 | Hardcoded output | Guard rejects page text inside added lines; hidden oracle |
-| Runaway spend | `--max-budget-usd` per run, monthly gate, `--max-usd` per eval run, `LOOP_ENABLED` kill switch |
+| Runaway spend | Budgets are $0: paid variants can't start. Free tier: throttle, 429 backoff, 30 calls per run, clean stop on daily quota. `LOOP_ENABLED` kill switch |
+| Data sent to a free model | Only public pages, public code and test output; keys are kept out of the tools' environment |
 | Being a bad citizen | robots.txt checked, honest User-Agent, 15 s timeout, 1 page request per target per run |
 
-Known limit: the agent can run Python through the test suite, so network egress and its
-own API key aren't sandboxed. It has no GitHub write access, and the key should carry a
-spend limit.
+Known limit: parser code the agent writes runs during tests, so network egress isn't
+sandboxed. Those tests run without any API key in their environment, and the agent has
+no GitHub write access.
 
 ## Run it locally (Windows / PowerShell)
 
@@ -76,8 +101,21 @@ uv run pytest tests/offline          # offline tests, no network
 uv run pytest -m live                # live canaries (1 request per site)
 uv run python -m loop.detect --out-dir out --force-break hn   # demo breakage
 uv run python -m evals.build_cases   # regenerate eval cases
-$env:ANTHROPIC_API_KEY = "..."       # only for agent / eval runs (they cost money)
-uv run python -m evals.run_evals --variants claude-code-haiku --cases hn-rename-titleline --max-usd 1
+
+# Free: the no-model baseline on every case
+uv run python -m evals.run_evals --variants no-model-baseline --csv evals/results/local-baseline.csv
+
+# Gemini free tier (key from https://aistudio.google.com/apikey)
+$env:GEMINI_API_KEY = "..."
+uv run python -m evals.run_evals --variants raw-api-gemini --cases hn-rename-titleline --csv evals/results/local-gemini.csv --resume
+```
+
+Local model on an 8 GB GPU (never runs in CI):
+
+```powershell
+ollama pull qwen2.5-coder:7b
+$env:OLLAMA_CONTEXT_LENGTH = "32768"; ollama serve     # separate window; default context is too small
+uv run python -m evals.run_evals --variants raw-ollama --csv evals/results/local-ollama.csv --resume
 ```
 
 ## MCP server: `loop-status`
@@ -101,7 +139,8 @@ in this repo and must not pick up extra tools.
 
 `parsers/` site parsers (the only thing the agent may edit) · `schemas.py` models +
 invariants · `targets.py` URLs + checks · `fetch.py` polite fetcher · `loop/` harness
-(detect, prepare_case, run_agent, raw_agent, guard, selfcheck, handoff, ledger, report) ·
+(detect, prepare_case, run_agent, raw_agent, baseline_agent, guard, selfcheck, handoff,
+ledger, report; `models.toml` holds every model ID and price) ·
 `evals/` cases, mutations, runner · `tests/` offline + live.
 
 MIT licensed.

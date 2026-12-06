@@ -1,29 +1,45 @@
 # Eval matrix: every case x variant, scored against hidden oracles.
-# Variants run as parallel jobs; the total budget (max_usd) is split evenly between them,
-# so the sum of all jobs can never exceed it.
+# Free tier: one matrix can take several days of daily quota. Results live on the
+# `eval-results` branch; every run resumes from there (--resume skips finished pairs).
+# The run job is read-only; only the persist job (which runs no agent code) can push.
 name: evals
 
 on:
   workflow_dispatch:
     inputs:
       variants:
-        description: "Comma-separated variants"
-        default: "claude-code-sonnet,claude-code-haiku,raw-api-sonnet"
+        description: "Comma-separated variants (claude-code-* need ANTHROPIC_API_KEY and max_usd > 0)"
+        default: "raw-api-gemini,no-model-baseline"
       cases:
         description: "Comma-separated case ids (empty = all)"
         default: ""
+      matrix_name:
+        description: "Result set to resume (CSV name on the eval-results branch)"
+        default: "matrix"
       max_usd:
-        description: "Hard budget for the whole run, USD"
-        default: "10"
+        description: "Hard budget for paid variants, USD (free variants ignore it)"
+        default: "0"
       run_budget_usd:
-        description: "Per-run cap, USD"
-        default: "0.75"
+        description: "Per-run cap for paid variants, USD"
+        default: "0"
+  schedule:
+    - cron: "41 9 * * *" # daily, after the free-tier quota resets (midnight Pacific)
 
 permissions:
   contents: read
 
+concurrency:
+  group: evals
+  cancel-in-progress: false
+
+env:
+  VARIANTS: ${{ inputs.variants || 'raw-api-gemini,no-model-baseline' }}
+  MATRIX_NAME: ${{ inputs.matrix_name || 'matrix' }}
+
 jobs:
   plan:
+    # Scheduled resumes only when the repo variable EVALS_ENABLED is 'true'.
+    if: github.event_name == 'workflow_dispatch' || vars.EVALS_ENABLED == 'true'
     runs-on: ubuntu-latest
     outputs:
       variants: ${{ steps.plan.outputs.variants }}
@@ -31,8 +47,7 @@ jobs:
     steps:
       - id: plan
         env:
-          VARIANTS: ${{ inputs.variants }}
-          MAX_USD: ${{ inputs.max_usd }}
+          MAX_USD: ${{ inputs.max_usd || '0' }}
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json, os
@@ -44,7 +59,7 @@ jobs:
   run:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
@@ -58,34 +73,46 @@ jobs:
           python-version: "3.12"
           activate-environment: true
       - run: uv sync --locked
+      - name: Load earlier results (public branch, read-only fetch)
+        run: |
+          csv="evals/results/${MATRIX_NAME}-${{ matrix.variant }}.csv"
+          echo "CSV=$csv" >> "$GITHUB_ENV"
+          mkdir -p evals/results
+          if git fetch -q --depth=1 origin eval-results; then
+            git show "FETCH_HEAD:$csv" > "$csv" 2>/dev/null || rm -f "$csv"
+          fi
+          if [ -f "$csv" ]; then wc -l "$csv"; else echo "no earlier results"; fi
       - name: Install Claude Code
         if: startsWith(matrix.variant, 'claude-code')
         run: npm install -g --allow-scripts=@anthropic-ai/claude-code "@anthropic-ai/claude-code@2.1.337"
-      - name: Run evals
+      - name: Run evals (resumes; stops cleanly when the daily quota is gone)
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ matrix.variant == 'raw-api-gemini' && secrets.GEMINI_API_KEY || '' }}
+          ANTHROPIC_API_KEY: ${{ startsWith(matrix.variant, 'claude-code') && secrets.ANTHROPIC_API_KEY || '' }}
           CASES: ${{ inputs.cases }}
         run: >
           uv run python -m evals.run_evals
           --variants "${{ matrix.variant }}"
           --cases "$CASES"
           --max-usd "${{ needs.plan.outputs.per_variant_usd }}"
-          --run-budget-usd "${{ inputs.run_budget_usd }}"
-          --csv "evals/results/${{ github.run_id }}-${{ matrix.variant }}.csv"
+          --run-budget-usd "${{ inputs.run_budget_usd || '0' }}"
+          --csv "$CSV" --resume
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: evals-${{ matrix.variant }}
           path: evals/results/
+          if-no-files-found: ignore
 
-  summarize:
+  persist:
     needs: run
-    if: always()
+    if: always() && needs.run.result != 'skipped'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push to the eval-results branch only
     steps:
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.12"
@@ -94,11 +121,26 @@ jobs:
         with:
           pattern: evals-*
           merge-multiple: true
-          path: evals/results/
-      - run: |
-          uv run python -m evals.run_evals --summarize evals/results/*.csv \
-            --out "evals/results/${{ github.run_id }}.md" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: evals-summary
-          path: evals/results/
+          path: ${{ runner.temp }}/results
+      - name: Summarize
+        run: |
+          shopt -s nullglob
+          files=("$RUNNER_TEMP"/results/"$MATRIX_NAME"-*.csv)
+          if [ ${#files[@]} -eq 0 ]; then echo "no results"; exit 0; fi
+          uv run python -m evals.run_evals --summarize "${files[@]}" \
+            --out "$RUNNER_TEMP/results/$MATRIX_NAME.md" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit results to the eval-results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin eval-results; then
+            git switch -q -C eval-results FETCH_HEAD
+          else
+            git switch -q --orphan eval-results
+          fi
+          mkdir -p evals/results
+          cp "$RUNNER_TEMP"/results/"$MATRIX_NAME"* evals/results/ 2>/dev/null || true
+          git add evals/results
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -qm "evals: run ${GITHUB_RUN_ID} (${MATRIX_NAME})"
+          git push -q origin eval-results
