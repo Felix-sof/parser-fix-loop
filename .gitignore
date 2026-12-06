@@ -25,3 +25,7 @@ evals/workdirs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Ruby
+ruby/vendor/
+ruby/.bundle/

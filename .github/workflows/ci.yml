@@ -37,3 +37,21 @@ jobs:
 
       - name: Offline tests
         run: uv run pytest tests/offline
+
+  ruby:
+    # Ruby port of the HN parser, checked against the same fixtures and oracles.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ruby
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1.348.0
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: ruby
+      - run: bundle exec rspec
