@@ -112,6 +112,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "httpx" },
+    { name = "packaging" },
     { name = "pydantic" },
     { name = "selectolax" },
 ]
@@ -125,6 +126,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.29.0" },
+    { name = "packaging", specifier = ">=26.4" },
     { name = "pydantic", specifier = ">=2" },
     { name = "selectolax", specifier = ">=1.0.2" },
 ]

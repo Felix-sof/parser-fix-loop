@@ -6,6 +6,7 @@ license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.29.0",
+    "packaging>=26.4",
     "pydantic>=2",
     "selectolax>=1.0.2",
 ]
@@ -38,7 +39,7 @@ pythonpath = ["."]
 testpaths = ["tests"]
 # Live canaries hit the network; skipped unless run with `-m live`
 # (a later -m on the command line overrides this one).
-addopts = "-m 'not live' -ra"
+addopts = "-m 'not live' -ra --import-mode=importlib"
 markers = [
     "live: fetches a real page over the network (run with -m live)",
 ]
