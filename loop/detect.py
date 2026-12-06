@@ -37,10 +37,8 @@ def _forced(target: Target, snapshot_dir: Path) -> CanaryResult:
         newest = sorted((FIXTURE_DIR / target.name).glob("*.expected.json"))[-1]
         source = newest.with_name(newest.name.replace(".expected.json", ".html")).as_posix()
         html = Path(source).read_text(encoding="utf-8")
-    mutation, broken = demo_break(target.name, html)
+    mutation, broken = demo_break(target.name, html, lambda h: not evaluate(target, h).ok)
     verdict = evaluate(target, broken)
-    if verdict.ok:
-        raise SystemExit(f"forced mutation {mutation} did not break {target.name}")
     path = snapshot_dir / target.name / f"{now:%Y%m%dT%H%M%SZ}-forced.html"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(broken, encoding="utf-8", newline="")

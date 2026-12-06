@@ -8,7 +8,7 @@ from selectolax.lexbor import LexborHTMLParser
 
 from evals.mutate import demo_break, rename_class
 from loop import handoff, ledger, run_agent, selfcheck
-from targets import TARGETS, evaluate
+from targets import TARGETS
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -96,12 +96,20 @@ def _visible_text(html: str) -> str:
 
 
 @pytest.mark.parametrize("target", sorted(TARGETS))
-def test_demo_break_breaks_parser_but_keeps_data(target: str) -> None:
+def test_demo_break_keeps_visible_data(target: str) -> None:
     html = next((FIXTURES / target).glob("*.html")).read_text(encoding="utf-8")
-    name, broken = demo_break(target, html)
+    name, broken = demo_break(target, html, breaks=lambda h: True)
     assert name.startswith("rename_class:")
-    assert not evaluate(TARGETS[target], broken).ok
+    assert broken != html
     assert _visible_text(broken) == _visible_text(html)
+
+
+def test_demo_break_skips_renames_the_parser_already_handles() -> None:
+    html = (FIXTURES / "hn" / "20261206-front.html").read_text(encoding="utf-8")
+    name, _ = demo_break("hn", html, breaks=lambda h: 'class="storyline"' not in h)
+    assert name == "rename_class:titleline->story-title"
+    with pytest.raises(ValueError, match="already handles"):
+        demo_break("hn", html, breaks=lambda h: False)
 
 
 def test_rename_class_refuses_noop() -> None:
