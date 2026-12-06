@@ -79,6 +79,23 @@ $env:ANTHROPIC_API_KEY = "..."       # only for agent / eval runs (they cost mon
 uv run python -m evals.run_evals --variants claude-code-haiku --cases hn-rename-titleline --max-usd 1
 ```
 
+## MCP server: `loop-status`
+
+A read-only MCP server ([mcp_server/loop_status.py](mcp_server/loop_status.py), official
+Python MCP SDK) lets Claude answer questions like "did the loop open anything this week?"
+or "how much budget is left?". Tools: `get_recent_runs`, `get_eval_results`,
+`get_budget_status`. It reads the `ledger` branch (or `$LOOP_LEDGER`) and `evals/results/`.
+
+Add it to Claude Code (user scope, so the CI agent never sees it):
+
+```powershell
+claude mcp add loop-status -- uv --directory C:\dev\parser-fix-loop run python -m mcp_server.loop_status
+claude mcp list   # loop-status should show as connected
+```
+
+There's deliberately no project-level `.mcp.json`. The loop's agent also runs Claude Code
+in this repo and must not pick up extra tools.
+
 ## Layout
 
 `parsers/` site parsers (the only thing the agent may edit) · `schemas.py` models +
