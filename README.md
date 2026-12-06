@@ -1,4 +1,4 @@
-﻿# parser-fix-loop
+# parser-fix-loop
 
 A scraper parser breaks. This loop notices, gets a headless coding agent to fix it,
 **checks the fix itself**, and opens a PR for a human. It never merges. Every human
@@ -98,9 +98,9 @@ in this repo and must not pick up extra tools.
 
 ## Layout
 
-`parsers/` site parsers (the only thing the agent may edit) Â· `schemas.py` models +
-invariants Â· `targets.py` URLs + checks Â· `fetch.py` polite fetcher Â· `loop/` harness
-(detect, prepare_case, run_agent, raw_agent, guard, selfcheck, handoff, ledger, report) Â·
-`evals/` cases, mutations, runner Â· `tests/` offline + live.
+`parsers/` site parsers (the only thing the agent may edit) · `schemas.py` models +
+invariants · `targets.py` URLs + checks · `fetch.py` polite fetcher · `loop/` harness
+(detect, prepare_case, run_agent, raw_agent, guard, selfcheck, handoff, ledger, report) ·
+`evals/` cases, mutations, runner · `tests/` offline + live.
 
 MIT licensed.
