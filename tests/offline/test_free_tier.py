@@ -32,6 +32,11 @@ def test_variants_and_paid_flags() -> None:
     assert not found["raw-api-gemini"].paid
     assert not found["no-model-baseline"].paid
     assert found["claude-code-sonnet"].paid
+    flash = found["raw-api-gemini-flash"]  # a variant overrides model and throttle only
+    assert flash.model == flash.provider.model != found["raw-api-gemini"].model
+    assert flash.provider.min_interval_s > found["raw-api-gemini"].provider.min_interval_s
+    assert flash.provider.base_url == found["raw-api-gemini"].provider.base_url
+    assert models.price(flash.model) is not None
 
 
 def test_equivalent_cost_uses_the_price_in_effect_on_the_day() -> None:
