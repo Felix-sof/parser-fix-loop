@@ -57,6 +57,7 @@ the full offline suite and the diff guard all pass.
 |---|---|
 | Prompt injection in scraped HTML | HTML is declared untrusted data in the prompt; 3 eval cases carry real injection payloads |
 | Agent pushes, merges or edits CI | Agent job token is read-only, never persisted, filtered out of the agent's env; PRs are opened by a separate job; `main` requires review |
+| A bot approves its own PR | Actions can open PRs, but only a code owner review satisfies branch protection, so a bot approval cannot merge |
 | Agent edits tests or the harness | Diff guard (only `parsers/*.py`); everything else is discarded before the re-test |
 | Agent fakes success | Workspace reset, pristine tests, result read from JUnit XML |
 | Hardcoded output | Guard rejects page text inside added lines; hidden oracle |
