@@ -1,0 +1,9 @@
+{
+  "id": "hn-rename-athing",
+  "target": "hn",
+  "mutation": "class renamed",
+  "difficulty": "easy",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261205-day.html",
+  "baseline_breaks": "invariant"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "hn-rename-titleline",
+  "target": "hn",
+  "mutation": "class renamed",
+  "difficulty": "easy",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261206-front.html",
+  "baseline_breaks": "crash"
+}

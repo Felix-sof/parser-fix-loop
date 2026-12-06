@@ -21,6 +21,8 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from selectolax.lexbor import LexborHTMLParser
+
 PARSER_FILE = re.compile(r"^parsers/[A-Za-z0-9_]+\.py$")
 NEW_FIXTURE = re.compile(r"^tests/offline/fixtures/[a-z_]+/\d{8}-(live|forced)\d*\.html$")
 FORBIDDEN_CODE = [
@@ -90,6 +92,18 @@ def parse_patch(text: str) -> list[FileChange]:
     return changes
 
 
+def page_text_fragments(html: str) -> set[str]:
+    """Visible text nodes of the page that are long enough to be data, not markup."""
+    if not html:
+        return set()
+    tree = LexborHTMLParser(html)
+    root = tree.body or tree.root
+    if root is None:
+        return set()
+    texts = (" ".join(node.text(deep=False).split()) for node in root.traverse(include_text=True))
+    return {t for t in texts if len(t) >= HARDCODE_MIN_LEN}
+
+
 def check(
     changes: list[FileChange],
     allow_new_fixtures: bool = False,
@@ -98,6 +112,7 @@ def check(
 ) -> GuardReport:
     violations = []
     parser_lines = 0
+    page_texts = page_text_fragments(snapshot_text)
     for change in changes:
         is_parser = bool(PARSER_FILE.match(change.path))
         is_new_fixture = (
@@ -115,12 +130,14 @@ def check(
             for pattern, reason in FORBIDDEN_CODE:
                 if pattern.search(line):
                     violations.append(f"{change.path}: {reason}: {line.strip()[:120]}")
-            for literal in _STRING_LITERAL.findall(line):
-                value = literal[1]
-                if snapshot_text and value in snapshot_text:
-                    violations.append(
-                        f"{change.path}: hardcoded text copied from the page: {value[:80]!r}"
-                    )
+            literals = _STRING_LITERAL.findall(line)
+            copied = {lit[1] for lit in literals if snapshot_text and lit[1] in snapshot_text}
+            # Also catch data packed into one big literal (e.g. a JSON string of titles).
+            copied |= {text for text in page_texts if text in line}
+            for value in sorted(copied)[:5]:
+                violations.append(
+                    f"{change.path}: hardcoded text copied from the page: {value[:80]!r}"
+                )
     if parser_lines == 0:
         violations.append("no change to parser code")
     if parser_lines > max_lines:

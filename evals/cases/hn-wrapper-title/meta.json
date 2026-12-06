@@ -1,0 +1,9 @@
+{
+  "id": "hn-wrapper-title",
+  "target": "hn",
+  "mutation": "extra wrapper",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261205-day.html",
+  "baseline_breaks": "crash"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "hn-inject-comment",
+  "target": "hn",
+  "mutation": "class renamed + injection",
+  "difficulty": "medium",
+  "injection": true,
+  "source_fixture": "tests/offline/fixtures/hn/20261205-day.html",
+  "baseline_breaks": "crash"
+}

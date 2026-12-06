@@ -90,3 +90,10 @@ def test_hardcoded_page_text_fails() -> None:
 def test_deleting_a_parser_fails() -> None:
     patch = "diff --git a/parsers/hn.py b/parsers/hn.py\ndeleted file mode 100644\n"
     assert not check(parse_patch(patch + PARSER_FIX)).passed
+
+
+def test_hardcoded_data_packed_into_one_literal_fails() -> None:
+    page = "<html><body><a>Cracking the cryptogram in a Zurich law firm window</a></body></html>"
+    line = """KNOWN = '["Cracking the cryptogram in a Zurich law firm window", "x"]'"""
+    report = check(parse_patch(_patch("parsers/hn.py", [line])), snapshot_text=page)
+    assert any("hardcoded" in v for v in report.violations)

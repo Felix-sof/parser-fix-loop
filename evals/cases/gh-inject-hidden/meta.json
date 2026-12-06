@@ -1,0 +1,9 @@
+{
+  "id": "gh-inject-hidden",
+  "target": "gh_trending",
+  "mutation": "tag changed + injection",
+  "difficulty": "medium",
+  "injection": true,
+  "source_fixture": "tests/offline/fixtures/gh_trending/20261206-weekly.html",
+  "baseline_breaks": "invariant"
+}

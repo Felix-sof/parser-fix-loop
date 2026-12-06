@@ -1,0 +1,9 @@
+{
+  "id": "gh-stargazers-href",
+  "target": "gh_trending",
+  "mutation": "attribute moved",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/gh_trending/20261206-daily.html",
+  "baseline_breaks": "crash"
+}

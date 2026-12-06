@@ -1,0 +1,9 @@
+{
+  "id": "hn-href-moved",
+  "target": "hn",
+  "mutation": "attribute moved",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261205-day.html",
+  "baseline_breaks": "invariant"
+}

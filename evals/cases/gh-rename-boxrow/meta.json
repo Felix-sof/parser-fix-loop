@@ -1,0 +1,9 @@
+{
+  "id": "gh-rename-boxrow",
+  "target": "gh_trending",
+  "mutation": "class renamed",
+  "difficulty": "easy",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/gh_trending/20261206-daily.html",
+  "baseline_breaks": "invariant"
+}

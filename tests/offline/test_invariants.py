@@ -144,3 +144,15 @@ def test_pypi_rejects_future_or_naive_date() -> None:
 def test_pypi_rejects_zero_or_many() -> None:
     assert check_pypi([], "httpx") != []
     assert check_pypi(_release() * 2, "httpx") != []
+
+
+def test_hn_rejects_collapsed_urls() -> None:
+    # Found by eval case hn-href-moved: every URL fell back to the HN home page.
+    items = [i.model_copy(update={"url": "https://news.ycombinator.com/"}) for i in _hn()]
+    assert any("unique" in p for p in check_hn(items))
+
+
+def test_hn_rejects_mass_missing_metadata() -> None:
+    # Found by eval case hn-subtext-rename: points/author silently became None everywhere.
+    items = [i.model_copy(update={"points": None, "author": None}) for i in _hn()]
+    assert any("without author" in p for p in check_hn(items))

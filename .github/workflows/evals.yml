@@ -1,0 +1,104 @@
+# Eval matrix: every case x variant, scored against hidden oracles.
+# Variants run as parallel jobs; the total budget (max_usd) is split evenly between them,
+# so the sum of all jobs can never exceed it.
+name: evals
+
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: "Comma-separated variants"
+        default: "claude-code-sonnet,claude-code-haiku,raw-api-sonnet"
+      cases:
+        description: "Comma-separated case ids (empty = all)"
+        default: ""
+      max_usd:
+        description: "Hard budget for the whole run, USD"
+        default: "10"
+      run_budget_usd:
+        description: "Per-run cap, USD"
+        default: "0.75"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      variants: ${{ steps.plan.outputs.variants }}
+      per_variant_usd: ${{ steps.plan.outputs.per_variant_usd }}
+    steps:
+      - id: plan
+        env:
+          VARIANTS: ${{ inputs.variants }}
+          MAX_USD: ${{ inputs.max_usd }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          variants = [v.strip() for v in os.environ["VARIANTS"].split(",") if v.strip()]
+          print("variants=" + json.dumps(variants))
+          print(f"per_variant_usd={float(os.environ['MAX_USD']) / len(variants):.2f}")
+          EOF
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(needs.plan.outputs.variants) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          activate-environment: true
+      - run: uv sync --locked
+      - name: Install Claude Code
+        if: startsWith(matrix.variant, 'claude-code')
+        run: npm install -g --allow-scripts=@anthropic-ai/claude-code "@anthropic-ai/claude-code@2.1.337"
+      - name: Run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CASES: ${{ inputs.cases }}
+        run: >
+          uv run python -m evals.run_evals
+          --variants "${{ matrix.variant }}"
+          --cases "$CASES"
+          --max-usd "${{ needs.plan.outputs.per_variant_usd }}"
+          --run-budget-usd "${{ inputs.run_budget_usd }}"
+          --csv "evals/results/${{ github.run_id }}-${{ matrix.variant }}.csv"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: evals-${{ matrix.variant }}
+          path: evals/results/
+
+  summarize:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: evals-*
+          merge-multiple: true
+          path: evals/results/
+      - run: |
+          uv run python -m evals.run_evals --summarize evals/results/*.csv \
+            --out "evals/results/${{ github.run_id }}.md" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: evals-summary
+          path: evals/results/

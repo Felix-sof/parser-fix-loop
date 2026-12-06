@@ -1,0 +1,9 @@
+{
+  "id": "hn-row-order",
+  "target": "hn",
+  "mutation": "sibling order",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261206-front.html",
+  "baseline_breaks": "invariant"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pypi-rename-header",
+  "target": "pypi",
+  "mutation": "class renamed",
+  "difficulty": "easy",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/pypi/20261206-httpx.html",
+  "baseline_breaks": "crash"
+}

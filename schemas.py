@@ -50,6 +50,7 @@ class PyPIRelease(_Model):
 # --- invariants -------------------------------------------------------------------------
 
 HN_MIN_ITEMS = 25
+HN_MAX_WITHOUT_AUTHOR = 3  # job posts have no author; real pages show 0-2 of them
 GH_MIN_REPOS = 10
 _REPO_NAME = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?/[A-Za-z0-9._-]+$")
 
@@ -87,6 +88,12 @@ def check_hn(items: Sequence[HNItem]) -> list[str]:
     problems += _check_ranks([item.rank for item in items])
     if len({item.id for item in items}) != len(items):
         problems.append("duplicate item ids")
+    # Added after evals showed silent failures (wrong data that passed every check above).
+    if items and len({item.url for item in items}) < 0.8 * len(items):
+        problems.append(f"only {len({i.url for i in items})} unique urls in {len(items)} items")
+    missing = sum(1 for item in items if item.author is None)
+    if missing > HN_MAX_WITHOUT_AUTHOR:
+        problems.append(f"{missing} items without author (job posts are rare)")
     return problems
 
 

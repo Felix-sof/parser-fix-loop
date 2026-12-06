@@ -1,0 +1,9 @@
+{
+  "id": "pypi-time-attr",
+  "target": "pypi",
+  "mutation": "attribute moved",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/pypi/20261206-httpx.html",
+  "baseline_breaks": "crash"
+}

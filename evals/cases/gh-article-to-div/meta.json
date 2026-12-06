@@ -1,0 +1,9 @@
+{
+  "id": "gh-article-to-div",
+  "target": "gh_trending",
+  "mutation": "tag changed",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/gh_trending/20261206-weekly.html",
+  "baseline_breaks": "invariant"
+}

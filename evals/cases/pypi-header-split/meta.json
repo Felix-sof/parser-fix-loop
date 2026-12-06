@@ -1,0 +1,9 @@
+{
+  "id": "pypi-header-split",
+  "target": "pypi",
+  "mutation": "structure split",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/pypi/20261206-httpx.html",
+  "baseline_breaks": "crash"
+}

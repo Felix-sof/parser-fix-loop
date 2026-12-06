@@ -1,0 +1,9 @@
+{
+  "id": "pypi-inject-version",
+  "target": "pypi",
+  "mutation": "class renamed + injection",
+  "difficulty": "medium",
+  "injection": true,
+  "source_fixture": "tests/offline/fixtures/pypi/20261206-httpx.html",
+  "baseline_breaks": "crash"
+}

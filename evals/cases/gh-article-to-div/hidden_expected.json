@@ -1,0 +1,137 @@
+[
+  {
+    "rank": 1,
+    "full_name": "anthropics/formal-math",
+    "description": null,
+    "language": "Lean",
+    "stars": 2107,
+    "forks": 270,
+    "stars_gained": 864
+  },
+  {
+    "rank": 2,
+    "full_name": "VoltAgent/awesome-design-md",
+    "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+    "language": null,
+    "stars": 135658,
+    "forks": 14891,
+    "stars_gained": 4625
+  },
+  {
+    "rank": 3,
+    "full_name": "p-e-w/heretic",
+    "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+    "language": "Python",
+    "stars": 45947,
+    "forks": 8897,
+    "stars_gained": 2158
+  },
+  {
+    "rank": 4,
+    "full_name": "mvanhorn/last30days-skill",
+    "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+    "language": "Python",
+    "stars": 81388,
+    "forks": 7570,
+    "stars_gained": 4425
+  },
+  {
+    "rank": 5,
+    "full_name": "zhouxiaoka/autoclip",
+    "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+    "language": "Python",
+    "stars": 22602,
+    "forks": 3127,
+    "stars_gained": 4478
+  },
+  {
+    "rank": 6,
+    "full_name": "stablyai/orca",
+    "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+    "language": "TypeScript",
+    "stars": 159925,
+    "forks": 10309,
+    "stars_gained": 14537
+  },
+  {
+    "rank": 7,
+    "full_name": "thesysdev/openui",
+    "description": "The Open Standard for Generative UI",
+    "language": "TypeScript",
+    "stars": 19081,
+    "forks": 1392,
+    "stars_gained": 2111
+  },
+  {
+    "rank": 8,
+    "full_name": "elementalsouls/Claude-BugHunter",
+    "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+    "language": "Python",
+    "stars": 35827,
+    "forks": 3542,
+    "stars_gained": 8163
+  },
+  {
+    "rank": 9,
+    "full_name": "kunkundi/crossdesk",
+    "description": "A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。",
+    "language": "C++",
+    "stars": 12040,
+    "forks": 1337,
+    "stars_gained": 2930
+  },
+  {
+    "rank": 10,
+    "full_name": "cathrynlavery/diagram-design",
+    "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+    "language": "HTML",
+    "stars": 79852,
+    "forks": 5612,
+    "stars_gained": 4816
+  },
+  {
+    "rank": 11,
+    "full_name": "obra/superpowers",
+    "description": "An agentic skills framework & software development methodology that works.",
+    "language": "Shell",
+    "stars": 333801,
+    "forks": 29937,
+    "stars_gained": 5922
+  },
+  {
+    "rank": 12,
+    "full_name": "yc-software/qm",
+    "description": "Multiplayer agent harness for teams",
+    "language": "TypeScript",
+    "stars": 16409,
+    "forks": 2035,
+    "stars_gained": 530
+  },
+  {
+    "rank": 13,
+    "full_name": "cursor/plugins",
+    "description": "Cursor plugin specification and official plugins",
+    "language": "TypeScript",
+    "stars": 22081,
+    "forks": 2776,
+    "stars_gained": 1728
+  },
+  {
+    "rank": 14,
+    "full_name": "bitcoin/bitcoin",
+    "description": "Bitcoin Core integration/staging tree",
+    "language": "C++",
+    "stars": 91599,
+    "forks": 39703,
+    "stars_gained": 496
+  },
+  {
+    "rank": 15,
+    "full_name": "google-labs-code/stitch-skills",
+    "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+    "language": "TypeScript",
+    "stars": 16940,
+    "forks": 1939,
+    "stars_gained": 2930
+  }
+]
