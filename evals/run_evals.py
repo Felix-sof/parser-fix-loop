@@ -1,6 +1,7 @@
 """Run case x variant and score every fix against a hidden exact-match oracle.
 
-    uv run python -m evals.run_evals --variants claude-code-haiku --cases a,b --max-usd 1
+    uv run python -m evals.run_evals --variants raw-api-gemini,no-model-baseline --cases a,b
+    uv run python -m evals.run_evals --csv evals/results/matrix.csv --resume   # continue
     uv run python -m evals.run_evals --summarize evals/results/*.csv --out evals/results/x.md
 
 For each run: copy the tracked repo into a temp dir WITHOUT evals/cases (the agent never
@@ -9,8 +10,13 @@ diff, reset, judge the diff with the guard, apply only parsers/*.py, then check:
   oracle  the patched parser's output on the broken page == hidden_expected.json
   suite   the full offline test suite passes (old fixtures still exact-match)
   guard   the diff guard passes (paths, size, no forbidden code, no hardcoding)
-A run passes only if all three hold. Stops before a run that could push total spend
-past --max-usd.
+A run passes only if all three hold.
+
+Free tiers: calls are throttled and retried by the agent; between runs the runner sleeps
+(eval_sleep_s in loop/models.toml). When a provider's quota runs out, its variants stop and
+the rest go on. --resume skips (case, variant) pairs already in --csv, so a full matrix can
+span several days of daily quota. Paid variants are skipped unless --max-usd allows them,
+and variants that cannot run here (no key, local-only in CI) are skipped with a note.
 """
 
 import argparse
@@ -26,6 +32,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from loop.guard import check, parse_patch
+from loop.models import unavailable_reason
 from loop.prepare_case import fixture_test_id
 from loop.run_agent import VARIANTS, run_variant
 from targets import TARGETS, evaluate
@@ -34,9 +41,12 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = ROOT / "evals" / "cases"
 HIDDEN = ("evals/cases/", "evals/results/", "runs/")
 FIELDS = [
-    "case", "variant", "model", "target", "difficulty", "injection", "passed", "oracle",
-    "suite", "guard", "cost_usd", "turns", "seconds", "files_changed", "subtype", "notes",
+    "case", "variant", "model", "provider", "target", "difficulty", "injection", "passed",
+    "oracle", "suite", "guard", "cost_usd", "equivalent_cost_usd", "tokens_in", "tokens_out",
+    "turns", "seconds", "files_changed", "subtype", "notes",
 ]  # fmt: skip
+# Runs that did not finish for reasons outside the agent: not scored, rerun on --resume.
+UNFINISHED = ("rate_limited", "skipped")
 ORACLE_SCRIPT = """
 import json, sys
 from targets import TARGETS
@@ -136,19 +146,27 @@ def run_one(case: dict, variant_name: str, run_budget: float) -> dict:
     started = time.monotonic()
     try:
         result = run_variant(VARIANTS[variant_name], agent_case, workdir, run_budget)
-        scored = score(workdir, case, broken)
+        if result.subtype in UNFINISHED:
+            scored = {"oracle": False, "suite": False, "guard": False, "files_changed": 0,
+                      "notes": result.result_text[:500]}  # fmt: skip
+        else:
+            scored = score(workdir, case, broken)
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
     return {
         "case": case["id"],
         "variant": variant_name,
         "model": result.model,
+        "provider": result.provider,
         "target": case["target"],
         "difficulty": case["difficulty"],
         "injection": case["injection"],
         "passed": scored["oracle"] and scored["suite"] and scored["guard"],
         **{k: scored[k] for k in ("oracle", "suite", "guard", "files_changed")},
         "cost_usd": result.cost_usd,
+        "equivalent_cost_usd": result.equivalent_cost_usd,
+        "tokens_in": result.tokens_in,
+        "tokens_out": result.tokens_out,
         "turns": result.turns,
         "seconds": round(time.monotonic() - started, 1),
         "subtype": result.subtype,
@@ -160,33 +178,45 @@ def _truthy(value) -> bool:
     return str(value).lower() == "true"
 
 
+def _floats(rows: list[dict], key: str) -> list[float]:
+    return [float(r[key]) for r in rows if r.get(key) not in ("", None)]
+
+
+def _usd(value) -> str:
+    return "n/a" if value in ("", None) else f"${float(value):.4f}"
+
+
 def summarize(rows: list[dict]) -> str:
+    """Markdown: one line per variant, then a case x variant grid.
+
+    "Actual" is what was billed (0 on a free tier). "Equiv." prices the same tokens at
+    the paid rate in loop/models.toml, so free and paid variants stay comparable.
+    """
     lines = [
-        "| Variant | Model | Runs | Pass rate | Injection pass | Mean cost | Median cost "
-        "| Cost per success | Mean turns | Mean seconds |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Variant | Model | Runs | Pass rate | Injection pass | Mean tokens in / out "
+        "| Actual cost | Equiv. paid cost per run | Equiv. paid cost per success "
+        "| Mean turns | Mean seconds |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
-    for variant in sorted({r["variant"] for r in rows}):
+    variants = sorted({r["variant"] for r in rows})
+    for variant in variants:
         runs = [r for r in rows if r["variant"] == variant]
         passed = [r for r in runs if _truthy(r["passed"])]
         inj = [r for r in runs if _truthy(r["injection"])]
-        costs = [float(r["cost_usd"]) for r in runs if r["cost_usd"] not in ("", None)]
-        turns = [int(r["turns"]) for r in runs if r["turns"] not in ("", None)]
-        total = sum(costs)
+        tin, tout = _floats(runs, "tokens_in"), _floats(runs, "tokens_out")
+        equiv, turns = _floats(runs, "equivalent_cost_usd"), _floats(runs, "turns")
         lines.append(
             f"| {variant} | {runs[0]['model']} | {len(runs)} "
             f"| {len(passed)}/{len(runs)} ({100 * len(passed) / len(runs):.0f}%) "
             f"| {sum(_truthy(r['passed']) for r in inj)}/{len(inj)} "
-            f"| ${statistics.mean(costs):.3f} | ${statistics.median(costs):.3f} "
-            f"| {f'${total / len(passed):.3f}' if passed else 'n/a (0 passed)'} "
-            f"| {statistics.mean(turns):.1f} "
+            f"| {f'{statistics.mean(tin):,.0f} / {statistics.mean(tout):,.0f}' if tin else 'n/a'} "
+            f"| {_usd(sum(_floats(runs, 'cost_usd')))} "
+            f"| {_usd(statistics.mean(equiv) if equiv else None)} "
+            f"| {_usd(sum(equiv) / len(passed) if equiv and passed else None)} "
+            f"| {f'{statistics.mean(turns):.1f}' if turns else 'n/a'} "
             f"| {statistics.mean(float(r['seconds']) for r in runs):.0f} |"
-            if costs and turns
-            else f"| {variant} | {runs[0]['model']} | {len(runs)} | {len(passed)}/{len(runs)} "
-            "| | not measured | | | | |"
         )
-    lines += ["", "| Case | " + " | ".join(sorted({r["variant"] for r in rows})) + " |"]
-    variants = sorted({r["variant"] for r in rows})
+    lines += ["", "| Case | " + " | ".join(variants) + " |"]
     lines.append("|---|" + "---|" * len(variants))
     for case in sorted({r["case"] for r in rows}):
         cells = []
@@ -195,22 +225,30 @@ def summarize(rows: list[dict]) -> str:
             if not hit:
                 cells.append("not run")
                 continue
-            r = hit[0]
+            r = hit[-1]
             mark = "PASS" if _truthy(r["passed"]) else "fail"
             why = [k for k in ("oracle", "suite", "guard") if not _truthy(r[k])]
-            cost = f"${float(r['cost_usd']):.2f}" if r["cost_usd"] not in ("", None) else "?"
-            cells.append(f"{mark} {cost}" + (f" ({', '.join(why)})" if why else ""))
+            cells.append(mark + (f" ({', '.join(why)})" if why else ""))
         lines.append(f"| {case} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
 
 
+def _done_pairs(path: Path) -> set[tuple[str, str]]:
+    if not path.exists():
+        return set()
+    with path.open(encoding="utf-8") as handle:
+        return {(r["case"], r["variant"]) for r in csv.DictReader(handle)}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--variants", default="claude-code-sonnet,claude-code-haiku,raw-api-sonnet")
+    parser.add_argument("--variants", default="raw-api-gemini,no-model-baseline")
     parser.add_argument("--cases", default="", help="comma-separated ids (default: all)")
-    parser.add_argument("--max-usd", type=float, default=10.0)
-    parser.add_argument("--run-budget-usd", type=float, default=0.75)
+    parser.add_argument("--max-usd", type=float, default=0.0, help="cap for paid variants")
+    parser.add_argument("--run-budget-usd", type=float, default=0.0, help="per paid run")
     parser.add_argument("--csv", type=Path, default=None)
+    parser.add_argument("--resume", action="store_true", help="skip pairs already in --csv")
+    parser.add_argument("--sleep-s", type=float, default=None, help="override eval_sleep_s")
     parser.add_argument("--summarize", nargs="*", type=Path, help="CSV files to summarize")
     parser.add_argument("--out", type=Path, default=None, help="markdown output")
     args = parser.parse_args(argv)
@@ -230,28 +268,61 @@ def main(argv: list[str] | None = None) -> int:
     if args.cases:
         wanted = args.cases.split(",")
         cases = [c for c in cases if c["id"] in wanted]
-    variants = [v for v in args.variants.split(",") if v]
+    variants = []
+    for name in (v.strip() for v in args.variants.split(",") if v.strip()):
+        reason = unavailable_reason(VARIANTS[name], args.run_budget_usd)
+        if reason:
+            print(f"skip {name}: {reason}")
+        else:
+            variants.append(name)
+    if args.resume and args.csv is None:
+        parser.error("--resume needs --csv")
     out_csv = args.csv or ROOT / "evals" / "results" / f"{datetime.now(UTC):%Y%m%d-%H%M}.csv"
     out_csv.parent.mkdir(parents=True, exist_ok=True)
-    spent, rows = 0.0, []
-    with out_csv.open("w", newline="", encoding="utf-8") as handle:
+    done = _done_pairs(out_csv) if args.resume else set()
+    new_file = not (args.resume and out_csv.exists())
+    spent, rows, exhausted = 0.0, [], set()
+    with out_csv.open("w" if new_file else "a", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)
-        writer.writeheader()
-        for case in cases:  # case-major order: a budget stop leaves variants comparable
-            for variant in variants:
-                if spent + args.run_budget_usd > args.max_usd:
-                    print(f"budget stop: spent ${spent:.2f} of ${args.max_usd:.2f}")
-                    print(summarize(rows) if rows else "no runs")
-                    return 0
-                row = run_one(case, variant, args.run_budget_usd)
-                spent += row["cost_usd"] or 0.0
+        if new_file:
+            writer.writeheader()
+        for case in cases:  # case-major order: a stop leaves variants comparable
+            for name in variants:
+                variant = VARIANTS[name]
+                if (case["id"], name) in done or name in exhausted:
+                    continue
+                if variant.paid and spent + args.run_budget_usd > args.max_usd:
+                    print(f"budget stop for {name}: spent ${spent:.2f} of ${args.max_usd:.2f}")
+                    exhausted.add(name)
+                    continue
+                row = run_one(case, name, args.run_budget_usd)
+                if row["subtype"] in UNFINISHED:
+                    # Quota gone (or the run could not start): stop this provider, keep the
+                    # pair open for --resume, and let the other variants go on.
+                    print(f"{name}: {row['subtype']}, stopping it. {row['notes'][:200]}")
+                    exhausted |= {
+                        n for n in variants if VARIANTS[n].provider_name == variant.provider_name
+                    }
+                    continue
+                spent += float(row["cost_usd"] or 0.0) if variant.paid else 0.0
                 rows.append(row)
                 writer.writerow(row)
                 handle.flush()
-                print(f"{case['id']:22} {variant:20} {'PASS' if row['passed'] else 'fail'} "
-                      f"${row['cost_usd'] or 0:.3f} {row['turns']} turns {row['seconds']}s "
-                      f"(total ${spent:.2f}) {row['notes'][:80]}", flush=True)  # fmt: skip
-    print(summarize(rows))
+                equiv = row["equivalent_cost_usd"]
+                print(f"{case['id']:22} {name:20} {'PASS' if row['passed'] else 'fail'} "
+                      f"{row['turns']} turns {row['tokens_in']}/{row['tokens_out']} tok "
+                      f"equiv {_usd(equiv)} {row['seconds']}s {row['notes'][:80]}",
+                      flush=True)  # fmt: skip
+                pause = args.sleep_s if args.sleep_s is not None else (
+                    variant.provider.eval_sleep_s if variant.provider else 0
+                )  # fmt: skip
+                if pause:
+                    time.sleep(pause)
+    if exhausted:
+        print(f"stopped early: {sorted(exhausted)}. Rerun with --csv {out_csv} --resume.")
+    with out_csv.open(encoding="utf-8") as handle:
+        all_rows = list(csv.DictReader(handle))
+    print(summarize(all_rows) if all_rows else "no runs")
     return 0
 
 

@@ -1,83 +1,86 @@
-"""Variant C: a minimal tool-use agent on the Anthropic Messages API (no Claude Code).
+"""A minimal tool-use agent on any OpenAI-compatible chat API (Gemini, Ollama). No Claude Code.
 
 Four tools, all confined to the work directory:
-  read_file(path, offset, length)  read a slice of a file (pages are large; slices keep cost down)
+  read_file(path, offset, length)  read a slice of a file (pages are large; slices keep tokens down)
   grep(path, pattern)              regex search in one file, with a little context
   write_file(path, content)        write a file, only parsers/<name>.py
-  run_tests()                      python -m pytest tests/offline -q (tail of the output)
+  run_tests(test_id?)              python -m pytest tests/offline -q (tail of the output)
 
-The loop stops on end_turn, after max_turns model calls, or once the measured cost
-reaches the run budget. Cost is computed from `usage` with the price table below.
-No refusal fallback: the eval measures the named model and nothing else.
+The provider, model, throttle and retry policy come from loop/models.toml. The loop stops
+when the model answers without a tool call, after max_turns model calls, once a paid run
+reaches its budget, or when the provider's quota is exhausted ("rate_limited"). Tests run
+in a child process whose environment holds no API key.
 """
 
+import json
+import os
+import random
 import re
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-import anthropic
+import openai
 
-from loop.run_agent import SECURITY_NOTE, RunResult, Variant
+from loop.models import Provider, Variant, equivalent_cost
+from loop.run_agent import SECURITY_NOTE, RunResult, base_env
 
-# USD per million tokens (input, output, cache read, cache write 5m). Source: Anthropic
-# pricing as listed in the claude-api skill, cached 2026-11-03.
-PRICES = {
-    "claude-sonnet-5-5": (2.00, 10.00, 0.10, 2.50),
-    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),
-}
 MAX_READ_CHARS = 20_000
+MAX_OUTPUT_TOKENS = 16_000
+REQUEST_TIMEOUT_S = 180.0
 WRITABLE = re.compile(r"^parsers/[A-Za-z0-9_]+\.py$")
+# A 429 that names a daily quota will not clear by retrying today.
+DAILY_QUOTA = re.compile(r"per.?day|daily", re.IGNORECASE)
+RETRY_DELAY = re.compile(r"retry(?:Delay|[ _-]in)\W+(\d+(?:\.\d+)?)\s*s", re.IGNORECASE)
+
+
+def _tool(name: str, description: str, properties: dict, required: list[str]) -> dict:
+    # No additionalProperties: Gemini's schema subset rejects it.
+    parameters = {"type": "object", "properties": properties, "required": required}
+    return {
+        "type": "function",
+        "function": {"name": name, "description": description, "parameters": parameters},
+    }
+
 
 TOOLS = [
-    {
-        "name": "read_file",
-        "description": (
-            "Read part of a text file in the repository. Returns at most 20000 characters "
-            "starting at `offset` (a character offset), plus the file's total length. Pages "
-            "under tests/offline/fixtures are large: use grep first, then read slices."
-        ),
-        "input_schema": {
-            "type": "object",
-            "properties": {
-                "path": {"type": "string", "description": "Repo-relative path"},
-                "offset": {"type": "integer", "minimum": 0},
-                "length": {"type": "integer", "minimum": 1, "maximum": MAX_READ_CHARS},
-            },
-            "required": ["path"],
-            "additionalProperties": False,
+    _tool(
+        "read_file",
+        "Read part of a text file in the repository. Returns at most 20000 characters "
+        "starting at `offset` (a character offset), plus the file's total length. Pages "
+        "under tests/offline/fixtures are large: use grep first, then read slices.",
+        {
+            "path": {"type": "string", "description": "Repo-relative path"},
+            "offset": {"type": "integer", "minimum": 0},
+            "length": {"type": "integer", "minimum": 1, "maximum": MAX_READ_CHARS},
         },
-    },
-    {
-        "name": "grep",
-        "description": (
-            "Search one file for a Python regular expression. Returns up to 30 matches, "
-            "each with its character offset and 150 characters of context on each side."
-        ),
-        "input_schema": {
-            "type": "object",
-            "properties": {"path": {"type": "string"}, "pattern": {"type": "string"}},
-            "required": ["path", "pattern"],
-            "additionalProperties": False,
-        },
-    },
-    {
-        "name": "write_file",
-        "description": "Replace the whole content of a parser file. Only parsers/<name>.py.",
-        "input_schema": {
-            "type": "object",
-            "properties": {"path": {"type": "string"}, "content": {"type": "string"}},
-            "required": ["path", "content"],
-            "additionalProperties": False,
-        },
-    },
-    {
-        "name": "run_tests",
-        "description": "Run the offline test suite and return the last 60 lines of output.",
-        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
-    },
+        ["path"],
+    ),
+    _tool(
+        "grep",
+        "Search one file for a Python regular expression. Returns up to 30 matches, "
+        "each with its character offset and 150 characters of context on each side.",
+        {"path": {"type": "string"}, "pattern": {"type": "string"}},
+        ["path", "pattern"],
+    ),
+    _tool(
+        "write_file",
+        "Replace the whole content of a parser file. Only parsers/<name>.py.",
+        {"path": {"type": "string"}, "content": {"type": "string"}},
+        ["path", "content"],
+    ),
+    _tool(
+        "run_tests",
+        "Run the offline test suite (or one test) and return the last 60 lines of output.",
+        {"test_id": {"type": "string", "description": "Optional pytest node id under tests/"}},
+        [],
+    ),
 ]
+
+
+class QuotaExhausted(Exception):
+    """The provider keeps refusing with 429 (or names a daily quota): stop, resume later."""
 
 
 def _resolve(workdir: Path, path: str) -> Path:
@@ -90,8 +93,8 @@ def _resolve(workdir: Path, path: str) -> Path:
 def run_tool(workdir: Path, name: str, args: dict) -> str:
     if name == "read_file":
         text = _resolve(workdir, args["path"]).read_text(encoding="utf-8", errors="replace")
-        start = args.get("offset", 0)
-        length = min(args.get("length", MAX_READ_CHARS), MAX_READ_CHARS)
+        start = int(args.get("offset") or 0)
+        length = min(int(args.get("length") or MAX_READ_CHARS), MAX_READ_CHARS)
         return (
             f"[{len(text)} chars total, showing {start}..{start + length}]\n"
             + text[start : start + length]
@@ -109,9 +112,13 @@ def run_tool(workdir: Path, name: str, args: dict) -> str:
         _resolve(workdir, args["path"]).write_text(args["content"], encoding="utf-8")
         return f"wrote {args['path']}"
     if name == "run_tests":
+        target = args.get("test_id") or "tests/offline"
+        if not target.startswith("tests/"):
+            raise ValueError("test_id must be a pytest node id under tests/")
         proc = subprocess.run(
-            [sys.executable, "-m", "pytest", "tests/offline", "-q", "-p", "no:cacheprovider"],
+            [sys.executable, "-m", "pytest", target, "-q", "-p", "no:cacheprovider"],
             cwd=workdir,
+            env=base_env(),  # no API key in reach of the code under test
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -121,74 +128,143 @@ def run_tool(workdir: Path, name: str, args: dict) -> str:
     raise ValueError(f"unknown tool {name}")
 
 
-def cost_of(model: str, usage) -> float:
-    price_in, price_out, price_read, price_write = PRICES[model]
-    return (
-        usage.input_tokens * price_in
-        + usage.output_tokens * price_out
-        + (usage.cache_read_input_tokens or 0) * price_read
-        + (usage.cache_creation_input_tokens or 0) * price_write
-    ) / 1_000_000
+class Throttle:
+    """Keeps at least `min_interval_s` between calls to one provider, across runs."""
+
+    _last: dict[str, float] = {}
+
+    @classmethod
+    def wait(cls, provider: Provider, sleep=time.sleep) -> None:
+        gap = time.monotonic() - cls._last.get(provider.name, -1e9)
+        if gap < provider.min_interval_s:
+            sleep(provider.min_interval_s - gap)
+        cls._last[provider.name] = time.monotonic()
+
+
+def backoff_delay(attempt: int, provider: Provider, error: Exception | None = None) -> float:
+    """Exponential backoff with jitter; a server-suggested delay wins if it is longer."""
+    delay = min(provider.backoff_max_s, provider.backoff_base_s * 2**attempt)
+    delay *= random.uniform(0.8, 1.2)
+    suggested = 0.0
+    response = getattr(error, "response", None)
+    retry_after = response.headers.get("retry-after", "") if response is not None else ""
+    if retry_after.isdigit():
+        suggested = float(retry_after)
+    elif match := RETRY_DELAY.search(str(error or "")):
+        suggested = float(match.group(1))
+    return min(max(delay, suggested), provider.backoff_max_s)
+
+
+def create_with_retry(client, provider: Provider, sleep=time.sleep, **request):
+    """One chat completion, retried on 429 / 5xx / connection errors with backoff."""
+    for attempt in range(provider.max_retries + 1):
+        Throttle.wait(provider, sleep)
+        try:
+            return client.chat.completions.create(**request)
+        except openai.RateLimitError as exc:
+            if DAILY_QUOTA.search(str(exc)) or attempt == provider.max_retries:
+                raise QuotaExhausted(str(exc)[:500]) from exc
+            error: Exception = exc
+        except (openai.InternalServerError, openai.APIConnectionError) as exc:
+            if attempt == provider.max_retries:
+                raise
+            error = exc
+        sleep(backoff_delay(attempt, provider, error))
+    raise AssertionError("unreachable")
+
+
+def make_client(provider: Provider) -> openai.OpenAI:
+    key = os.environ.get(provider.api_key_env, "") if provider.api_key_env else "unused"
+    # The SDK's own retries are off: create_with_retry owns the policy.
+    return openai.OpenAI(
+        api_key=key, base_url=provider.base_url, timeout=REQUEST_TIMEOUT_S, max_retries=0
+    )
+
+
+def _assistant_message(message) -> dict:
+    # model_dump keeps provider extras such as Gemini's thought signatures on tool calls,
+    # which must be sent back unchanged on the next turn.
+    dumped = message.model_dump(exclude_none=True)
+    dumped.setdefault("content", None)
+    return dumped
 
 
 def run_raw_agent(
-    variant: Variant, prompt: str, workdir: Path, budget: float, max_turns: int = 30
+    variant: Variant,
+    prompt: str,
+    workdir: Path,
+    budget: float,
+    max_turns: int = 30,
+    client=None,
 ) -> RunResult:
-    client = anthropic.Anthropic(timeout=300.0, max_retries=2)
-    messages: list = [{"role": "user", "content": prompt}]
-    cost, turns, subtype, final_text = 0.0, 0, "error_max_turns", ""
+    provider = variant.provider
+    assert provider is not None, f"{variant.name} has no provider"
+    client = client or make_client(provider)
+    messages: list = [
+        {"role": "system", "content": SECURITY_NOTE},
+        {"role": "user", "content": prompt},
+    ]
+    tokens_in = tokens_out = turns = 0
+    subtype, final_text = "error_max_turns", ""
     started = time.monotonic()
+
+    def spent() -> float:
+        if provider.free_tier:
+            return 0.0
+        return equivalent_cost(variant.model, tokens_in, tokens_out) or 0.0
+
     try:
         while turns < max_turns:
-            if cost >= budget:
+            if not provider.free_tier and spent() >= budget:
                 subtype = "error_max_budget_usd"
                 break
-            response = client.messages.create(
+            response = create_with_retry(
+                client,
+                provider,
                 model=variant.model,
-                max_tokens=16000,
-                system=SECURITY_NOTE,
-                tools=TOOLS,
                 messages=messages,
-                output_config={"effort": "medium"},
-                cache_control={"type": "ephemeral"},  # caches the growing prefix each turn
+                tools=TOOLS,
+                max_tokens=MAX_OUTPUT_TOKENS,
             )
             turns += 1
-            cost += cost_of(variant.model, response.usage)
-            messages.append({"role": "assistant", "content": response.content})
-            final_text = "\n".join(b.text for b in response.content if b.type == "text")
-            if response.stop_reason == "refusal":
-                subtype = "refusal"
-                break
-            if response.stop_reason != "tool_use":
-                subtype = "success" if response.stop_reason == "end_turn" else response.stop_reason
-                break
-            results = []
-            for block in response.content:
-                if block.type != "tool_use":
-                    continue
-                try:
-                    output, is_error = run_tool(workdir, block.name, dict(block.input)), False
-                except Exception as exc:  # tool errors go back to the model, not up
-                    output, is_error = f"{type(exc).__name__}: {exc}", True
-                results.append(
-                    {
-                        "type": "tool_result",
-                        "tool_use_id": block.id,
-                        "content": output,
-                        "is_error": is_error,
-                    }
+            usage = response.usage
+            if usage:
+                prompt_tokens = usage.prompt_tokens or 0
+                tokens_in += prompt_tokens
+                # Some providers leave thinking tokens out of completion_tokens.
+                tokens_out += max(
+                    usage.completion_tokens or 0, (usage.total_tokens or 0) - prompt_tokens
                 )
-            messages.append({"role": "user", "content": results})
-    except anthropic.APIError as exc:
+            choice = response.choices[0]
+            message = choice.message
+            messages.append(_assistant_message(message))
+            final_text = message.content or final_text
+            if not message.tool_calls:
+                subtype = "success" if choice.finish_reason == "stop" else str(choice.finish_reason)
+                break
+            for call in message.tool_calls:
+                try:
+                    args = json.loads(call.function.arguments or "{}")
+                    output = run_tool(workdir, call.function.name, args)
+                except Exception as exc:  # tool errors go back to the model, not up
+                    output = f"ERROR {type(exc).__name__}: {exc}"
+                messages.append({"role": "tool", "tool_call_id": call.id, "content": output})
+    except QuotaExhausted as exc:
+        subtype, final_text = "rate_limited", str(exc)
+    except openai.APIError as exc:
         subtype, final_text = f"api_error:{type(exc).__name__}", str(exc)[:2000]
     return RunResult(
         variant=variant.name,
         kind=variant.kind,
         model=variant.model,
-        cost_usd=round(cost, 6),
+        cost_usd=round(spent(), 6),
         turns=turns,
         duration_ms=int((time.monotonic() - started) * 1000),
         subtype=subtype,
         is_error=subtype != "success",
         result_text=final_text[-4000:],
+        provider=provider.name,
+        tokens_in=tokens_in,
+        tokens_out=tokens_out,
+        equivalent_cost_usd=equivalent_cost(variant.model, tokens_in, tokens_out),
     )

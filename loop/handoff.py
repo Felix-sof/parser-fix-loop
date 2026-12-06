@@ -69,6 +69,12 @@ def build_body(out_dir: Path, verified: bool) -> str:
         f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
     )
     cost = agent.get("cost_usd")
+    equiv = agent.get("equivalent_cost_usd")
+    tokens = (
+        f"{agent['tokens_in']:,} in / {agent.get('tokens_out') or 0:,} out"
+        if agent.get("tokens_in") is not None
+        else "n/a"
+    )
     duration = agent.get("duration_ms")
     lines = [
         "## Parser-fix loop: " + ("verified fix, needs review" if verified else "no verified fix"),
@@ -85,7 +91,9 @@ def build_body(out_dir: Path, verified: bool) -> str:
         f"| Error | `{failure.get('error_type', '?')}` |",
         f"| Fixture added | `{case.get('fixture', 'n/a')}` |",
         f"| Variant / model | `{agent.get('variant', 'n/a')}` / `{agent.get('model', 'n/a')}` |",
-        f"| Cost | {f'${cost:.4f}' if cost is not None else 'not measured'} |",
+        f"| Cost (actual) | {f'${cost:.4f}' if cost is not None else 'not measured'} |",
+        f"| Equivalent paid cost | {f'${equiv:.4f}' if equiv is not None else 'n/a'} |",
+        f"| Tokens | {tokens} |",
         f"| Turns | {agent.get('turns', 'n/a')} |",
         f"| Agent duration | {f'{duration / 1000:.0f} s' if duration else 'n/a'} |",
         f"| Agent end state | `{agent.get('subtype', 'n/a')}` |",

@@ -1,0 +1,82 @@
+# The one place for model IDs, provider endpoints, rate limits and prices.
+# loop/models.py reads it; nothing else hardcodes a model ID or a price.
+
+# --- Providers (OpenAI-compatible chat completions endpoints) ---------------------------
+
+[providers.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+api_key_env = "GEMINI_API_KEY"
+# Stable Flash-Lite model with a free tier (checked 2026-12-06, see pricing below).
+# Not gemini-3.8-flash: its free tier is reported at ~20 requests/day, too few for one
+# eval matrix. To switch, change this line; the price table below already has it.
+model = "gemini-3.5-flash-lite"
+free_tier = true     # actual cost $0. Free-tier inputs may be used to improve Google's products.
+local_only = false
+min_interval_s = 6   # throttle: at most 10 requests/minute from this process
+max_retries = 6      # retries on 429 / 5xx, exponential backoff with jitter
+backoff_base_s = 10
+backoff_max_s = 120
+eval_sleep_s = 30    # pause between eval runs to stay under per-minute token limits
+
+[providers.ollama]
+base_url = "http://localhost:11434/v1"
+api_key_env = ""     # Ollama ignores the key; the client needs a non-empty placeholder
+# 4.7 GB at the default quant; with a 32K context it fits 8 GB VRAM (RTX 4060).
+model = "qwen2.5-coder:7b"
+free_tier = true
+local_only = true    # never in CI: runs on the developer's GPU
+min_interval_s = 0
+max_retries = 2
+backoff_base_s = 2
+backoff_max_s = 10
+eval_sleep_s = 0
+
+# --- Variants (what run_agent / run_evals accept) ---------------------------------------
+# kind: raw-api (loop/raw_agent.py), baseline (loop/baseline_agent.py, no model),
+#       claude-code (headless Claude Code CLI; paid, needs ANTHROPIC_API_KEY)
+
+[variants.raw-api-gemini]
+kind = "raw-api"
+provider = "gemini"
+
+[variants.raw-ollama]
+kind = "raw-api"
+provider = "ollama"
+
+[variants.no-model-baseline]
+kind = "baseline"
+
+[variants.claude-code-sonnet]
+kind = "claude-code"
+model = "claude-sonnet-5-5"
+
+[variants.claude-code-haiku]
+kind = "claude-code"
+model = "claude-haiku-5-5"
+
+# --- Paid prices, for the "equivalent paid cost" column ---------------------------------
+# USD per 1M tokens on the paid Standard tier. A period applies from its date on.
+# The ledger and eval CSVs record actual cost (0 on the free tier) next to this figure.
+
+[pricing."gemini-3.5-flash-lite"]
+source = "https://ai.google.dev/gemini-api/docs/pricing"
+checked = 2026-12-06
+periods = [{ from = 2026-07-21, input = 0.30, output = 2.50 }]
+
+[pricing."gemini-3.8-flash"]
+source = "https://ai.google.dev/gemini-api/docs/pricing"
+checked = 2026-12-06
+periods = [
+  { from = 2026-09-02, input = 0.75, output = 3.75 },  # introductory price
+  { from = 2027-01-01, input = 1.50, output = 7.50 },
+]
+
+[pricing."claude-sonnet-5-5"]
+source = "https://docs.claude.com/en/docs/about-claude/pricing"
+checked = 2026-11-03
+periods = [{ from = 2026-01-01, input = 2.00, output = 10.00 }]
+
+[pricing."claude-haiku-5-5"]
+source = "https://docs.claude.com/en/docs/about-claude/pricing"
+checked = 2026-11-03
+periods = [{ from = 2026-01-01, input = 0.10, output = 0.50 }]

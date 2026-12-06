@@ -45,6 +45,9 @@ def summarize(rows: list[dict], merged_check=None) -> str:
     target_checks = sum(len(r.get("statuses") or {}) for r in real)
     lead_times = [r["detect_to_handoff_s"] for r in prs if r.get("detect_to_handoff_s")]
     total_cost = sum(r.get("cost_usd") or 0 for r in real)
+    equiv = [
+        r["equivalent_cost_usd"] for r in agent_runs if r.get("equivalent_cost_usd") is not None
+    ]
     first = min((r["ts"] for r in rows), default=None)
     last = max((r["ts"] for r in rows), default=None)
 
@@ -70,6 +73,7 @@ def summarize(rows: list[dict], merged_check=None) -> str:
         f"| Failed fixes (issue opened) | {len(issues)} |",
         f"| Total model cost | {_money(total_cost) if agent_runs else '$0 (no agent runs)'} |",
         f"| Median cost per agent run | {_money(_median([r['cost_usd'] for r in agent_runs]))} |",
+        f"| Median equivalent paid cost per agent run | {_money(_median(equiv))} |",
         "| Median time detection -> PR | "
         + (f"{_median(lead_times) / 60:.1f} min" if lead_times else "not measured yet")
         + " |",
@@ -80,15 +84,17 @@ def summarize(rows: list[dict], merged_check=None) -> str:
             "",
             "## Demo runs (forced breakage, not detections)",
             "",
-            "| When | Target | Variant | Outcome | Cost | Turns | Detection -> handoff |",
-            "|---|---|---|---|---|---|---|",
+            "| When | Target | Variant | Outcome | Cost | Equiv. paid cost | Turns "
+            "| Detection -> handoff |",
+            "|---|---|---|---|---|---|---|---|",
         ]
         for r in demo:
             lead = r.get("detect_to_handoff_s")
             lines.append(
                 f"| {r['ts'][:16]} | {r.get('target')} | {r.get('variant')} "
                 f"| {r.get('outcome')} {r.get('pr_url') or r.get('issue_url') or ''} "
-                f"| {_money(r.get('cost_usd'))} | {r.get('turns')} "
+                f"| {_money(r.get('cost_usd'))} | {_money(r.get('equivalent_cost_usd'))} "
+                f"| {r.get('turns')} "
                 f"| {f'{lead / 60:.1f} min' if lead else 'n/a'} |"
             )
         lines.append(f"\n{len(demo_prs)} of {len(demo)} demo runs ended in a verified PR.")

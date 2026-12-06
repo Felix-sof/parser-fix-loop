@@ -86,10 +86,13 @@ def get_eval_results() -> dict:
 
 @server.tool(annotations=READ_ONLY)
 def get_budget_status(monthly_budget_usd: float | None = None) -> dict:
-    """This month's model spend from the ledger versus the monthly cap
-    (argument, else $MONTHLY_BUDGET_USD, else 15)."""
+    """This month's model spend from the ledger versus the monthly cap (argument, else
+    $MONTHLY_BUDGET_USD, else 0). A cap of 0 is normal: free-tier runs spend nothing.
+    Also reports what the same tokens would have cost on a paid tier."""
     rows, source = _rows()
-    cap = monthly_budget_usd or float(os.environ.get("MONTHLY_BUDGET_USD") or 15)
+    if monthly_budget_usd is None:
+        monthly_budget_usd = float(os.environ.get("MONTHLY_BUDGET_USD") or 0)
+    cap = monthly_budget_usd
     month = datetime.now(UTC).strftime("%Y-%m")
     spent = month_cost(rows, month)
     month_rows = [r for r in rows if r.get("ts", "").startswith(month)]
@@ -99,7 +102,8 @@ def get_budget_status(monthly_budget_usd: float | None = None) -> dict:
         "spent_usd": spent,
         "monthly_budget_usd": cap,
         "remaining_usd": round(max(cap - spent, 0.0), 4),
-        "over_budget": spent >= cap,
+        "over_budget": spent > cap,
+        "equivalent_paid_usd": month_cost(rows, month, "equivalent_cost_usd"),
         "runs_this_month": len(month_rows),
         "agent_runs_this_month": sum(1 for r in month_rows if r.get("cost_usd") is not None),
     }

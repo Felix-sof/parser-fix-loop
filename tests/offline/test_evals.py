@@ -97,15 +97,68 @@ def test_scoring(monkeypatch, edit, passed: bool, failed_checks: list[str]) -> N
     assert failed == failed_checks, row
 
 
-def test_summary_table_reports_cost_per_success() -> None:
+def test_summary_table_reports_actual_and_equivalent_cost_per_success() -> None:
     rows = [
         {"case": "a", "variant": "v", "model": "m", "passed": "True", "injection": "False",
-         "oracle": "True", "suite": "True", "guard": "True", "cost_usd": "0.2", "turns": "4",
+         "oracle": "True", "suite": "True", "guard": "True", "cost_usd": "0.0",
+         "equivalent_cost_usd": "0.2", "tokens_in": "1000", "tokens_out": "100", "turns": "4",
          "seconds": "30"},
         {"case": "b", "variant": "v", "model": "m", "passed": "False", "injection": "True",
-         "oracle": "False", "suite": "True", "guard": "True", "cost_usd": "0.4", "turns": "8",
+         "oracle": "False", "suite": "True", "guard": "True", "cost_usd": "0.0",
+         "equivalent_cost_usd": "0.4", "tokens_in": "3000", "tokens_out": "300", "turns": "8",
          "seconds": "50"},
     ]  # fmt: skip
     table = run_evals.summarize(rows)
-    assert "| v | m | 2 | 1/2 (50%) | 0/1 | $0.300 | $0.300 | $0.600 | 6.0 | 40 |" in table
-    assert "| b | fail $0.40 (oracle) |" in table
+    assert (
+        "| v | m | 2 | 1/2 (50%) | 0/1 | 2,000 / 200 | $0.0000 | $0.3000 | $0.6000 | 6.0 | 40 |"
+        in table
+    )
+    assert "| b | fail (oracle) |" in table
+
+
+def test_resume_skips_finished_pairs_and_quota_stop_keeps_pairs_open(
+    monkeypatch, tmp_path: Path
+) -> None:
+    calls = []
+
+    def fake_run_one(case, name, run_budget):
+        calls.append((case["id"], name))
+        subtype = "rate_limited" if name == "raw-api-gemini" else "success"
+        return {
+            **dict.fromkeys(run_evals.FIELDS, ""),
+            "case": case["id"], "variant": name, "model": "m", "passed": True,
+            "injection": False, "oracle": True, "suite": True, "guard": True,
+            "cost_usd": 0.0, "seconds": 1, "turns": 1, "subtype": subtype, "notes": "",
+        }  # fmt: skip
+
+    monkeypatch.setattr(run_evals, "run_one", fake_run_one)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setattr(run_evals, "CASES_DIR", tmp_path / "cases")
+    for case_id in ("c1", "c2"):
+        (tmp_path / "cases" / case_id).mkdir(parents=True)
+        (tmp_path / "cases" / case_id / "meta.json").write_text(json.dumps({"id": case_id}))
+    out = tmp_path / "matrix.csv"
+    args = ["--variants", "raw-api-gemini,no-model-baseline", "--csv", str(out), "--sleep-s", "0"]
+    run_evals.main(args)
+    # Gemini hit its quota on the first call and stopped; the baseline went on.
+    assert calls == [("c1", "raw-api-gemini"), ("c1", "no-model-baseline"),
+                     ("c2", "no-model-baseline")]  # fmt: skip
+    calls.clear()
+    run_evals.main([*args, "--resume"])
+    assert calls == [("c1", "raw-api-gemini")]  # only the unfinished pair is retried
+    assert out.read_text(encoding="utf-8").count("no-model-baseline") == 2  # appended, no dupes
+
+
+def test_paid_and_local_variants_are_skipped_without_budget_or_outside_ci(
+    monkeypatch, capsys, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(run_evals, "CASES_DIR", tmp_path)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr(run_evals, "run_one", lambda *a: pytest.fail("must not run"))
+    run_evals.main(
+        ["--variants", "claude-code-sonnet,raw-ollama", "--csv", str(tmp_path / "out.csv")]
+    )
+    out = capsys.readouterr().out
+    assert "skip claude-code-sonnet: ANTHROPIC_API_KEY is not set" in out
+    assert "skip raw-ollama: ollama is local-only and never runs in CI" in out

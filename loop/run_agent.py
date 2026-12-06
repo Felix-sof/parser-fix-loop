@@ -1,10 +1,12 @@
 """Run one agent variant on the prepared case and record what it cost.
 
-    python -m loop.run_agent --variant claude-code-sonnet --out-dir OUT [--workdir .]
+    python -m loop.run_agent --variant raw-api-gemini --out-dir OUT [--workdir .]
 
 Reads OUT/case.json, writes OUT/run_result.json. The agent edits files in --workdir.
-It never gets a GitHub token: the child process environment is built from an allowlist.
+It never gets a GitHub token: child process environments are built from an allowlist.
 Whether the fix is any good is NOT decided here; the harness re-checks it afterwards.
+Variants and models live in loop/models.toml. A variant that cannot run here (no key,
+paid with a $0 budget, local-only in CI) is recorded as skipped, not run.
 """
 
 import argparse
@@ -19,10 +21,12 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from string import Template
 
+from loop.models import Variant, equivalent_cost, unavailable_reason, variants
+
 PROMPT_PATH = Path(__file__).parent / "prompts" / "fix_parser.md"
 MAX_TURNS = 30
 AGENT_TIMEOUT_S = 20 * 60
-DEFAULT_RUN_BUDGET_USD = 2.0
+DEFAULT_RUN_BUDGET_USD = 0.0  # free tier by default
 
 ALLOWED_TOOLS = "Read,Edit,Write,Glob,Grep,Bash(python -m pytest:*),Bash(uv run pytest:*)"
 DISALLOWED_TOOLS = "WebFetch,WebSearch,Bash(git push:*),Bash(gh:*),Bash(curl:*),Bash(wget:*)"
@@ -52,21 +56,7 @@ ENV_ALLOWLIST = (
 )
 
 
-@dataclass(frozen=True)
-class Variant:
-    name: str
-    kind: str  # "claude-code" | "raw-api"
-    model: str
-
-
-VARIANTS = {
-    v.name: v
-    for v in (
-        Variant("claude-code-sonnet", "claude-code", "claude-sonnet-5-5"),
-        Variant("claude-code-haiku", "claude-code", "claude-haiku-5-5"),
-        Variant("raw-api-sonnet", "raw-api", "claude-sonnet-5-5"),
-    )
-}
+VARIANTS: dict[str, Variant] = variants()
 
 
 @dataclass
@@ -74,14 +64,34 @@ class RunResult:
     variant: str
     kind: str
     model: str
-    cost_usd: float | None
+    cost_usd: float | None  # actual spend: 0.0 on a free tier or a local model
     turns: int | None
     duration_ms: int
-    subtype: str | None  # "success", "error_max_turns", "error_max_budget_usd", ...
+    subtype: str | None  # "success", "error_max_turns", "rate_limited", "skipped", ...
     is_error: bool
     result_text: str
     over_budget: bool = False
     timed_out: bool = False
+    provider: str = ""
+    tokens_in: int | None = None
+    tokens_out: int | None = None
+    equivalent_cost_usd: float | None = None  # same tokens at the paid price (models.toml)
+
+    @classmethod
+    def empty(cls, variant: Variant, subtype: str, text: str = "", **extra) -> "RunResult":
+        return cls(
+            variant=variant.name,
+            kind=variant.kind,
+            model=variant.model,
+            cost_usd=extra.pop("cost_usd", None),
+            turns=extra.pop("turns", None),
+            duration_ms=extra.pop("duration_ms", 0),
+            subtype=subtype,
+            is_error=subtype != "success",
+            result_text=text,
+            provider=variant.provider_name,
+            **extra,
+        )
 
 
 def build_prompt(case: dict) -> str:
@@ -89,8 +99,15 @@ def build_prompt(case: dict) -> str:
     return template.safe_substitute({k: str(v) for k, v in case.items()})
 
 
-def agent_env(config_dir: Path) -> dict[str, str]:
+def base_env() -> dict[str, str]:
+    """Allowlisted environment with no keys or tokens, for anything that runs agent code."""
     env = {k: os.environ[k] for k in ENV_ALLOWLIST if k in os.environ}
+    assert not any("TOKEN" in k or "KEY" in k for k in env), "a secret leaked into the env"
+    return env
+
+
+def agent_env(config_dir: Path) -> dict[str, str]:
+    env = base_env()
     env["ANTHROPIC_API_KEY"] = os.environ.get("ANTHROPIC_API_KEY", "")
     env["DISABLE_AUTOUPDATER"] = "1"
     # Fresh config dir: no personal login, settings or user-level CLAUDE.md leak into runs,
@@ -135,56 +152,56 @@ def run_claude_code(variant: Variant, prompt: str, workdir: Path, budget: float)
             )
     except subprocess.TimeoutExpired:
         elapsed = int((time.monotonic() - started) * 1000)
-        return RunResult(
-            variant.name,
-            variant.kind,
-            variant.model,
-            None,
-            None,
-            elapsed,
-            "timeout",
-            True,
-            "",
-            timed_out=True,
-        )
+        return RunResult.empty(variant, "timeout", duration_ms=elapsed, timed_out=True)
     elapsed = int((time.monotonic() - started) * 1000)
     try:
         out = json.loads(proc.stdout)
     except json.JSONDecodeError:
         text = (proc.stdout + proc.stderr)[-4000:]
-        return RunResult(
-            variant.name,
-            variant.kind,
-            variant.model,
-            None,
-            None,
-            elapsed,
-            f"exit_{proc.returncode}",
-            True,
-            text,
-        )
+        return RunResult.empty(variant, f"exit_{proc.returncode}", text, duration_ms=elapsed)
+    usage = out.get("usage") or {}
+    cost = out.get("total_cost_usd")
     return RunResult(
         variant=variant.name,
         kind=variant.kind,
         model=variant.model,
-        cost_usd=out.get("total_cost_usd"),
+        cost_usd=cost,
         turns=out.get("num_turns"),
         duration_ms=out.get("duration_ms") or elapsed,
         subtype=out.get("subtype"),
         is_error=bool(out.get("is_error")),
         result_text=str(out.get("result") or "")[-4000:],
+        provider=variant.provider_name,
+        tokens_in=sum(
+            usage.get(k) or 0
+            for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+        )
+        or None,
+        tokens_out=usage.get("output_tokens"),
+        equivalent_cost_usd=cost,  # Claude Code bills the API key: actual = paid cost
     )
 
 
 def run_variant(variant: Variant, case: dict, workdir: Path, budget: float) -> RunResult:
+    reason = unavailable_reason(variant, budget)
+    if reason:
+        return RunResult.empty(variant, "skipped", f"skipped: {reason}")
     prompt = build_prompt(case)
     if variant.kind == "claude-code":
         result = run_claude_code(variant, prompt, workdir, budget)
+    elif variant.kind == "baseline":
+        from loop.baseline_agent import run_baseline
+
+        result = run_baseline(variant, case, workdir)
     else:
         from loop.raw_agent import run_raw_agent  # only needs the SDK for this variant
 
         result = run_raw_agent(variant, prompt, workdir, budget, max_turns=MAX_TURNS)
-    result.over_budget = result.cost_usd is not None and result.cost_usd > budget
+    if result.equivalent_cost_usd is None and result.tokens_in is not None:
+        result.equivalent_cost_usd = equivalent_cost(
+            variant.model, result.tokens_in, result.tokens_out or 0
+        )
+    result.over_budget = bool(variant.paid and (result.cost_usd or 0) > budget)
     return result
 
 
@@ -199,8 +216,6 @@ def main(argv: list[str] | None = None) -> int:
         default=float(os.environ.get("RUN_BUDGET_USD") or DEFAULT_RUN_BUDGET_USD),
     )
     args = parser.parse_args(argv)
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        raise SystemExit("ANTHROPIC_API_KEY is not set")
 
     case = json.loads((args.out_dir / "case.json").read_text(encoding="utf-8"))
     result = run_variant(VARIANTS[args.variant], case, args.workdir, args.run_budget_usd)

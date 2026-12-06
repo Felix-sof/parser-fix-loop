@@ -3,8 +3,14 @@
 The ledger lives on the `ledger` branch (main is protected and only changes via PRs).
 The workflow fetches it before the budget check and pushes the new row after the run.
 
-    python -m loop.ledger budget --ledger L --monthly-usd 20   # sets over_budget output
+    python -m loop.ledger budget --ledger L --monthly-usd 0 --variant raw-api-gemini
     python -m loop.ledger record --out-dir D --ledger L          # builds + appends a row
+
+Budget rule: a cap of 0 is valid. Free variants (free tier, local model, no-model
+baseline) always pass the gate, because they spend nothing. Paid variants pass only
+while this month's actual spend is below the cap, so with a cap of 0 they never run.
+Every row records actual cost and the "equivalent paid cost" (same tokens at the paid
+price in loop/models.toml, with that table's source URL and date).
 """
 
 import argparse
@@ -13,6 +19,8 @@ import os
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+
+from loop import models
 
 LEDGER_PATH = Path("runs/ledger.jsonl")
 
@@ -33,15 +41,26 @@ def append(row: dict, path: Path = LEDGER_PATH) -> None:
         handle.write(json.dumps(row, sort_keys=True) + "\n")
 
 
-def month_cost(rows: list[dict], month: str) -> float:
-    """Total cost_usd of rows whose ts starts with `month` ("YYYY-MM")."""
-    return round(
-        sum(r.get("cost_usd") or 0.0 for r in rows if r.get("ts", "").startswith(month)), 4
-    )
+def month_cost(rows: list[dict], month: str, field: str = "cost_usd") -> float:
+    """Total of `field` (actual cost by default) over rows whose ts starts with "YYYY-MM"."""
+    return round(sum(r.get(field) or 0.0 for r in rows if r.get("ts", "").startswith(month)), 4)
+
+
+def over_budget(spent: float, monthly_usd: float, variant: str | None) -> bool:
+    """Free variants never hit the gate; paid ones stop once spend reaches the cap."""
+    found = models.variants().get(variant or "")
+    if found is not None and not found.paid:
+        return False
+    return spent >= monthly_usd
 
 
 def _load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _pricing(model: str | None) -> dict | None:
+    """The price behind equivalent_cost_usd, so every row says where its figure came from."""
+    return models.price(model) if model else None
 
 
 def build_row(out_dir: Path, run_budget_usd: float | None) -> dict:
@@ -66,7 +85,12 @@ def build_row(out_dir: Path, run_budget_usd: float | None) -> dict:
         "detected_at": detect.get("ts"),
         "variant": agent.get("variant"),
         "model": agent.get("model"),
-        "cost_usd": cost,
+        "provider": agent.get("provider"),
+        "tokens_in": agent.get("tokens_in"),
+        "tokens_out": agent.get("tokens_out"),
+        "cost_usd": cost,  # actual spend; 0.0 on a free tier
+        "equivalent_cost_usd": agent.get("equivalent_cost_usd"),
+        "pricing": _pricing(agent.get("model")),
         "turns": agent.get("turns"),
         "duration_ms": agent.get("duration_ms"),
         "agent_subtype": agent.get("subtype"),
@@ -101,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     budget = sub.add_parser("budget", help="compare this month's spend to the cap")
     budget.add_argument("--ledger", type=Path, default=LEDGER_PATH)
     budget.add_argument("--monthly-usd", type=float, required=True)
+    budget.add_argument("--variant", default=None, help="free variants always pass")
     record = sub.add_parser("record", help="build a row from run artifacts and append it")
     record.add_argument("--out-dir", type=Path, required=True)
     record.add_argument("--ledger", type=Path, default=LEDGER_PATH)
@@ -111,7 +136,9 @@ def main(argv: list[str] | None = None) -> int:
         month = datetime.now(UTC).strftime("%Y-%m")
         spent = month_cost(read(args.ledger), month)
         _set_output("month_spent_usd", f"{spent:.4f}")
-        _set_output("over_budget", "true" if spent >= args.monthly_usd else "false")
+        _set_output(
+            "over_budget", "true" if over_budget(spent, args.monthly_usd, args.variant) else "false"
+        )
         return 0
 
     row = build_row(args.out_dir, args.run_budget_usd)
