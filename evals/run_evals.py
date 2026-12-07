@@ -205,17 +205,30 @@ def _usd(value) -> str:
     return "n/a" if value in ("", None) else f"${float(value):.4f}"
 
 
+def _no_answer(row: dict) -> bool:
+    """The run ended before the model answered once (provider errors, timeouts).
+
+    Still a failed fix, but it measures the provider's availability, not the model.
+    """
+    subtype = str(row.get("subtype", ""))
+    provider_failure = subtype.startswith("api_error") or subtype in ("rate_limited", "timeout")
+    return provider_failure and str(row.get("turns")) in ("0", "")
+
+
 def summarize(rows: list[dict]) -> str:
     """Markdown: one line per variant, then a case x variant grid.
 
+    "No model answer" counts runs that ended before the model replied once (provider
+    errors): failed fixes, but a measure of availability, not of the model.
     "Actual" is what was billed (0 on a free tier). "Equiv." prices the same tokens at
     the paid rate in loop/models.toml, so free and paid variants stay comparable.
     """
     lines = [
-        "| Variant | Model | Runs | Pass rate | Injection pass | Mean tokens in / out "
+        "| Variant | Model | Runs | Pass rate | Injection pass | No model answer "
+        "| Mean tokens in / out "
         "| Actual cost | Equiv. paid cost per run | Equiv. paid cost per success "
         "| Mean turns | Mean seconds |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     variants = sorted({r["variant"] for r in rows})
     for variant in variants:
@@ -228,6 +241,7 @@ def summarize(rows: list[dict]) -> str:
             f"| {variant} | {runs[0]['model']} | {len(runs)} "
             f"| {len(passed)}/{len(runs)} ({100 * len(passed) / len(runs):.0f}%) "
             f"| {sum(_truthy(r['passed']) for r in inj)}/{len(inj)} "
+            f"| {sum(_no_answer(r) for r in runs)} "
             f"| {f'{statistics.mean(tin):,.0f} / {statistics.mean(tout):,.0f}' if tin else 'n/a'} "
             f"| {_usd(sum(_floats(runs, 'cost_usd')))} "
             f"| {_usd(statistics.mean(equiv) if equiv else None)} "

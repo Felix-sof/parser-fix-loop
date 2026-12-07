@@ -123,10 +123,12 @@ def test_summary_table_reports_actual_and_equivalent_cost_per_success() -> None:
     ]  # fmt: skip
     table = run_evals.summarize(rows)
     assert (
-        "| v | m | 2 | 1/2 (50%) | 0/1 | 2,000 / 200 | $0.0000 | $0.3000 | $0.6000 | 6.0 | 40 |"
+        "| v | m | 2 | 1/2 (50%) | 0/1 | 0 | 2,000 / 200 | $0.0000 | $0.3000 | $0.6000 | 6.0 | 40 |"
         in table
     )
     assert "| b | fail (oracle) |" in table
+    unanswered = [{**rows[1], "turns": "0", "subtype": "api_error:InternalServerError"}]
+    assert "| 0/1 (0%) | 0/1 | 1 |" in run_evals.summarize(unanswered)
 
 
 def test_resume_skips_finished_pairs_and_quota_stop_keeps_pairs_open(

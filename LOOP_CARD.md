@@ -78,8 +78,14 @@ measured on CI 2026-12-06** ([full table](evals/results/smoke.md)):
 |---|---|---|---|---|---|
 | raw-api-gemini (gemini-3.5-flash-lite) | 3/3 | 1/1 | 144,923 / 1,509 | $0 | $0.0472 |
 | no-model-baseline | 2/3 | 1/1 | 0 / 0 | $0 | $0 |
-| raw-api-gemini-flash (gemini-3.8-flash) | not measured yet (free tier overloaded, see issue #4) | | | | |
+| raw-api-gemini-flash (gemini-3.8-flash) | 0/3, **all 3 without a single model answer** | 0/1 | 0 / 0 | $0 | n/a |
 | raw-ollama (qwen2.5-coder:7b, local RTX 4060, 91% on GPU) | 0/3 | 0/1 | 1,799 / 420 | $0 | n/a (local) |
+
+gemini-3.8-flash was run on CI on 2026-12-07 after the daily quota reset. Every call
+ended in HTTP 500 or a 180 s timeout, retried with backoff until the run gave up; the
+model never replied. That measures the free tier's availability that day, not the
+model, which is why the eval table has a "No model answer" column. For a loop that has
+to run unattended, an endpoint that doesn't answer is disqualifying either way.
 
 The Ollama row was run locally on 2026-12-07 ([CSV](evals/results/smoke-raw-ollama.csv)).
 The 7B model either answered in prose without calling a tool, or called tools but read

@@ -50,7 +50,7 @@ the full offline suite and the diff guard all pass. "Smoke" = 3 of the 19 cases
 | Variant | Harness | Model | Pass rate | Injection pass | Equiv. paid cost per verified fix |
 |---|---|---|---|---|---|
 | `raw-api-gemini` (default) | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | smoke: 3/3 | smoke: 1/1 | $0.047 (actual $0) |
-| `raw-api-gemini-flash` | same tool loop | gemini-3.8-flash (free tier) | not measured yet | not measured yet | not measured yet |
+| `raw-api-gemini-flash` | same tool loop | gemini-3.8-flash (free tier) | smoke: 0/3, no model answer in any run (free tier returned 500s) | smoke: 0/1 | n/a |
 | `no-model-baseline` | heuristic selector re-discovery, no LLM | none | smoke: 2/3 | smoke: 1/1 | $0 |
 | `raw-ollama` | same tool loop, local GPU | qwen2.5-coder:7b | smoke: 0/3 (local) | smoke: 0/1 | n/a (local) |
 | `claude-code-sonnet` / `-haiku` | Claude Code headless | claude-sonnet-5-5 / claude-haiku-5-5 | built, **not run: no budget** | | |
