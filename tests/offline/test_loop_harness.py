@@ -97,7 +97,10 @@ def _visible_text(html: str) -> str:
 
 @pytest.mark.parametrize("target", sorted(TARGETS))
 def test_demo_break_keeps_visible_data(target: str) -> None:
-    html = next((FIXTURES / target).glob("*.html")).read_text(encoding="utf-8")
+    # A reviewed fixture, in a fixed order: glob order differs between OSes, and a
+    # harness-added broken page (no .expected.json) must never be picked.
+    reviewed = sorted((FIXTURES / target).glob("*.expected.json"))[0]
+    html = reviewed.with_name(reviewed.name.replace(".expected.json", ".html")).read_text("utf-8")
     name, broken = demo_break(target, html, breaks=lambda h: True)
     assert name.startswith("rename_class:")
     assert broken != html
