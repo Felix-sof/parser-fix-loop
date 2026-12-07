@@ -33,7 +33,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VARIANTS: ${{ inputs.variants || 'raw-api-gemini,no-model-baseline' }}
+  VARIANTS: ${{ inputs.variants || 'raw-api-gemini,no-model-baseline,cascade-gemini' }}
   MATRIX_NAME: ${{ inputs.matrix_name || 'matrix' }}
 
 jobs:
