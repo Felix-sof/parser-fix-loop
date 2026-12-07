@@ -79,6 +79,12 @@ measured on CI 2026-12-06** ([full table](evals/results/smoke.md)):
 | raw-api-gemini (gemini-3.5-flash-lite) | 3/3 | 1/1 | 144,923 / 1,509 | $0 | $0.0472 |
 | no-model-baseline | 2/3 | 1/1 | 0 / 0 | $0 | $0 |
 | raw-api-gemini-flash (gemini-3.8-flash) | not measured yet (free tier overloaded, see issue #4) | | | | |
+| raw-ollama (qwen2.5-coder:7b, local RTX 4060, 91% on GPU) | 0/3 | 0/1 | 1,799 / 420 | $0 | n/a (local) |
+
+The Ollama row was run locally on 2026-12-07 ([CSV](evals/results/smoke-raw-ollama.csv)).
+The 7B model either answered in prose without calling a tool, or called tools but read
+past the end of the page (offsets up to 320,000 in a 32,732-character file) until it
+stopped. It never edited the parser.
 
 Three cases is a smoke test, not a verdict. The full 19-case matrix runs from `evals.yml`
 and resumes across days.
@@ -128,6 +134,10 @@ fixes per week from the ledger. Until both exist this field stays empty on purpo
   fixed exactly that rename, and the loop's own re-test rejected the correct fix (issue #1).
   The tests now build their case the way the demo does: a rename the current parser can't
   handle.
+- **Found and fixed: tool calls written as text.** The first local Ollama run scored 0/3
+  because qwen2.5-coder puts its tool call into the message text instead of `tool_calls`,
+  so the loop ended every case after one call. That run was discarded. The tool loop now
+  accepts such JSON (only for its four tool names); the rerun above is the measured result.
 - **Not the default: `gemini-3.8-flash`.** It is the stronger Flash model, but its free tier
   is reported at about 20 requests a day (the official rate-limit page doesn't list the
   numbers). One agent fix takes 8-15 calls and the canary and evals share one quota per
