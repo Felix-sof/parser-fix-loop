@@ -280,3 +280,26 @@ def test_baseline_leaves_no_half_fix_when_it_cannot_help(tmp_path: Path) -> None
         assert (workdir / "parsers" / "hn.py").read_text(encoding="utf-8") == before
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
+
+
+def test_text_tool_calls_are_parsed_only_for_known_tools() -> None:
+    content = 'ok {"name": "read_file", "arguments": {"path": "parsers/hn.py"}} {"name": "rm"}'
+    calls = raw_agent.text_tool_calls(content, turn=3)
+    assert [c["function"]["name"] for c in calls] == ["read_file"]
+    assert json.loads(calls[0]["function"]["arguments"]) == {"path": "parsers/hn.py"}
+    assert calls[0]["id"] == "text-3-0"
+    assert raw_agent.text_tool_calls("All done, the selector is fixed.", 1) == []
+
+
+def test_raw_agent_runs_tool_calls_written_as_text(tmp_path: Path) -> None:
+    (tmp_path / "parsers").mkdir()
+    text_call = json.dumps(
+        {"name": "write_file", "arguments": {"path": "parsers/hn.py", "content": "Y = 2\n"}}
+    )
+    client = FakeClient([_completion(content=text_call), _completion(content="done")])
+    result = raw_agent.run_raw_agent(_gemini(), "PROMPT", tmp_path, budget=0.0, client=client)
+    assert (tmp_path / "parsers" / "hn.py").read_text() == "Y = 2\n"
+    assert (result.subtype, result.turns) == ("success", 2)
+    history = client.requests[-1]
+    assert history[2]["tool_calls"][0]["function"]["name"] == "write_file"
+    assert history[3]["role"] == "tool" and history[3]["tool_call_id"] == "text-1-0"

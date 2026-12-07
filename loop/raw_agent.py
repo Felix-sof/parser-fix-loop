@@ -209,6 +209,43 @@ def _assistant_message(message) -> dict:
     return dumped
 
 
+TOOL_NAMES = {tool["function"]["name"] for tool in TOOLS}
+
+
+def text_tool_calls(content: str | None, turn: int) -> list[dict]:
+    """Tool calls a model wrote as JSON text instead of in `tool_calls`.
+
+    qwen2.5-coder via Ollama's OpenAI endpoint answers with content like
+    '{"name": "read_file", "arguments": {"path": "parsers/hn.py"}}'. Only objects naming
+    one of our tools with an arguments object count; anything else stays a final answer.
+    Returned in the structured tool_calls shape, so the history the model sees is normal.
+    """
+    decoder, calls, index = json.JSONDecoder(), [], 0
+    text = content or ""
+    while (start := text.find("{", index)) >= 0:
+        try:
+            obj, index = decoder.raw_decode(text, start)
+        except json.JSONDecodeError:
+            index = start + 1
+            continue
+        if (
+            isinstance(obj, dict)
+            and obj.get("name") in TOOL_NAMES
+            and isinstance(obj.get("arguments", {}), dict)
+        ):
+            calls.append(
+                {
+                    "id": f"text-{turn}-{len(calls)}",
+                    "type": "function",
+                    "function": {
+                        "name": obj["name"],
+                        "arguments": json.dumps(obj.get("arguments", {})),
+                    },
+                }
+            )
+    return calls
+
+
 def run_raw_agent(
     variant: Variant,
     prompt: str,
@@ -263,20 +300,25 @@ def run_raw_agent(
                     usage.completion_tokens or 0, (usage.total_tokens or 0) - prompt_tokens
                 )
             choice = response.choices[0]
-            message = choice.message
-            messages.append(_assistant_message(message))
-            final_text = message.content or final_text
-            if not message.tool_calls:
+            message = _assistant_message(choice.message)
+            calls = message.get("tool_calls") or text_tool_calls(message["content"], turns)
+            if calls and not message.get("tool_calls"):
+                log(f"{len(calls)} tool call(s) parsed from text content")
+                message = {"role": "assistant", "content": None, "tool_calls": calls}
+            messages.append(message)
+            final_text = choice.message.content or final_text
+            if not calls:
                 subtype = "success" if choice.finish_reason == "stop" else str(choice.finish_reason)
                 break
-            for call in message.tool_calls:
+            for call in calls:
+                name = call["function"]["name"]
                 try:
-                    args = json.loads(call.function.arguments or "{}")
-                    output = run_tool(workdir, call.function.name, args)
+                    args = json.loads(call["function"].get("arguments") or "{}")
+                    output = run_tool(workdir, name, args)
                 except Exception as exc:  # tool errors go back to the model, not up
                     output = f"ERROR {type(exc).__name__}: {exc}"
-                log(f"tool {call.function.name}: {output.splitlines()[0][:100] if output else ''}")
-                messages.append({"role": "tool", "tool_call_id": call.id, "content": output})
+                log(f"tool {name}: {output.splitlines()[0][:100] if output else ''}")
+                messages.append({"role": "tool", "tool_call_id": call["id"], "content": output})
     except QuotaExhausted as exc:
         subtype, final_text = "rate_limited", str(exc)
     except openai.APIError as exc:
