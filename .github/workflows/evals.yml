@@ -122,24 +122,26 @@ jobs:
           pattern: evals-*
           merge-multiple: true
           path: ${{ runner.temp }}/results
-      - name: Summarize
-        run: |
-          shopt -s nullglob
-          files=("$RUNNER_TEMP"/results/"$MATRIX_NAME"-*.csv)
-          if [ ${#files[@]} -eq 0 ]; then echo "no results"; exit 0; fi
-          uv run python -m evals.run_evals --summarize "${files[@]}" \
-            --out "$RUNNER_TEMP/results/$MATRIX_NAME.md" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Commit results to the eval-results branch
+      - name: Merge with earlier results on the eval-results branch, summarize, commit
+        # The branch is checked out in a separate worktree so the code from main stays
+        # available. This run's CSVs replace the branch's copies (the run job started from
+        # them and only appended); CSVs of other variants stay. The summary covers all.
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="$RUNNER_TEMP/eval-results"
           if git fetch -q origin eval-results; then
-            git switch -q -C eval-results FETCH_HEAD
+            git worktree add -q -B eval-results "$branch" FETCH_HEAD
           else
-            git switch -q --orphan eval-results
+            git worktree add -q --orphan -b eval-results "$branch"
           fi
-          mkdir -p evals/results
-          cp "$RUNNER_TEMP"/results/"$MATRIX_NAME"* evals/results/ 2>/dev/null || true
+          mkdir -p "$branch/evals/results"
+          shopt -s nullglob
+          for f in "$RUNNER_TEMP"/results/"$MATRIX_NAME"-*.csv; do cp "$f" "$branch/evals/results/"; done
+          files=("$branch"/evals/results/"$MATRIX_NAME"-*.csv)
+          if [ ${#files[@]} -eq 0 ]; then echo "no results"; exit 0; fi
+          uv run python -m evals.run_evals --summarize "${files[@]}"             --out "$branch/evals/results/$MATRIX_NAME.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          cd "$branch"
           git add evals/results
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -qm "evals: run ${GITHUB_RUN_ID} (${MATRIX_NAME})"
