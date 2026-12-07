@@ -22,7 +22,9 @@ and variants that cannot run here (no key, local-only in CI) are skipped with a 
 import argparse
 import csv
 import json
+import os
 import shutil
+import stat
 import statistics
 import subprocess
 import sys
@@ -69,6 +71,17 @@ def _git(workdir: Path, *args: str) -> str:
         cwd=workdir, capture_output=True, text=True, encoding="utf-8", timeout=120, check=True,
     )  # fmt: skip
     return proc.stdout
+
+
+def remove_workdir(path: Path) -> None:
+    """Delete a work directory, including git's read-only object files on Windows."""
+
+    def make_writable_and_retry(func, target, _exc) -> None:
+        os.chmod(target, stat.S_IWRITE)
+        func(target)
+
+    if path.exists():
+        shutil.rmtree(path, onexc=make_writable_and_retry)
 
 
 def make_workdir(case: dict, broken: Path) -> tuple[Path, dict]:
@@ -158,7 +171,7 @@ def run_one(case: dict, variant_name: str, run_budget: float) -> dict:
         else:
             scored = score(workdir, case, broken)
     finally:
-        shutil.rmtree(workdir, ignore_errors=True)
+        remove_workdir(workdir)
     return {
         "case": case["id"],
         "variant": variant_name,

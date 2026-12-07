@@ -4,7 +4,6 @@ No network: the OpenAI-compatible client is faked.
 """
 
 import json
-import shutil
 from datetime import date
 from pathlib import Path
 
@@ -279,7 +278,7 @@ def test_baseline_leaves_no_half_fix_when_it_cannot_help(tmp_path: Path) -> None
         assert result.subtype != "success"
         assert (workdir / "parsers" / "hn.py").read_text(encoding="utf-8") == before
     finally:
-        shutil.rmtree(workdir, ignore_errors=True)
+        run_evals.remove_workdir(workdir)
 
 
 def test_text_tool_calls_are_parsed_only_for_known_tools() -> None:

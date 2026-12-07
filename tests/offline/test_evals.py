@@ -3,6 +3,7 @@
 Uses fake agents (plain functions editing files), so no model and no cost.
 """
 
+import csv
 import json
 import shutil
 from pathlib import Path
@@ -189,3 +190,30 @@ def test_cases_the_current_parser_already_handles_are_skipped(
     monkeypatch.setattr(run_evals, "run_one", lambda *a: pytest.fail("must not run"))
     run_evals.main(["--variants", "no-model-baseline", "--csv", str(tmp_path / "out.csv")])
     assert "skip solved: the current parser already handles it" in capsys.readouterr().out
+
+
+@needs_cases  # recursion guard, see test_scoring
+def test_manual_fix_timer_scores_like_an_agent_run(
+    monkeypatch, rename_case, tmp_path: Path
+) -> None:
+    from evals import time_manual_fix
+
+    case, new_class = rename_case
+    seen = {}
+
+    def make_and_remember(*args):
+        seen["workdir"], agent_case = run_evals.make_workdir(*args)
+        return seen["workdir"], agent_case
+
+    monkeypatch.setattr(time_manual_fix, "make_workdir", make_and_remember)
+    out = tmp_path / "manual.csv"
+    # The "human" fixes the parser while the clock runs, then presses Enter.
+    time_manual_fix.main(
+        ["--case", case["id"], "--out", str(out)],
+        wait=lambda prompt: _fix_rename(new_class)(seen["workdir"]),
+    )
+    with out.open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert rows[0]["case"] == case["id"] and rows[0]["passed"] == "True", rows
+    assert float(rows[0]["seconds"]) >= 0
+    assert not seen["workdir"].exists()  # cleaned up
