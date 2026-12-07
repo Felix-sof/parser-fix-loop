@@ -239,6 +239,24 @@ def summarize(rows: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def is_stale(case: dict) -> bool:
+    """True if the current parser already gets this case exactly right.
+
+    Happens once a fix for that breakage is merged. Running agents on it would only
+    measure "changed nothing", so such cases are skipped and reported, not scored.
+    """
+    case_dir = CASES_DIR / case["id"]
+    if not (case_dir / "broken.html").exists() or "target" not in case:
+        return False
+    html = (case_dir / "broken.html").read_text(encoding="utf-8")
+    expected = json.loads((case_dir / "hidden_expected.json").read_text(encoding="utf-8"))
+    try:
+        actual = [m.model_dump(mode="json") for m in TARGETS[case["target"]].parse(html)]
+    except Exception:
+        return False
+    return actual == expected
+
+
 def _done_pairs(path: Path) -> set[tuple[str, str]]:
     if not path.exists():
         return set()
@@ -293,6 +311,9 @@ def main(argv: list[str] | None = None) -> int:
         if new_file:
             writer.writeheader()
         for case in cases:  # case-major order: a stop leaves variants comparable
+            if is_stale(case):
+                print(f"skip {case['id']}: the current parser already handles it (stale case)")
+                continue
             for name in variants:
                 variant = VARIANTS[name]
                 if (case["id"], name) in done or name in exhausted:

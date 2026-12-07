@@ -4,6 +4,7 @@ Uses fake agents (plain functions editing files), so no model and no cost.
 """
 
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -173,3 +174,18 @@ def test_paid_and_local_variants_are_skipped_without_budget_or_outside_ci(
     out = capsys.readouterr().out
     assert "skip claude-code-sonnet: ANTHROPIC_API_KEY is not set" in out
     assert "skip raw-ollama: ollama is local-only and never runs in CI" in out
+
+
+def test_cases_the_current_parser_already_handles_are_skipped(
+    monkeypatch, capsys, tmp_path: Path
+) -> None:
+    case_dir = tmp_path / "solved"
+    case_dir.mkdir()
+    source = Path(__file__).parent / "fixtures" / "hn" / "20261206-front"
+    shutil.copy(source.with_suffix(".html"), case_dir / "broken.html")  # nothing broken
+    shutil.copy(source.with_suffix(".expected.json"), case_dir / "hidden_expected.json")
+    (case_dir / "meta.json").write_text(json.dumps({"id": "solved", "target": "hn"}))
+    monkeypatch.setattr(run_evals, "CASES_DIR", tmp_path)
+    monkeypatch.setattr(run_evals, "run_one", lambda *a: pytest.fail("must not run"))
+    run_evals.main(["--variants", "no-model-baseline", "--csv", str(tmp_path / "out.csv")])
+    assert "skip solved: the current parser already handles it" in capsys.readouterr().out
