@@ -83,7 +83,7 @@ fix**, with injection cases as a hard filter.
   wrappers. It fails every case where the data moved or changed format (moved
   attributes, new number and date formats, split headers, `article` → `div`, reordered
   rows).
-- gemini-3.5-flash-lite fixed all of those. Its one failure is `hn-row-order` (marked
+- gemini-3.5-flash-lite fixed all of those but one: `hn-row-order` (marked
   *hard*: the metadata row now comes before its title row). It used all 30 turns and
   stopped at the cap (`error_max_turns`) with 29 of 30 items still wrong. The cap did
   its job, and the run would have become an issue, not a PR.
