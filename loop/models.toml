@@ -33,6 +33,7 @@ eval_sleep_s = 0
 
 # --- Variants (what run_agent / run_evals accept) ---------------------------------------
 # kind: raw-api (loop/raw_agent.py), baseline (loop/baseline_agent.py, no model),
+#       cascade (the baseline first; the raw-api tool loop only if the baseline fails),
 #       claude-code (headless Claude Code CLI; paid, needs ANTHROPIC_API_KEY)
 # A raw-api variant may override the provider's model and any provider setting.
 
@@ -55,6 +56,11 @@ provider = "ollama"
 
 [variants.no-model-baseline]
 kind = "baseline"
+
+# No model call when a selector swap is enough; gemini-3.5-flash-lite otherwise.
+[variants.cascade-gemini]
+kind = "cascade"
+provider = "gemini"
 
 [variants.claude-code-sonnet]
 kind = "claude-code"

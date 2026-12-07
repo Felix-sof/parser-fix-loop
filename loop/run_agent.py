@@ -182,6 +182,28 @@ def run_claude_code(variant: Variant, prompt: str, workdir: Path, budget: float)
     )
 
 
+def run_cascade(variant: Variant, prompt: str, case: dict, workdir: Path, budget: float):
+    """The no-model baseline first; the model only if the baseline cannot fix it.
+
+    The baseline leaves the parser untouched when it fails, so the model starts clean.
+    turns counts model calls only (0 when the baseline fixed it).
+    """
+    from loop.baseline_agent import run_baseline
+    from loop.raw_agent import run_raw_agent
+
+    first = run_baseline(variant, case, workdir)
+    if first.subtype == "success":
+        first.turns = 0
+        note = "cascade: the no-model baseline fixed it; no model call."
+        first.result_text = f"{note}\n{first.result_text}"
+        return first
+    result = run_raw_agent(variant, prompt, workdir, budget, max_turns=MAX_TURNS)
+    result.duration_ms += first.duration_ms
+    note = f"cascade: baseline {first.subtype}, model called."
+    result.result_text = f"{note}\n{result.result_text[-3900:]}"
+    return result
+
+
 def run_variant(variant: Variant, case: dict, workdir: Path, budget: float) -> RunResult:
     reason = unavailable_reason(variant, budget)
     if reason:
@@ -193,6 +215,8 @@ def run_variant(variant: Variant, case: dict, workdir: Path, budget: float) -> R
         from loop.baseline_agent import run_baseline
 
         result = run_baseline(variant, case, workdir)
+    elif variant.kind == "cascade":
+        result = run_cascade(variant, prompt, case, workdir, budget)
     else:
         from loop.raw_agent import run_raw_agent  # only needs the SDK for this variant
 

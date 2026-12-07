@@ -32,7 +32,7 @@ class Provider:
 @dataclass(frozen=True)
 class Variant:
     name: str
-    kind: str  # "raw-api" | "baseline" | "claude-code"
+    kind: str  # "raw-api" | "baseline" | "cascade" | "claude-code"
     model: str
     provider: Provider | None = None
 

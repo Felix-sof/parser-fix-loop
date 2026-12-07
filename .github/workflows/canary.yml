@@ -18,7 +18,7 @@ on:
         type: choice
         # raw-ollama is not offered: it is local-only and refuses to run in CI.
         options:
-          [raw-api-gemini, raw-api-gemini-flash, no-model-baseline, claude-code-sonnet, claude-code-haiku]
+          [raw-api-gemini, cascade-gemini, raw-api-gemini-flash, no-model-baseline, claude-code-sonnet, claude-code-haiku]
         default: raw-api-gemini
 
 permissions: {}
@@ -144,7 +144,7 @@ jobs:
         env:
           # Only the key the variant needs. A claude-code variant without a key or with a
           # $0 budget is recorded as skipped and ends in an issue, never in a paid call.
-          GEMINI_API_KEY: ${{ startsWith(env.VARIANT, 'raw-api-gemini') && secrets.GEMINI_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ contains(env.VARIANT, 'gemini') && secrets.GEMINI_API_KEY || '' }}
           ANTHROPIC_API_KEY: ${{ startsWith(env.VARIANT, 'claude-code') && secrets.ANTHROPIC_API_KEY || '' }}
           RUN_BUDGET_USD: ${{ vars.RUN_BUDGET_USD || '0' }}
         run: uv run python -m loop.run_agent --variant "$VARIANT" --out-dir "$LOOP_OUT"

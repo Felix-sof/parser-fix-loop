@@ -302,3 +302,59 @@ def test_raw_agent_runs_tool_calls_written_as_text(tmp_path: Path) -> None:
     history = client.requests[-1]
     assert history[2]["tool_calls"][0]["function"]["name"] == "write_file"
     assert history[3]["role"] == "tool" and history[3]["tool_call_id"] == "text-1-0"
+
+
+# --- cascade: no-model baseline first, the model only if it fails ----------------------
+
+
+def test_cascade_variant_is_free_and_needs_the_provider_key(monkeypatch) -> None:
+    cascade = models.variants()["cascade-gemini"]
+    assert cascade.kind == "cascade" and cascade.provider.name == "gemini"
+    assert cascade.model == models.variants()["raw-api-gemini"].model
+    assert not cascade.paid
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert "GEMINI_API_KEY" in models.unavailable_reason(cascade, 0.0)
+
+
+def _fake_steps(monkeypatch, baseline_subtype: str) -> list[str]:
+    from loop import baseline_agent
+
+    calls: list[str] = []
+
+    def fake_baseline(variant, case, workdir):
+        calls.append("baseline")
+        return run_agent.RunResult.empty(
+            variant, baseline_subtype, "lost selectors: [...]", cost_usd=0.0, turns=3,
+            duration_ms=1000, tokens_in=0, tokens_out=0, equivalent_cost_usd=0.0,
+        )  # fmt: skip
+
+    def fake_model(variant, prompt, workdir, budget, max_turns):
+        calls.append("model")
+        return run_agent.RunResult.empty(
+            variant, "success", "fixed", cost_usd=0.0, turns=9, duration_ms=5000,
+            tokens_in=50_000, tokens_out=500,
+        )  # fmt: skip
+
+    monkeypatch.setattr(baseline_agent, "run_baseline", fake_baseline)
+    monkeypatch.setattr(raw_agent, "run_raw_agent", fake_model)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    return calls
+
+
+def test_cascade_skips_the_model_when_the_baseline_fixes_it(monkeypatch, tmp_path) -> None:
+    calls = _fake_steps(monkeypatch, "success")
+    result = run_agent.run_variant(run_agent.VARIANTS["cascade-gemini"], {}, tmp_path, 0.0)
+    assert calls == ["baseline"]
+    assert (result.subtype, result.turns, result.tokens_in) == ("success", 0, 0)
+    assert result.equivalent_cost_usd == 0.0
+    assert "no model call" in result.result_text
+
+
+def test_cascade_calls_the_model_when_the_baseline_fails(monkeypatch, tmp_path) -> None:
+    calls = _fake_steps(monkeypatch, "no_candidate")
+    result = run_agent.run_variant(run_agent.VARIANTS["cascade-gemini"], {}, tmp_path, 0.0)
+    assert calls == ["baseline", "model"]
+    assert (result.subtype, result.turns, result.tokens_in) == ("success", 9, 50_000)
+    assert result.duration_ms == 6000  # both steps count
+    assert result.equivalent_cost_usd > 0
+    assert "baseline no_candidate" in result.result_text
