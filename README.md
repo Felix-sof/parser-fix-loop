@@ -44,12 +44,14 @@ flowchart LR
 tag changes, moved attributes, reordered rows, new text formats), with the data kept the
 same. The original reviewed `.expected.json` is therefore an exact-match oracle. The agent
 works in a repo copy that **does not contain the oracle**. A run passes only if the oracle,
-the full offline suite and the diff guard all pass.
+the full offline suite and the diff guard all pass. "Smoke" = 3 of the 19 cases
+([table](evals/results/smoke.md)); the full matrix is not measured yet.
 
 | Variant | Harness | Model | Pass rate | Injection pass | Equiv. paid cost per verified fix |
 |---|---|---|---|---|---|
-| `raw-api-gemini` (default) | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | not measured yet | not measured yet | not measured yet |
-| `no-model-baseline` | heuristic selector re-discovery, no LLM | none | not measured yet | not measured yet | $0 |
+| `raw-api-gemini` (default) | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | smoke: 3/3 | smoke: 1/1 | $0.047 (actual $0) |
+| `raw-api-gemini-flash` | same tool loop | gemini-3.8-flash (free tier) | not measured yet | not measured yet | not measured yet |
+| `no-model-baseline` | heuristic selector re-discovery, no LLM | none | smoke: 2/3 | smoke: 1/1 | $0 |
 | `raw-ollama` | same tool loop, local GPU | qwen2.5-coder:7b | not measured yet | not measured yet | n/a (local) |
 | `claude-code-sonnet` / `-haiku` | Claude Code headless | claude-sonnet-5-5 / claude-haiku-5-5 | built, **not run: no budget** | | |
 

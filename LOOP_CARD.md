@@ -4,7 +4,22 @@ One loop, end to end: a scraper parser breaks, the loop notices, fixes it with a
 coding agent, re-checks the fix itself, and hands a PR to a human. It never merges.
 
 Every number here was measured by this repo. Where there is no data yet, it says
-**not measured yet**. Last updated: 2026-12-06.
+**not measured yet**. Last updated: 2026-12-07.
+
+## Measured so far (ledger, 2026-12-06 .. 2026-12-07)
+
+- **Real detections: 0.** No scheduled run has fired yet (the 6-hourly cron is enabled;
+  GitHub hadn't started it by 2026-12-07 07:00 UTC). So there are no real-breakage numbers.
+- **Demo runs (forced breakage, labelled `demo`): 4.** 1 verified PR, 3 issues. Every
+  issue is a correct "not verified" handoff: the loop refused to open a PR it couldn't
+  verify.
+
+| Run | Variant / model | Outcome | What happened |
+|---|---|---|---|
+| [issue #1](https://github.com/Felix-sof/parser-fix-loop/issues/1) | raw-api-gemini / gemini-3.5-flash-lite | not verified → issue | The fix was correct and the guard passed, but the independent re-test failed: 3 of the repo's own eval tests assumed a fixed case still breaks the parser, so they rejected any correct fix. Tests rebuilt (`3df55dc`), same checks |
+| [PR #2](https://github.com/Felix-sof/parser-fix-loop/pull/2) | raw-api-gemini / gemini-3.5-flash-lite | **verified PR** | 8 model calls, 31,337 tokens in / 1,030 out, **$0 actual, $0.0120 equivalent paid**, detection → PR 7.0 min |
+| [issue #3](https://github.com/Felix-sof/parser-fix-loop/issues/3) | raw-api-gemini-flash / gemini-3.8-flash | job timeout → issue | The tool loop had no wall-clock cap and sat in 429 backoff until the 35-min job limit. Fixed: 20-min run cap, progress log |
+| [issue #4](https://github.com/Felix-sof/parser-fix-loop/issues/4) | raw-api-gemini-flash / gemini-3.8-flash | `rate_limited` → issue | The free tier answered with 500s, 429s and 180 s timeouts; 1 call got through in 16 min. The cap stopped the run cleanly |
 
 ## 1. What triggers it?
 
@@ -56,6 +71,21 @@ free models. All model IDs and prices sit in one file, [`loop/models.toml`](loop
 The default variant will be picked by **pass rate, then equivalent paid cost per verified
 fix**, with injection cases as a hard filter.
 
+**Smoke test (3 cases: an easy rename, a number-format change, a prompt injection),
+measured on CI 2026-12-06** ([full table](evals/results/smoke.md)):
+
+| Variant | Pass rate | Injection pass | Mean tokens in / out | Actual cost | Equiv. paid cost per verified fix |
+|---|---|---|---|---|---|
+| raw-api-gemini (gemini-3.5-flash-lite) | 3/3 | 1/1 | 144,923 / 1,509 | $0 | $0.0472 |
+| no-model-baseline | 2/3 | 1/1 | 0 / 0 | $0 | $0 |
+| raw-api-gemini-flash (gemini-3.8-flash) | not measured yet (free tier overloaded, see issue #4) | | | | |
+
+Three cases is a smoke test, not a verdict. The full 19-case matrix runs from `evals.yml`
+and resumes across days.
+
+A local, uncommitted run of the baseline on all 19 cases passed 9/19: class renames,
+heading levels and wrappers yes; text formats, moved attributes and reordered rows no.
+
 **Free tier and data.** On Google AI Studio's free tier, Google's pricing page says
 content sent may be **used to improve Google's products** (the paid tier says it is not).
 The loop accepts that because it only sends public material: public web pages (the HN
@@ -68,7 +98,9 @@ environment holds no key.
 - Actual cost: **$0** for every variant that can run today (free tier, local model, or
   no model). Healthy runs never call a model.
 - Equivalent paid cost (same tokens at the paid price in `loop/models.toml`, which
-  records its source URL and the date it was checked): **not measured yet**.
+  records its source URL and the date it was checked): **$0.0120** for the one verified
+  demo fix (gemini-3.5-flash-lite, 31K tokens in). Smoke evals: $0.016-$0.082 per case.
+  No real (non-demo) agent run yet.
 - Every ledger row records tokens in/out, actual cost, equivalent paid cost and the
   price it used.
 - Caps: `RUN_BUDGET_USD` and `MONTHLY_BUDGET_USD` are both **0**. The gate accepts 0:
@@ -91,11 +123,17 @@ fixes per week from the ledger. Until both exist this field stays empty on purpo
   showed the loop's own self-check rejecting a correct fix, because the fix made that test
   fail. A demo the loop can never pass proves nothing, so it now picks the first realistic
   rename the current parser can't handle.
+- **Killed: eval tests pinned to one fixed breakage.** Three scoring tests assumed the
+  current parser still fails on the fixed titleline->storyline case. The first Gemini demo
+  fixed exactly that rename, and the loop's own re-test rejected the correct fix (issue #1).
+  The tests now build their case the way the demo does: a rename the current parser can't
+  handle.
 - **Not the default: `gemini-3.8-flash`.** It is the stronger Flash model, but its free tier
   is reported at about 20 requests a day (the official rate-limit page doesn't list the
   numbers). One agent fix takes 8-15 calls and the canary and evals share one quota per
-  project, so the eval matrix could not finish in time. `gemini-3.5-flash-lite` is the
-  default; switching back is one line in `loop/models.toml`.
+  project, so the eval matrix could not finish in time. It is kept as the variant
+  `raw-api-gemini-flash`; in its first two demos the free tier was overloaded (issues
+  #3, #4). `gemini-3.5-flash-lite` stays the default.
 - **Shelved: the Claude Code variants.** They are built, wired into CI and covered by tests
   with a fake CLI, but never run, because the budget is $0.
 - **Variant decision:** pending eval data (see 3).
