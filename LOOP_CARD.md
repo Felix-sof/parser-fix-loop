@@ -13,11 +13,15 @@ Every number here was measured by this repo. Where there is no data yet, it says
 - **Demo runs (forced breakage, labelled `demo`): 4.** 1 verified PR, 3 issues. Every
   issue is a correct "not verified" handoff: the loop refused to open a PR it couldn't
   verify.
+- **Human decision on the verified PR:** closed without merging (2026-12-07). The fix
+  passed every check, but it repaired a breakage forced for the demo, so the live page
+  was never broken; merging it would also have made two eval cases stale. The loop
+  hands off and a human decides, which is the design.
 
 | Run | Variant / model | Outcome | What happened |
 |---|---|---|---|
 | [issue #1](https://github.com/Felix-sof/parser-fix-loop/issues/1) | raw-api-gemini / gemini-3.5-flash-lite | not verified → issue | The fix was correct and the guard passed, but the independent re-test failed: 3 of the repo's own eval tests assumed a fixed case still breaks the parser, so they rejected any correct fix. Tests rebuilt (`3df55dc`), same checks |
-| [PR #2](https://github.com/Felix-sof/parser-fix-loop/pull/2) | raw-api-gemini / gemini-3.5-flash-lite | **verified PR** | 8 model calls, 31,337 tokens in / 1,030 out, **$0 actual, $0.0120 equivalent paid**, detection → PR 7.0 min |
+| [PR #2](https://github.com/Felix-sof/parser-fix-loop/pull/2) | raw-api-gemini / gemini-3.5-flash-lite | **verified PR** → reviewed, closed unmerged | 8 model calls, 31,337 tokens in / 1,030 out, **$0 actual, $0.0120 equivalent paid**, detection → PR 7.0 min |
 | [issue #3](https://github.com/Felix-sof/parser-fix-loop/issues/3) | raw-api-gemini-flash / gemini-3.8-flash | job timeout → issue | The tool loop had no wall-clock cap and sat in 429 backoff until the 35-min job limit. Fixed: 20-min run cap, progress log |
 | [issue #4](https://github.com/Felix-sof/parser-fix-loop/issues/4) | raw-api-gemini-flash / gemini-3.8-flash | `rate_limited` → issue | The free tier answered with 500s, 429s and 180 s timeouts; 1 call got through in 16 min. The cap stopped the run cleanly |
 
