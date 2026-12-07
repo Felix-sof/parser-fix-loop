@@ -83,7 +83,9 @@ def build_row(out_dir: Path, run_budget_usd: float | None) -> dict:
         "status": detect.get("status", "unknown"),
         "target": detect.get("broken_target"),
         "detected_at": detect.get("ts"),
-        "variant": agent.get("variant"),
+        # The workflow's variant if the agent job never delivered its result (e.g. cancelled).
+        "variant": agent.get("variant")
+        or (os.environ.get("VARIANT") if detect.get("status") == "broken" else None),
         "model": agent.get("model"),
         "provider": agent.get("provider"),
         "tokens_in": agent.get("tokens_in"),

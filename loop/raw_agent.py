@@ -29,6 +29,10 @@ from loop.run_agent import SECURITY_NOTE, RunResult, base_env
 MAX_READ_CHARS = 20_000
 MAX_OUTPUT_TOKENS = 16_000
 REQUEST_TIMEOUT_S = 180.0
+# Wall-clock cap for one run, well inside the CI job timeout (35 min): a run that is still
+# waiting out 429s when it expires stops as "rate_limited", one that is merely slow as
+# "timeout". Either way the harness still guards, re-tests and hands off.
+RUN_DEADLINE_S = 20 * 60
 WRITABLE = re.compile(r"^parsers/[A-Za-z0-9_]+\.py$")
 # A 429 that names a daily quota will not clear by retrying today.
 DAILY_QUOTA = re.compile(r"per.?day|daily", re.IGNORECASE)
@@ -81,6 +85,11 @@ TOOLS = [
 
 class QuotaExhausted(Exception):
     """The provider keeps refusing with 429 (or names a daily quota): stop, resume later."""
+
+
+def log(message: str) -> None:
+    """Progress on stderr, so a CI log shows where a run spends its time."""
+    print(f"[agent {time.strftime('%H:%M:%S')}] {message}", file=sys.stderr, flush=True)
 
 
 def _resolve(workdir: Path, path: str) -> Path:
@@ -157,8 +166,13 @@ def backoff_delay(attempt: int, provider: Provider, error: Exception | None = No
     return min(max(delay, suggested), provider.backoff_max_s)
 
 
-def create_with_retry(client, provider: Provider, sleep=time.sleep, **request):
-    """One chat completion, retried on 429 / 5xx / connection errors with backoff."""
+def create_with_retry(
+    client, provider: Provider, sleep=time.sleep, deadline: float | None = None, **request
+):
+    """One chat completion, retried on 429 / 5xx / connection errors with backoff.
+
+    Never sleeps past `deadline` (a time.monotonic() value): it gives up instead.
+    """
     for attempt in range(provider.max_retries + 1):
         Throttle.wait(provider, sleep)
         try:
@@ -171,7 +185,11 @@ def create_with_retry(client, provider: Provider, sleep=time.sleep, **request):
             if attempt == provider.max_retries:
                 raise
             error = exc
-        sleep(backoff_delay(attempt, provider, error))
+        delay = backoff_delay(attempt, provider, error)
+        if deadline is not None and time.monotonic() + delay > deadline:
+            raise QuotaExhausted(f"still failing at the run deadline: {str(error)[:400]}")
+        log(f"{type(error).__name__}, retry {attempt + 1} in {delay:.0f}s")
+        sleep(delay)
     raise AssertionError("unreachable")
 
 
@@ -198,6 +216,7 @@ def run_raw_agent(
     budget: float,
     max_turns: int = 30,
     client=None,
+    deadline_s: float = RUN_DEADLINE_S,
 ) -> RunResult:
     provider = variant.provider
     assert provider is not None, f"{variant.name} has no provider"
@@ -209,6 +228,7 @@ def run_raw_agent(
     tokens_in = tokens_out = turns = 0
     subtype, final_text = "error_max_turns", ""
     started = time.monotonic()
+    deadline = started + deadline_s
 
     def spent() -> float:
         if provider.free_tier:
@@ -220,9 +240,14 @@ def run_raw_agent(
             if not provider.free_tier and spent() >= budget:
                 subtype = "error_max_budget_usd"
                 break
+            if time.monotonic() >= deadline:
+                subtype = "timeout"
+                break
+            log(f"call {turns + 1}/{max_turns} to {variant.model}, {tokens_in:,} tokens in so far")
             response = create_with_retry(
                 client,
                 provider,
+                deadline=deadline,
                 model=variant.model,
                 messages=messages,
                 tools=TOOLS,
@@ -250,6 +275,7 @@ def run_raw_agent(
                     output = run_tool(workdir, call.function.name, args)
                 except Exception as exc:  # tool errors go back to the model, not up
                     output = f"ERROR {type(exc).__name__}: {exc}"
+                log(f"tool {call.function.name}: {output.splitlines()[0][:100] if output else ''}")
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": output})
     except QuotaExhausted as exc:
         subtype, final_text = "rate_limited", str(exc)

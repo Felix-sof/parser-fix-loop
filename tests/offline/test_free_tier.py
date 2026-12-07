@@ -207,6 +207,22 @@ def test_daily_quota_stops_cleanly_without_retrying(tmp_path: Path) -> None:
     assert client.replies == []  # one call, no retry storm
 
 
+def test_run_deadline_stops_waiting_out_429s(tmp_path: Path) -> None:
+    client = FakeClient([_rate_limit("429 per minute")] * 3)
+    result = raw_agent.run_raw_agent(
+        _gemini(), "PROMPT", tmp_path, budget=0.0, client=client, deadline_s=1.0
+    )
+    assert result.subtype == "rate_limited"  # backoff would sleep past the deadline
+    assert "deadline" in result.result_text
+
+
+def test_run_deadline_ends_a_slow_run_as_timeout(tmp_path: Path) -> None:
+    result = raw_agent.run_raw_agent(
+        _gemini(), "PROMPT", tmp_path, budget=0.0, client=FakeClient([]), deadline_s=0.0
+    )
+    assert (result.subtype, result.turns) == ("timeout", 0)
+
+
 def test_backoff_grows_and_honours_server_delay() -> None:
     provider = models.providers()["gemini"]
     first = raw_agent.backoff_delay(0, provider)
