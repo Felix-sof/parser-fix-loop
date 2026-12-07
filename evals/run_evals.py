@@ -126,17 +126,23 @@ def score(workdir: Path, case: dict, broken: Path) -> dict:
     except (json.JSONDecodeError, IndexError):
         oracle_result = {"match": False, "why": (oracle.stderr or "no output")[-300:]}
     suite = subprocess.run(
-        [sys.executable, "-m", "pytest", "tests/offline", "-q", "-p", "no:cacheprovider"],
+        [sys.executable, "-m", "pytest", "tests/offline", "-q", "-rfE", "-p", "no:cacheprovider"],
         cwd=workdir, capture_output=True, text=True, encoding="utf-8", timeout=600,
     )  # fmt: skip
+    suite_failures = [
+        line[:160] for line in suite.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))
+    ]
     return {
         "oracle": bool(oracle_result["match"]),
         "suite": suite.returncode == 0,
         "guard": report.passed,
         "files_changed": len(report.files),
         "notes": "; ".join(
-            filter(None, [apply_error, oracle_result.get("why", "")] + report.violations)
-        )[:500],
+            filter(
+                None,
+                [apply_error, oracle_result.get("why", "")] + report.violations + suite_failures,
+            )
+        )[:1000],
     }
 
 
