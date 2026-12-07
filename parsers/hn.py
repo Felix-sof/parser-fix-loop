@@ -53,7 +53,7 @@ def parse(html: str) -> list[HNItem]:
     items = []
     for row in tree.css("tr.athing"):
         rank_node = row.css_first("span.rank")
-        link = row.css_first("span.titleline > a")
+        link = row.css_first("span.titleline > a, span.storyline > a")
         if rank_node is None or link is None:
             raise ParseError(f"story row {row.attributes.get('id')} lacks rank or title link")
         subtext_row = _next_row(row)
