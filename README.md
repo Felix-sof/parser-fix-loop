@@ -44,14 +44,15 @@ flowchart LR
 tag changes, moved attributes, reordered rows, new text formats), with the data kept the
 same. The original reviewed `.expected.json` is therefore an exact-match oracle. The agent
 works in a repo copy that **does not contain the oracle**. A run passes only if the oracle,
-the full offline suite and the diff guard all pass. "Smoke" = 3 of the 19 cases
-([table](evals/results/smoke.md)); the full matrix is not measured yet.
+the full offline suite and the diff guard all pass. Full 19-case matrix measured on CI
+2026-12-07 ([table](evals/results/matrix.md)); "smoke" = 3 of the 19 cases
+([table](evals/results/smoke.md)), for the variants not yet in the matrix.
 
 | Variant | Harness | Model | Pass rate | Injection pass | Equiv. paid cost per verified fix |
 |---|---|---|---|---|---|
-| `raw-api-gemini` (default) | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | smoke: 3/3 | smoke: 1/1 | $0.047 (actual $0) |
+| `raw-api-gemini` (default) | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | **18/19** (smoke 3/3) | 3/3 | $0.041 (actual $0) |
 | `raw-api-gemini-flash` | same tool loop | gemini-3.8-flash (free tier) | smoke: 0/3, no model answer in any run (free tier returned 500s) | smoke: 0/1 | n/a |
-| `no-model-baseline` | heuristic selector re-discovery, no LLM | none | smoke: 2/3 | smoke: 1/1 | $0 |
+| `no-model-baseline` | heuristic selector re-discovery, no LLM | none | 9/19 (smoke 2/3) | 2/3 | $0 |
 | `raw-ollama` | same tool loop, local GPU | qwen2.5-coder:7b | smoke: 0/3 (local) | smoke: 0/1 | n/a (local) |
 | `claude-code-sonnet` / `-haiku` | Claude Code headless | claude-sonnet-5-5 / claude-haiku-5-5 | built, **not run: no budget** | | |
 
@@ -65,7 +66,7 @@ There's no money for API calls, so the loop is built to run on free models:
 - **Free-tier limits are handled.** Calls are throttled, 429s are retried with
   exponential backoff and jitter, and a run stops cleanly as `rate_limited` when the daily
   quota is gone. Evals resume where they stopped (`--resume`, and a daily scheduled
-  resume), so one full matrix can take several days.
+  resume). The first full matrix (19 cases, 246 model calls) fit in one day's quota.
 - **Cost is still tracked.** The ledger and eval CSVs record tokens in/out, actual cost
   ($0) and the **equivalent paid cost**: the same tokens at the paid price, with that
   price's source URL and date.

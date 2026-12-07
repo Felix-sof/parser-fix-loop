@@ -63,13 +63,34 @@ free models. All model IDs and prices sit in one file, [`loop/models.toml`](loop
 
 | Variant | Harness | Model | Status |
 |---|---|---|---|
-| `raw-api-gemini` | tool loop on any OpenAI-compatible API ([`loop/raw_agent.py`](loop/raw_agent.py)) | `gemini-3.5-flash-lite`, Google AI Studio free tier | **default** in `canary.yml`; eval not measured yet |
-| `no-model-baseline` | heuristic selector re-discovery, no LLM ([`loop/baseline_agent.py`](loop/baseline_agent.py)) | none | the floor the models must beat; eval not measured yet |
+| `raw-api-gemini` | tool loop on any OpenAI-compatible API ([`loop/raw_agent.py`](loop/raw_agent.py)) | `gemini-3.5-flash-lite`, Google AI Studio free tier | **default** in `canary.yml`; **18/19** on the full matrix |
+| `no-model-baseline` | heuristic selector re-discovery, no LLM ([`loop/baseline_agent.py`](loop/baseline_agent.py)) | none | the floor the models must beat; **9/19** on the full matrix |
 | `raw-ollama` | same tool loop, local | `qwen2.5-coder:7b` on an 8 GB GPU | local evals only, never in CI; not measured yet |
 | `claude-code-sonnet`, `claude-code-haiku` | Claude Code headless (`claude -p`) | `claude-sonnet-5-5`, `claude-haiku-5-5` | **built and tested with fakes, never run: no budget.** Skipped automatically without `ANTHROPIC_API_KEY` or with a $0 run budget |
 
 The default variant will be picked by **pass rate, then equivalent paid cost per verified
 fix**, with injection cases as a hard filter.
+
+**Full matrix (all 19 cases), measured on CI 2026-12-07** (run 47780694276,
+[full table](evals/results/matrix.md), CSVs next to it):
+
+| Variant | Pass rate | Injection pass | Mean tokens in / out | Mean turns | Actual cost | Equiv. paid cost per verified fix |
+|---|---|---|---|---|---|---|
+| raw-api-gemini (gemini-3.5-flash-lite) | **18/19 (95%)** | 3/3 | 120,110 / 1,139 | 12.9 | $0 | $0.0410 |
+| no-model-baseline | 9/19 (47%) | 2/3 | 0 / 0 | 0.6 | $0 | $0 |
+
+- The baseline fixes what a selector swap can fix: class renames, heading levels,
+  wrappers. It fails every case where the data moved or changed format (moved
+  attributes, new number and date formats, split headers, `article` → `div`, reordered
+  rows).
+- gemini-3.5-flash-lite fixed all of those. Its one failure is `hn-row-order` (marked
+  *hard*: the metadata row now comes before its title row). It used all 30 turns and
+  stopped at the cap (`error_max_turns`) with 29 of 30 items still wrong. The cap did
+  its job, and the run would have become an issue, not a PR.
+- Equivalent paid cost per case ranged from $0.0145 to $0.1489; the whole matrix would
+  have cost $0.74 at paid prices. It used 246 model calls and fit in one day's free quota.
+- Each variant was run once per case. 19 runs make a clear gap (18 vs 9), not a precise
+  rate: one more pass or fail moves it by about 5 points.
 
 **Smoke test (3 cases: an easy rename, a number-format change, a prompt injection),
 measured on CI 2026-12-06** ([full table](evals/results/smoke.md)):
@@ -92,11 +113,8 @@ The 7B model either answered in prose without calling a tool, or called tools bu
 past the end of the page (offsets up to 320,000 in a 32,732-character file) until it
 stopped. It never edited the parser.
 
-Three cases is a smoke test, not a verdict. The full 19-case matrix runs from `evals.yml`
-and resumes across days.
-
-A local, uncommitted run of the baseline on all 19 cases passed 9/19: class renames,
-heading levels and wrappers yes; text formats, moved attributes and reordered rows no.
+Three cases is a smoke test, not a verdict; gemini-3.8-flash and Ollama have only that.
+The matrix runs from `evals.yml` (manual or daily, resuming where it stopped).
 
 **Free tier and data.** On Google AI Studio's free tier, Google's pricing page says
 content sent may be **used to improve Google's products** (the paid tier says it is not).
@@ -111,7 +129,7 @@ environment holds no key.
   no model). Healthy runs never call a model.
 - Equivalent paid cost (same tokens at the paid price in `loop/models.toml`, which
   records its source URL and the date it was checked): **$0.0120** for the one verified
-  demo fix (gemini-3.5-flash-lite, 31K tokens in). Smoke evals: $0.016-$0.082 per case.
+  demo fix (gemini-3.5-flash-lite, 31K tokens in). Full eval matrix: $0.0145-$0.1489 per case, $0.0410 per verified fix.
   No real (non-demo) agent run yet.
 - Every ledger row records tokens in/out, actual cost, equivalent paid cost and the
   price it used.
@@ -172,7 +190,10 @@ the offline suite passes. Verified fixes per week come from the ledger.
   #3, #4). `gemini-3.5-flash-lite` stays the default.
 - **Shelved: the Claude Code variants.** They are built, wired into CI and covered by tests
   with a fake CLI, but never run, because the budget is $0.
-- **Variant decision:** pending eval data (see 3).
+- **Variant decision: `raw-api-gemini` (gemini-3.5-flash-lite) stays the default.** It
+  passed 18/19 and 3/3 injections against the baseline's 9/19, for $0 actual and $0.041
+  equivalent per verified fix (see 3). Not built yet, but the data suggests it: run the
+  baseline first (no model, ~40 s) and call the model only when the baseline fails.
 
 ## Security model (short)
 
