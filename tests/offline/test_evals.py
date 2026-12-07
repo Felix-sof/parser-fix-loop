@@ -194,33 +194,6 @@ def test_cases_the_current_parser_already_handles_are_skipped(
     assert "skip solved: the current parser already handles it" in capsys.readouterr().out
 
 
-@needs_cases  # recursion guard, see test_scoring
-def test_manual_fix_timer_scores_like_an_agent_run(
-    monkeypatch, rename_case, tmp_path: Path
-) -> None:
-    from evals import time_manual_fix
-
-    case, new_class = rename_case
-    seen = {}
-
-    def make_and_remember(*args):
-        seen["workdir"], agent_case = run_evals.make_workdir(*args)
-        return seen["workdir"], agent_case
-
-    monkeypatch.setattr(time_manual_fix, "make_workdir", make_and_remember)
-    out = tmp_path / "manual.csv"
-    # The "human" fixes the parser while the clock runs, then presses Enter.
-    time_manual_fix.main(
-        ["--case", case["id"], "--out", str(out)],
-        wait=lambda prompt: _fix_rename(new_class)(seen["workdir"]),
-    )
-    with out.open(encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
-    assert rows[0]["case"] == case["id"] and rows[0]["passed"] == "True", rows
-    assert float(rows[0]["seconds"]) >= 0
-    assert not seen["workdir"].exists()  # cleaned up
-
-
 def test_summaries_merge_and_never_blank_out(tmp_path: Path) -> None:
     fields = run_evals.FIELDS
     row = {**dict.fromkeys(fields, ""), "case": "a", "model": "m", "passed": "True",

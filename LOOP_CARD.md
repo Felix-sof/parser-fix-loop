@@ -125,8 +125,11 @@ environment holds no key.
 
 **Estimate, not measured yet.** Method:
 `hours saved/week = (median manual fix time - median human review time of a loop PR)
-× verified fixes per week`. Manual fix time will come from timing 2-3 manual parser fixes;
-fixes per week from the ledger. Until both exist this field stays empty on purpose.
+× verified fixes per week`. Manual fix time comes from `tools/manual_drill.py`: a human
+fixes an eval case by hand on a `drill/<case>` branch (same failing fixture the harness
+adds, no AI help, eval oracles unopened) and the tool logs the minutes to
+`runs/manual_fixes.jsonl` once the offline suite passes. Fixes per week come from the
+ledger. Until both exist this field stays empty on purpose.
 
 ## 6. A loop or variant I killed, and why
 
