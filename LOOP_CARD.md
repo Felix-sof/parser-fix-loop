@@ -8,8 +8,8 @@ Every number here was measured by this repo. Where there is no data yet, it says
 
 ## Measured so far (ledger, 2026-12-06 .. 2026-12-07)
 
-- **Real detections: 0.** No scheduled run has fired yet (the 6-hourly cron is enabled;
-  GitHub hadn't started it by 2026-12-07 07:00 UTC). So there are no real-breakage numbers.
+- **Real detections: 0.** The first scheduled run (2026-12-07 08:17 UTC) found all three
+  targets healthy and cost $0. So there are no real-breakage numbers yet.
 - **Demo runs (forced breakage, labelled `demo`): 4.** 1 verified PR, 3 issues. Every
   issue is a correct "not verified" handoff: the loop refused to open a PR it couldn't
   verify.
@@ -123,13 +123,30 @@ environment holds no key.
 
 ## 5. How many hours a week does it save?
 
-**Estimate, not measured yet.** Method:
-`hours saved/week = (median manual fix time - median human review time of a loop PR)
-× verified fixes per week`. Manual fix time comes from `tools/manual_drill.py`: a human
-fixes an eval case by hand on a `drill/<case>` branch (same failing fixture the harness
-adds, no AI help, eval oracles unopened) and the tool logs the minutes to
-`runs/manual_fixes.jsonl` once the offline suite passes. Fixes per week come from the
-ledger. Until both exist this field stays empty on purpose.
+**An estimate built on two assumptions, not a measurement.** Method:
+
+`hours saved/week = (manual fix time - review time of a loop PR) × verified fixes per week`
+
+| Input | Value | Source |
+|---|---|---|
+| Loop time, detection → verified PR | 7.0 min, unattended | measured (PR #2, demo) |
+| Manual fix time (one selector-level breakage) | **45 min** (range 30-60) | **assumption**: ~10 min triage, ~20 min reading the page and fixing the parser, ~15 min tests and PR, for an engineer who knows the repo |
+| Human review of a verified loop PR | **10 min** | **assumption**: read a small parser diff and the PR body; the checks have already run |
+| Saved per verified fix | **≈ 35 min** (range 20-50) | the two assumptions above |
+| Verified fixes per week | **not measured yet** | ledger; 0 real breakages so far |
+
+What that means at different scales (illustrative, not data):
+
+- **This repo** (3 targets): if one target breaks per week, ≈ 0.6 h/week. Small, on
+  purpose: three targets don't need a loop.
+- **100 scrapers, each breaking about once a month** (≈ 23 breakages/week):
+  ≈ 13.5 h/week × the loop's verified-fix rate. Unverified runs count as zero here, even
+  though their issue (failure, diff, logs) still shortens the manual fix.
+
+Replacing the assumptions with data: `tools/manual_drill.py` times a human fixing an
+eval case by hand on a `drill/<case>` branch (same failing fixture the harness adds, no
+AI help, eval oracles unopened) and logs the minutes to `runs/manual_fixes.jsonl` once
+the offline suite passes. Verified fixes per week come from the ledger.
 
 ## 6. A loop or variant I killed, and why
 
