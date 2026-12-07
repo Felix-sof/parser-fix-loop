@@ -20,7 +20,7 @@ def _release_time(tree: HTMLParser) -> str:
 
 def parse(html: str) -> list[PyPIRelease]:
     tree = HTMLParser(html)
-    header = tree.css_first("h1.project-header__name")
+    header = tree.css_first("h1.project-header__name, h1.package-header__title")
     if header is None:
         raise ParseError("no project header <h1>")
     parts = header.text().split()

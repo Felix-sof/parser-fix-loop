@@ -1,0 +1,3935 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="defaultLanguage" content="en">
+    <meta name="availableLanguages"
+          content="de, en, es, eo, fr, pt_BR, el, ru, uk, he, zh_Hans, zh_Hant, ja, ko">
+    <title>httpx · PyPI</title>
+    <meta name="description"
+          content="The next generation HTTP client.">
+    <link rel="stylesheet"
+          href="/static/css/warehouse-ltr.35c548ea.css">
+    <link rel="stylesheet"
+          href="/static/css/fontawesome.94176253.css">
+    <link rel="stylesheet"
+          href="/static/css/fonts.f84c7795.css">
+    <noscript>
+      <link rel="stylesheet"
+            href="/static/css/noscript.0673c9ea.css">
+    </noscript>
+    <link rel="icon"
+          href="/static/images/favicon.35549fe8.ico"
+          type="image/x-icon">
+    <link rel="alternate"
+          type="application/rss+xml"
+          title="RSS: 40 latest updates"
+          href="/rss/updates.xml">
+    <link rel="alternate"
+          type="application/rss+xml"
+          title="RSS: 40 newest packages"
+          href="/rss/packages.xml">
+<link rel="alternate"
+        type="application/rss+xml"
+        title="RSS: latest releases for httpx"
+        href="/rss/project/httpx/releases.xml">      <link rel="canonical" href="https://pypi.org/project/httpx/">
+    <meta property="og:url"
+          content="https://pypi.org/project/httpx/">
+    <meta property="og:site_name" content="PyPI">
+    <meta property="og:type" content="website">
+<meta property="og:image" content="https://pypi.org/static/images/og-card.00947198.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PyPI, the Python Package Index">
+  <meta name="twitter:image:alt" content="PyPI, the Python Package Index">
+  <meta name="twitter:card" content="summary_large_image">    <meta property="og:title"
+          content="httpx">
+    <meta property="og:description" content="The next generation HTTP client.">
+<meta name="source-commit" content="4d99e054e39045420a6d35fb9b1da19bc706fa9b">    <link rel="search"
+          type="application/opensearchdescription+xml"
+          title="PyPI"
+          href="/opensearch.xml">
+    <script defer src="/static/js/warehouse.c61ca478.js">
+    </script>
+  <script src="/static/js/utils/mathjax-config.cbd43ab9.js"></script>
+  <script async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+          integrity="sha256-1CldwzdEg2k1wTmf7s5RWVd7NMXI/7nxxjJM2C4DqII="
+          crossorigin="anonymous"></script>
+      <script src="/static/js/utils/plausible-init.912dafff.js"></script>
+      <script async
+              src="https://analytics.python.org/js/pa-Z-QYGvOKHwfKWak0xljXn.js"></script>
+    <script async
+            src="https://media.ethicalads.io/media/client/v1.4.0/ethicalads.min.js"
+            integrity="sha256-U3hKDidudIaxBDEzwGJApJgPEf2mWk6cfMWghrAa6i0= sha384-UcmsCqcNRSLW/dV3Lo1oCi2/VaurXbib6p4HyUEOeIa/4OpsrnucrugAefzVZJfI sha512-q4t1L4xEjGV2R4hzqCa41P8jrgFUS8xTb8rdNv4FGvw7FpydVj/kkxBJHOiaoxHa8olCcx1Slk9K+3sNbsM4ug=="
+            crossorigin="anonymous"></script>
+  </head>
+  <body data-controller="viewport-toggle">
+      <!-- Accessibility: this link should always be the first piece of content inside the body-->
+      <a href="#content" class="skip-to-content">Skip to main content</a>
+      <button type="button"
+              class="button button--primary button--switch-to-mobile hidden"
+              data-viewport-toggle-target="switchToMobile"
+              data-action="viewport-toggle#switchToMobile">Switch to mobile version</button>
+      <div id="sticky-notifications" class="stick-to-top js-stick-to-top">
+        <!-- Add browser warning. Will show for ie9 and below -->
+        <!--[if IE]>
+      <div class="notification-bar notification-bar--warning" role="status">
+        <div class="notification-bar__container">
+          <span class="notification-bar__icon">
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+            <span class="sr-only">Warning</span>
+          </span>
+          <span class="notification-bar__message">You are using an unsupported browser, upgrade to a newer version.</span>
+        </div>
+      </div>
+      <![endif]-->
+        <noscript>
+          <div class="notification-bar notification-bar--warning" role="status">
+            <div class="notification-bar__container">
+              <span class="notification-bar__icon">
+                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                <span class="sr-only">Warning</span>
+              </span>
+              <span class="notification-bar__message">Some features may not work without JavaScript. Please try enabling it if you encounter problems.</span>
+            </div>
+          </div>
+        </noscript>
+<div data-html-include="/_includes/unauthed/notification-banners/"></div>    </div>
+<div data-html-include="/_includes/unauthed/flash-messages/"></div><div data-html-include="/_includes/authed/session-notifications/"></div><header class="site-header ">
+  <div class="site-container">
+    <div class="split-layout">
+        <div class="split-layout">
+          <div>
+            <a class="site-header__logo" href="/">
+              <img alt="PyPI"
+                   src="/static/images/logo-small.0e0855d0.svg">
+            </a>
+          </div>
+          <form class="search-form search-form--primary"
+                action="/search/"
+                role="search">
+            <label for="search" class="sr-only">Search PyPI</label>
+            <input id="search"
+                   class="search-form__search"
+                   type="text"
+                   name="q"
+                   placeholder="Type '/' to search projects"
+                   value=""
+                   autocomplete="off"
+                   autocapitalize="off"
+                   spellcheck="false"
+                   data-controller="search-focus"
+                   data-action="keydown@window->search-focus#focusSearchField"
+                   data-search-focus-target="searchField">
+            <button type="submit" class="search-form__button">
+              <i class="fa fa-search" aria-hidden="true"></i>
+              <span class="sr-only">Search</span>
+            </button>
+          </form>
+        </div>
+<div data-html-include="/_includes/authed/current-user-indicator/">        <div class="site-menu">
+    <nav class="site-menu site-menu--dropdown-below-desktop"
+         aria-label="Main navigation">
+      <ul>
+        <li class="site-menu__item">
+          <a href="https://blog.pypi.org" class="site-menu__link">Blog</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="https://docs.pypi.org/" class="site-menu__link">Docs</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="/account/login/?next=https%3A%2F%2Fpypi.org%2Fproject%2Fhttpx%2F" class="site-menu__link">Log in</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="/account/register/"
+             class="site-menu__link">Register</a>
+        </li>
+      </ul>
+    </nav>
+    <nav class="dropdown dropdown--on-menu site-menu--dropdown site-menu--dropdown-below-desktop"
+         aria-label="Main navigation">
+      <button type="button"
+              class="site-menu__link dropdown__trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-label="View menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown__content"
+          aria-hidden="true"
+          aria-label="Main menu">
+        <li>
+          <a class="dropdown__link" href="https://blog.pypi.org">Blog</a>
+        </li>
+        <li>
+          <a class="dropdown__link" href="https://docs.pypi.org/">Docs</a>
+        </li>
+        <li>
+          <a class="dropdown__link" href="/account/login/?next=https%3A%2F%2Fpypi.org%2Fproject%2Fhttpx%2F">Log in</a>
+        </li>
+        <li>
+          <a class="dropdown__link"
+             href="/account/register/">Register</a>
+        </li>
+      </ul>
+    </nav>
+<nav class="dropdown dropdown--on-menu dropdown--with-icons site-menu--dropdown"
+     aria-label="Localization">
+  <button type="button"
+          class="site-menu__link site-menu__link--with-icon dropdown__trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-label="Change language">
+    <i class="fa-solid fa-language" aria-hidden="true"></i>
+  </button>
+  <form action="/locale/">
+    <ul class="dropdown__content dropdown__content--languages"
+        aria-hidden="true"
+        aria-label="Languages">
+        <li>
+          <button name="locale_id"
+                  value="de"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Deutsch
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="en"
+                  type="submit"
+                  class="dropdown__link"
+aria-current="true">
+<i class="fa fa-check" aria-hidden="true"></i>            English
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="es"
+                  type="submit"
+                  class="dropdown__link"
+>
+            español
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="eo"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Esperanto
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="fr"
+                  type="submit"
+                  class="dropdown__link"
+>
+            français
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="pt_BR"
+                  type="submit"
+                  class="dropdown__link"
+>
+            português (Brasil)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="el"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Ελληνικά
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ru"
+                  type="submit"
+                  class="dropdown__link"
+>
+            русский
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="uk"
+                  type="submit"
+                  class="dropdown__link"
+>
+            українська
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="he"
+                  type="submit"
+                  class="dropdown__link"
+>
+            עברית
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="zh_Hans"
+                  type="submit"
+                  class="dropdown__link"
+>
+            中文 (简体)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="zh_Hant"
+                  type="submit"
+                  class="dropdown__link"
+>
+            中文 (繁體)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ja"
+                  type="submit"
+                  class="dropdown__link"
+>
+            日本語
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ko"
+                  type="submit"
+                  class="dropdown__link"
+>
+            한국어
+          </button>
+        </li>
+    </ul>
+  </form>
+</nav>  </div>
+</div>  </div>
+</div>
+</header>
+  <div class="mobile-search">
+    <form class="search-form search-form--fullwidth"
+          action="/search/"
+          role="search">
+      <label for="mobile-search" class="sr-only">Search PyPI</label>
+      <input id="mobile-search"
+             class="search-form__search"
+             type="text"
+             name="q"
+             placeholder="Search projects"
+             value=""
+             autocomplete="off"
+             autocapitalize="off"
+             spellcheck="false">
+      
+      <button type="submit" class="search-form__button">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <span class="sr-only">Search</span>
+      </button>
+    </form>
+  </div>
+<main id="content">
+<div class="banner  banner--project">
+  <div class="project-header">
+    <h1 class="package-header__title">httpx 0.29.0</h1>
+      <p class="project-header__summary">The next generation HTTP client.</p>
+      <div data-controller="clipboard"
+           data-clipboard-plausible-event-value="Copy Project Install Command">
+        <p class="project-header__pip-instructions">
+          <span id="pip-command" data-clipboard-target="source">pip install httpx</span>
+          <button type="button"
+                  class="copy-tooltip copy-tooltip-n"
+                  data-action="clipboard#copy"
+                  data-clipboard-target="tooltip"
+                  data-clipboard-tooltip-value="Copy to clipboard">
+            <i class="fa fa-copy" aria-hidden="true"></i>
+            <span class="sr-only">Copy PIP instructions</span>
+          </button>
+        </p>
+      </div>
+  </div>
+</div><div data-html-include="/_includes/authed/administer-project-include/httpx"></div>  <div data-controller="project-tabs" class="project-tabs">
+<div class="horizontal-section horizontal-section--grey horizontal-section--no-padding">
+  <div class="site-container">
+    <nav class="project-tabs__tabs"
+         aria-label="Navigation for httpx">
+      <ul class="project-tabs__list" role="tablist">
+        <li role="presentation">
+          <a id="description-tab"
+             href="#description"
+             role="tab"
+             class="project-tabs__tab project-tabs__tab--is-active"
+             aria-selected="true"
+             aria-controls="description"
+             tabindex="0"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Project description. Focus will be moved to the description.">
+            <span>
+              <i class="fa-regular fa-rectangle-list" aria-hidden="true"></i>
+Description            </span>
+          </a>
+        </li>
+        <li role="presentation">
+          <a id="metadata-tab"
+             href="#metadata"
+             role="tab"
+             class="project-tabs__tab project-tabs__tab--mobile-only"
+             aria-selected="false"
+             aria-controls="metadata"
+             tabindex="-1"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Metadata. Focus will be moved to the metadata panel.">
+            <span>
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+Metadata            </span>
+          </a>
+        </li>
+          <li role="presentation">
+            <a id="files-tab"
+               href="#files"
+               role="tab"
+               class="project-tabs__tab"
+               aria-selected="false"
+               aria-controls="files"
+               tabindex="-1"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+               aria-label="Release files. Focus will be moved to the release files panel.">
+              <span>
+                <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+Release files              </span>
+            </a>
+          </li>
+          <li role="presentation">
+            <a id="security-tab"
+               href="#security"
+               role="tab"
+               class="project-tabs__tab"
+               aria-selected="false"
+               aria-controls="security"
+               tabindex="-1"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+               aria-label="Release security. Focus will be moved to the security panel.">
+              <span>
+                <i class="fa fa-shield-halved" aria-hidden="true"></i>
+Security              </span>
+            </a>
+          </li>
+        <li role="presentation">
+          <a id="history-tab"
+             href="#history"
+             role="tab"
+             class="project-tabs__tab"
+             aria-selected="false"
+             aria-controls="history"
+             tabindex="-1"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Release history. Focus will be moved to the release history panel.">
+            <span>
+              <i class="fa fa-history" aria-hidden="true"></i>
+Release history            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>    <div class="site-container">
+      <div class="project-tabs__panel">
+<div id="description"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="description-tab"
+     tabindex="-1">
+  <div class="project-description">
+    <div class="project-description__main">
+        <div class="project-description__content"><p align="center">
+  <a href="https://www.python-httpx.org/" rel="nofollow"><img width="350" height="208" src="https://pypi-camo.freetls.fastly.net/9a515738739ed2deb91c8558b7813424267ab1ad/68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f656e636f64652f68747470782f6d61737465722f646f63732f696d672f627574746572666c792e706e67" alt="HTTPX"></a>
+</p>
+<p align="center"><strong>HTTPX</strong> <em>- A next-generation HTTP client for Python.</em></p>
+<p align="center">
+<a href="https://github.com/encode/httpx/actions" rel="nofollow">
+    <img src="https://pypi-camo.freetls.fastly.net/d61b1d70f75fc4c3ba1b864a9a5c49a2ca6be77f/68747470733a2f2f6769746875622e636f6d2f656e636f64652f68747470782f776f726b666c6f77732f5465737425323053756974652f62616467652e737667" alt="Test Suite">
+</a>
+<a href="https://pypi.org/project/httpx/" rel="nofollow">
+    <img src="https://pypi-camo.freetls.fastly.net/68ab4c697e9690d9244fa10156d1fc86f2212304/68747470733a2f2f62616467652e667572792e696f2f70792f68747470782e737667" alt="Package version">
+</a>
+</p>
+<p>HTTPX is a fully featured HTTP client library for Python 3. It includes <strong>an integrated command line client</strong>, has support for both <strong>HTTP/1.1 and HTTP/2</strong>, and provides both <strong>sync and async APIs</strong>.</p>
+<hr>
+<p>Install HTTPX using pip:</p>
+<pre lang="shell">$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>httpx
+</pre>
+<p>Now, let's get started:</p>
+<pre lang="pycon"><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'https://www.example.org/'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span>
+<span class="go">&lt;Response [200 OK]&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">status_code</span>
+<span class="go">200</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s1">'content-type'</span><span class="p">]</span>
+<span class="go">'text/html; charset=UTF-8'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">text</span>
+<span class="go">'&lt;!doctype html&gt;\n&lt;html&gt;\n&lt;head&gt;\n&lt;title&gt;Example Domain&lt;/title&gt;...'</span>
+</pre>
+<p>Or, using the command-line client.</p>
+<pre lang="shell">$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'httpx[cli]'</span><span class="w">  </span><span class="c1"># The command line client is an optional dependency.</span>
+</pre>
+<p>Which now allows us to use HTTPX directly from the command-line...</p>
+<p align="center">
+  <img width="700" src="https://pypi-camo.freetls.fastly.net/ca2a35fba87b35a6ef25ebbff73b7b9c111da49a/68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f656e636f64652f68747470782f6d61737465722f646f63732f696d672f68747470782d68656c702e706e67" alt="httpx --help">
+</p>
+<p>Sending a request...</p>
+<p align="center">
+  <img width="700" src="https://pypi-camo.freetls.fastly.net/5e6c569d081a6a8ac124bebb26d27fe8e2474f3c/68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f656e636f64652f68747470782f6d61737465722f646f63732f696d672f68747470782d726571756573742e706e67" alt="httpx http://httpbin.org/json">
+</p>
+<h2 id="user-content-features">Features<a href="#user-content-features" rel="nofollow"></a></h2>
+<p>HTTPX builds on the well-established usability of <code>requests</code>, and gives you:</p>
+<ul>
+<li>A broadly <a href="https://www.python-httpx.org/compatibility/" rel="nofollow">requests-compatible API</a>.</li>
+<li>An integrated command-line client.</li>
+<li>HTTP/1.1 <a href="https://www.python-httpx.org/http2/" rel="nofollow">and HTTP/2 support</a>.</li>
+<li>Standard synchronous interface, but with <a href="https://www.python-httpx.org/async/" rel="nofollow">async support if you need it</a>.</li>
+<li>Ability to make requests directly to <a href="https://www.python-httpx.org/advanced/transports/#wsgi-transport" rel="nofollow">WSGI applications</a> or <a href="https://www.python-httpx.org/advanced/transports/#asgi-transport" rel="nofollow">ASGI applications</a>.</li>
+<li>Strict timeouts everywhere.</li>
+<li>Fully type annotated.</li>
+<li>100% test coverage.</li>
+</ul>
+<p>Plus all the standard features of <code>requests</code>...</p>
+<ul>
+<li>International Domains and URLs</li>
+<li>Keep-Alive &amp; Connection Pooling</li>
+<li>Sessions with Cookie Persistence</li>
+<li>Browser-style SSL Verification</li>
+<li>Basic/Digest Authentication</li>
+<li>Elegant Key/Value Cookies</li>
+<li>Automatic Decompression</li>
+<li>Automatic Content Decoding</li>
+<li>Unicode Response Bodies</li>
+<li>Multipart File Uploads</li>
+<li>HTTP(S) Proxy Support</li>
+<li>Connection Timeouts</li>
+<li>Streaming Downloads</li>
+<li>.netrc Support</li>
+<li>Chunked Requests</li>
+</ul>
+<h2 id="user-content-installation">Installation<a href="#user-content-installation" rel="nofollow"></a></h2>
+<p>Install with pip:</p>
+<pre lang="shell">$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>httpx
+</pre>
+<p>Or, to include the optional HTTP/2 support, use:</p>
+<pre lang="shell">$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>httpx<span class="o">[</span>http2<span class="o">]</span>
+</pre>
+<p>HTTPX requires Python 3.9+.</p>
+<h2 id="user-content-documentation">Documentation<a href="#user-content-documentation" rel="nofollow"></a></h2>
+<p>Project documentation is available at <a href="https://www.python-httpx.org/" rel="nofollow">https://www.python-httpx.org/</a>.</p>
+<p>For a run-through of all the basics, head over to the <a href="https://www.python-httpx.org/quickstart/" rel="nofollow">QuickStart</a>.</p>
+<p>For more advanced topics, see the <a href="https://www.python-httpx.org/advanced/" rel="nofollow">Advanced Usage</a> section, the <a href="https://www.python-httpx.org/async/" rel="nofollow">async support</a> section, or the <a href="https://www.python-httpx.org/http2/" rel="nofollow">HTTP/2</a> section.</p>
+<p>The <a href="https://www.python-httpx.org/api/" rel="nofollow">Developer Interface</a> provides a comprehensive API reference.</p>
+<p>To find out about tools that integrate with HTTPX, see <a href="https://www.python-httpx.org/third_party_packages/" rel="nofollow">Third Party Packages</a>.</p>
+<h2 id="user-content-contribute">Contribute<a href="#user-content-contribute" rel="nofollow"></a></h2>
+<p>If you want to contribute with HTTPX check out the <a href="https://www.python-httpx.org/contributing/" rel="nofollow">Contributing Guide</a> to learn how to start.</p>
+<h2 id="user-content-dependencies">Dependencies<a href="#user-content-dependencies" rel="nofollow"></a></h2>
+<p>The HTTPX project relies on these excellent libraries:</p>
+<ul>
+<li><code>httpcore</code> - The underlying transport implementation for <code>httpx</code>.
+<ul>
+<li><code>h11</code> - HTTP/1.1 support.</li>
+</ul>
+</li>
+<li><code>certifi</code> - SSL certificates.</li>
+<li><code>idna</code> - Internationalized domain name support.</li>
+<li><code>sniffio</code> - Async library autodetection.</li>
+</ul>
+<p>As well as these optional installs:</p>
+<ul>
+<li><code>h2</code> - HTTP/2 support. <em>(Optional, with <code>httpx[http2]</code>)</em></li>
+<li><code>socksio</code> - SOCKS proxy support. <em>(Optional, with <code>httpx[socks]</code>)</em></li>
+<li><code>rich</code> - Rich terminal support. <em>(Optional, with <code>httpx[cli]</code>)</em></li>
+<li><code>click</code> - Command line client support. <em>(Optional, with <code>httpx[cli]</code>)</em></li>
+<li><code>brotli</code> or <code>brotlicffi</code> - Decoding for "brotli" compressed responses. <em>(Optional, with <code>httpx[brotli]</code>)</em></li>
+<li><code>zstandard</code> - Decoding for "zstd" compressed responses. <em>(Optional, with <code>httpx[zstd]</code>)</em></li>
+</ul>
+<p>A huge amount of credit is due to <code>requests</code> for the API layout that
+much of this work follows, as well as to <code>urllib3</code> for plenty of design
+inspiration around the lower-level networking details.</p>
+<hr>
+<p align="center"><i>HTTPX is <a href="https://github.com/encode/httpx/blob/master/LICENSE.md" rel="nofollow">BSD licensed</a> code.<br>Designed &amp; crafted with care.</i><br>— 🦋 —</p>
+<h2 id="user-content-release-information">Release Information<a href="#user-content-release-information" rel="nofollow"></a></h2>
+<h3 id="user-content-added">Added<a href="#user-content-added" rel="nofollow"></a></h3>
+<ul>
+<li>Expose <code>FunctionAuth</code> from the public API. (#3699)</li>
+</ul>
+<hr>
+<p><a href="https://github.com/encode/httpx/blob/master/CHANGELOG.md" rel="nofollow">Full changelog</a></p>
+</div>
+    </div>
+    <div class="project-description__sidebar">
+<div data-html-include="/_includes/authed/edit-project-button/httpx"></div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Project links</h2>
+    <div class="sidebar-section__data-block">
+      <ul class="sidebar-links">
+            <li>
+              <a class="sidebar-links__link" href="https://github.com/encode/httpx/blob/master/CHANGELOG.md" rel="nofollow">  <i class="fas fa-scroll" aria-hidden="true"></i>Changelog</a>
+            </li>
+            <li>
+              <a class="sidebar-links__link" href="https://www.python-httpx.org" rel="nofollow">  <i class="fas fa-book" aria-hidden="true"></i>Documentation</a>
+            </li>
+            <li>
+              <a class="sidebar-links__link" href="https://github.com/encode/httpx" rel="nofollow">  <i class="fas fa-home" aria-hidden="true"></i>Homepage</a>
+            </li>
+            <li>
+              <a class="sidebar-links__link" href="https://github.com/encode/httpx" rel="nofollow">  <i class="fab fa-github" aria-hidden="true"></i>Source</a>
+            </li>
+      </ul>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Key dates</h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+      <ul class="unstyled">
+          <li>
+              <strong>Released:</strong> <time datetime="2026-11-26T15:58:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 26, 2026
+  </time>
+          </li>
+      </ul>
+          <span class="badge badge--success">Latest release</span>
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">
+2 maintainers  </h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+          <a class="sidebar-section__maintainer"
+     href="/user/cagil/"
+     aria-label="cagil">
+    <img src="https://pypi-camo.freetls.fastly.net/6632868295c61ff76c3cce1058f74a262d877dde/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62633963303439366161323638373066316232303531656239663133663562313f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/53855edc399b0205449ae6c2958557c224badedf/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62633963303439366161323638373066316232303531656239663133663562313f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/5f7b26256be20702846726af1c4c8f72a38e7000/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62633963303439366161323638373066316232303531656239663133663562313f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for cagil from gravatar.com"
+         title="Avatar for cagil from gravatar.com">
+    <span>cagil</span>
+  </a>
+
+          <a class="sidebar-section__maintainer"
+     href="/user/lovelydinosaur/"
+     aria-label="lovelydinosaur">
+    <img src="https://pypi-camo.freetls.fastly.net/e7afc7f7dd847176728ef2e7c925936c0fab9189/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62663035373735306531393964656663633263356562666231643965666361613f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/2a0657ca96726fb2d3f5e4c6cad713e9913cb595/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62663035373735306531393964656663633263356562666231643965666361613f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/1f3cbae07d248c243c0c8a50f74e73251dec3e85/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62663035373735306531393964656663633263356562666231643965666361613f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for lovelydinosaur from gravatar.com"
+         title="Avatar for lovelydinosaur from gravatar.com">
+    <span>lovelydinosaur</span>
+  </a>
+
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Credits</h2>
+      <div class="sidebar-section__data-block">
+          <p>
+            <strong>
+Author:            </strong>
+            <a href="mailto:tom@tomchristie.com">Tom Christie</a>
+          </p>
+      </div>
+</div><div class="sidebar-section">
+    <h2 class="sidebar-section__title">
+License expression      <a href="https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/"
+         target="_blank"
+         aria-label="About license expressions">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+      </a>
+    </h2>
+    <div class="sidebar-section__data-block">
+      <p>
+        BSD-3-Clause
+        <br>
+        <a target="_blank" href="https://spdx.org/licenses/">View SPDX License List</a>
+      </p>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Requires</h2>
+  <div class="sidebar-section__data-block">
+    <p><strong>Python</strong> &gt;=3.10</p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Provides Extra</h2>
+  <div class="sidebar-section__data-block">
+    <p>
+        <code>brotli</code>
+        <code>cli</code>
+        <code>http2</code>
+        <code>socks</code>
+        <code>zstd</code>
+    </p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Classifiers</h2>
+  <div class="sidebar-section__data-block">
+    <ul class="sidebar-section__classifiers">
+        <li>
+          Development Status
+          <ul>
+              <li>
+                <a href="/search/?c=Development+Status+%3A%3A+4+-+Beta">
+                  4 - Beta
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Environment
+          <ul>
+              <li>
+                <a href="/search/?c=Environment+%3A%3A+Web+Environment">
+                  Web Environment
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Framework
+          <ul>
+              <li>
+                <a href="/search/?c=Framework+%3A%3A+AsyncIO">
+                  AsyncIO
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Framework+%3A%3A+Trio">
+                  Trio
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Intended Audience
+          <ul>
+              <li>
+                <a href="/search/?c=Intended+Audience+%3A%3A+Developers">
+                  Developers
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          License
+          <ul>
+              <li>
+                <a href="/search/?c=License+%3A%3A+OSI+Approved+%3A%3A+BSD+License">
+                  OSI Approved :: BSD License
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Operating System
+          <ul>
+              <li>
+                <a href="/search/?c=Operating+System+%3A%3A+OS+Independent">
+                  OS Independent
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Programming Language
+          <ul>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3">
+                  Python :: 3
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3+%3A%3A+Only">
+                  Python :: 3 :: Only
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.10">
+                  Python :: 3.10
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.11">
+                  Python :: 3.11
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.12">
+                  Python :: 3.12
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.13">
+                  Python :: 3.13
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.14">
+                  Python :: 3.14
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Topic
+          <ul>
+              <li>
+                <a href="/search/?c=Topic+%3A%3A+Internet+%3A%3A+WWW%2FHTTP">
+                  Internet :: WWW/HTTP
+                </a>
+              </li>
+          </ul>
+        </li>
+    </ul>
+  </div>
+</div><div class="sidebar-section">
+  <div class="sidebar-section"
+       data-ea-publisher="psf"
+       data-ea-type="psf"
+       data-ea-keywords="pypi-sidebar"></div>
+</div>    </div>
+  </div>
+</div><div id="metadata"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="metadata-tab"
+     tabindex="-1">
+  <h2 class="page-title">Metadata</h2>
+<div data-html-include="/_includes/authed/edit-project-button/httpx"></div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Project links</h2>
+    <div class="sidebar-section__data-block">
+      <ul class="sidebar-links">
+            <li>
+              <a class="sidebar-links__link" href="https://github.com/encode/httpx/blob/master/CHANGELOG.md" rel="nofollow">  <i class="fas fa-scroll" aria-hidden="true"></i>Changelog</a>
+            </li>
+            <li>
+              <a class="sidebar-links__link" href="https://www.python-httpx.org" rel="nofollow">  <i class="fas fa-book" aria-hidden="true"></i>Documentation</a>
+            </li>
+            <li>
+              <a class="sidebar-links__link" href="https://github.com/encode/httpx" rel="nofollow">  <i class="fas fa-home" aria-hidden="true"></i>Homepage</a>
+            </li>
+            <li>
+              <a class="sidebar-links__link" href="https://github.com/encode/httpx" rel="nofollow">  <i class="fab fa-github" aria-hidden="true"></i>Source</a>
+            </li>
+      </ul>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Key dates</h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+      <ul class="unstyled">
+          <li>
+              <strong>Released:</strong> <time datetime="2026-11-26T15:58:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 26, 2026
+  </time>
+          </li>
+      </ul>
+          <span class="badge badge--success">Latest release</span>
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">
+2 maintainers  </h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+          <a class="sidebar-section__maintainer"
+     href="/user/cagil/"
+     aria-label="cagil">
+    <img src="https://pypi-camo.freetls.fastly.net/6632868295c61ff76c3cce1058f74a262d877dde/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62633963303439366161323638373066316232303531656239663133663562313f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/53855edc399b0205449ae6c2958557c224badedf/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62633963303439366161323638373066316232303531656239663133663562313f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/5f7b26256be20702846726af1c4c8f72a38e7000/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62633963303439366161323638373066316232303531656239663133663562313f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for cagil from gravatar.com"
+         title="Avatar for cagil from gravatar.com">
+    <span>cagil</span>
+  </a>
+
+          <a class="sidebar-section__maintainer"
+     href="/user/lovelydinosaur/"
+     aria-label="lovelydinosaur">
+    <img src="https://pypi-camo.freetls.fastly.net/e7afc7f7dd847176728ef2e7c925936c0fab9189/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62663035373735306531393964656663633263356562666231643965666361613f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/2a0657ca96726fb2d3f5e4c6cad713e9913cb595/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62663035373735306531393964656663633263356562666231643965666361613f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/1f3cbae07d248c243c0c8a50f74e73251dec3e85/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f62663035373735306531393964656663633263356562666231643965666361613f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for lovelydinosaur from gravatar.com"
+         title="Avatar for lovelydinosaur from gravatar.com">
+    <span>lovelydinosaur</span>
+  </a>
+
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Credits</h2>
+      <div class="sidebar-section__data-block">
+          <p>
+            <strong>
+Author:            </strong>
+            <a href="mailto:tom@tomchristie.com">Tom Christie</a>
+          </p>
+      </div>
+</div><div class="sidebar-section">
+    <h2 class="sidebar-section__title">
+License expression      <a href="https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/"
+         target="_blank"
+         aria-label="About license expressions">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+      </a>
+    </h2>
+    <div class="sidebar-section__data-block">
+      <p>
+        BSD-3-Clause
+        <br>
+        <a target="_blank" href="https://spdx.org/licenses/">View SPDX License List</a>
+      </p>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Requires</h2>
+  <div class="sidebar-section__data-block">
+    <p><strong>Python</strong> &gt;=3.10</p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Provides Extra</h2>
+  <div class="sidebar-section__data-block">
+    <p>
+        <code>brotli</code>
+        <code>cli</code>
+        <code>http2</code>
+        <code>socks</code>
+        <code>zstd</code>
+    </p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Classifiers</h2>
+  <div class="sidebar-section__data-block">
+    <ul class="sidebar-section__classifiers">
+        <li>
+          Development Status
+          <ul>
+              <li>
+                <a href="/search/?c=Development+Status+%3A%3A+4+-+Beta">
+                  4 - Beta
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Environment
+          <ul>
+              <li>
+                <a href="/search/?c=Environment+%3A%3A+Web+Environment">
+                  Web Environment
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Framework
+          <ul>
+              <li>
+                <a href="/search/?c=Framework+%3A%3A+AsyncIO">
+                  AsyncIO
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Framework+%3A%3A+Trio">
+                  Trio
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Intended Audience
+          <ul>
+              <li>
+                <a href="/search/?c=Intended+Audience+%3A%3A+Developers">
+                  Developers
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          License
+          <ul>
+              <li>
+                <a href="/search/?c=License+%3A%3A+OSI+Approved+%3A%3A+BSD+License">
+                  OSI Approved :: BSD License
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Operating System
+          <ul>
+              <li>
+                <a href="/search/?c=Operating+System+%3A%3A+OS+Independent">
+                  OS Independent
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Programming Language
+          <ul>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3">
+                  Python :: 3
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3+%3A%3A+Only">
+                  Python :: 3 :: Only
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.10">
+                  Python :: 3.10
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.11">
+                  Python :: 3.11
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.12">
+                  Python :: 3.12
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.13">
+                  Python :: 3.13
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.14">
+                  Python :: 3.14
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Topic
+          <ul>
+              <li>
+                <a href="/search/?c=Topic+%3A%3A+Internet+%3A%3A+WWW%2FHTTP">
+                  Internet :: WWW/HTTP
+                </a>
+              </li>
+          </ul>
+        </li>
+    </ul>
+  </div>
+</div><div class="sidebar-section">
+  <div class="sidebar-section"
+       data-ea-publisher="psf"
+       data-ea-type="psf"
+       data-ea-keywords="pypi-sidebar"></div>
+</div></div>  <div id="files"
+       data-project-tabs-target="content"
+       role="tabpanel"
+       aria-labelledby="files-tab"
+       tabindex="-1"
+       data-controller="filter-list">
+    <h2 class="page-title">Release files for httpx 0.29.0</h2>
+    <p>
+For a detailed explanation of source distributions (sdists) and built distributions (wheels), please see the <a href="https://packaging.python.org/en/latest/discussions/package-formats/#package-formats" title="External link" target="_blank" rel="noopener">package formats documentation</a>.    </p>
+      <h3>
+        <i class="fa-regular fa-file-code" aria-hidden="true"></i>
+Source distribution (sdist)    </h3>
+    <table class="table table--files">
+      <caption class="sr-only">Source distribution for httpx 0.29.0</caption>
+      <thead>
+        <tr>
+          <th scope="col">File</th>
+          <th scope="col">Size</th>
+          <th scope="col">Uploaded</th>
+          <th scope="col">Provenance</th>
+          <th scope="col">
+            <span class="sr-only">Actions</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+              <span class="file-info__name">
+                <a href="https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"><i class="fa-regular fa-circle-down" aria-hidden="true"></i> <span>httpx-0.29.0.tar.gz</span></a>
+              </span>
+            </td>
+            <td>141.6 kB</td>
+            <td>
+                <time datetime="2026-11-26T15:58:37+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 26, 2026
+  </time>
+            </td>
+            <td>  <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i> Without provenance</td>
+            <td>
+              <a href="#httpx-0.29.0.tar.gz"
+                 id="httpx-0.29.0.tar.gz-tab"
+                 class="button button--small button--outline file-info__details-button"
+                 data-project-tabs-target="tab"
+                 data-action="project-tabs#tabClick">Details <span class="sr-only">for httpx-0.29.0.tar.gz</span></a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+<hr>    <h3>
+      <i class="fa-solid fa-cube" aria-hidden="true"></i>
+Built distribution (wheel)  </h3>
+  <table class="table table--files">
+    <caption class="sr-only">Table of built distributions (wheels) for httpx 0.29.0</caption>
+    <thead>
+      <tr>
+        <th scope="col">File</th>
+        <th scope="col" class="table__filter-col">
+Interpreter        </th>
+        <th scope="col" class="table__filter-col">
+ABI        </th>
+        <th scope="col" class="table__filter-col">
+Platform        </th>
+        <th scope="col">
+          <span class="sr-only">Actions</span>
+          <a href="https://pypi.org/project/httpx/#files"
+             data-action="filter-list#filterClear"
+             data-filter-list-target="clear"
+             class="hidden button button--link">Reset</a>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr class="file-row"
+ data-filter-list-target="item" data-filtered-target-filename='["httpx-0.29.0-py3-none-any.whl", "Python 3"]'  data-filtered-target-interpreter='["py3"]'  data-filtered-target-abi='["none"]'  data-filtered-target-platform='["any"]'  data-filtered-target-other='[]' >
+          <td>
+            <span class="file-info__name">
+              <a href="https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl"><i class="fa-regular fa-circle-down" aria-hidden="true"></i> <span>httpx-0.29.0-py3-none-any.whl</span></a>
+            </span>
+            <span class="file-info__metadata">
+              <span class="file-info__meta">73.5 kB</span>
+              <span class="file-info__meta-divider" aria-hidden="true"></span>
+                <span class="file-info__meta">
+                  <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-11-26T15:58:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 26, 2026
+  </time>
+                </span>
+              <span class="file-info__meta-divider" aria-hidden="true"></span>
+              <span class="file-info__meta">  <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i> Without provenance</span>
+            </span>
+          </td>
+            <td class="table__filter-col">
+              Python 3
+            </td>
+            <td class="table__filter-col">
+              none
+            </td>
+            <td class="table__filter-col">
+              any
+            </td>
+          <td>
+            <a href="#httpx-0.29.0-py3-none-any.whl"
+               id="httpx-0.29.0-py3-none-any.whl-tab"
+               class="button button--small button--outline file-info__details-button"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick">Details <span class="sr-only">for httpx-0.29.0-py3-none-any.whl</span></a>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+    <hr />
+    <div>
+      <p>
+        <strong>Total release size:</strong> 215.2 kB
+      </p>
+    </div>
+</div>
+<div id="httpx-0.29.0.tar.gz"
+     data-project-tabs-target="content"
+     tabindex="-1">
+  <h2 class="page-title">
+    <a href="#files"
+       data-project-tabs-target="tab"
+       data-action="project-tabs#tabClick">Release files</a>
+    / httpx-0.29.0.tar.gz
+  </h2>
+  <table class="table table--information">
+    <tbody>
+      <tr>
+        <th scope="row">Download URL</th>
+        <td class="file-download">
+          <a href="https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz">
+            <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+            <span>httpx-0.29.0.tar.gz</span>
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Size</th>
+        <td>141.6 kB</td>
+      </tr>
+        <tr>
+          <th scope="row">Tags</th>
+          <td class="file-tags">
+                <span class="badge badge--neutral badge--no-uppercase">Source</span>
+          </td>
+        </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+SHA-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy SHA-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+BLAKE2b-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">9ad5b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy BLAKE2b-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Upload date</th>
+        <td><time datetime="2026-11-26T15:58:37+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 26, 2026
+  </time></td>
+      </tr>
+      <tr>
+        <th scope="row">
+Uploaded using Trusted Publishing?          <br>
+          <a href="https://docs.pypi.org/trusted-publishers/">What is trusted publishing?</a>
+        </th>
+        <td>
+No        </td>
+      </tr>
+        <tr>
+          <th scope="row">Uploaded via</th>
+          <td>
+            <code class="code-block code-block--tight">twine/7.0.0 CPython/3.13.2</code>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+</div><div id="httpx-0.29.0-py3-none-any.whl"
+     data-project-tabs-target="content"
+     tabindex="-1">
+  <h2 class="page-title">
+    <a href="#files"
+       data-project-tabs-target="tab"
+       data-action="project-tabs#tabClick">Release files</a>
+    / httpx-0.29.0-py3-none-any.whl
+  </h2>
+  <table class="table table--information">
+    <tbody>
+      <tr>
+        <th scope="row">Download URL</th>
+        <td class="file-download">
+          <a href="https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl">
+            <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+            <span>httpx-0.29.0-py3-none-any.whl</span>
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Size</th>
+        <td>73.5 kB</td>
+      </tr>
+        <tr>
+          <th scope="row">Tags</th>
+          <td class="file-tags">
+                <span class="badge badge--neutral badge--no-uppercase">Python 3</span>
+          </td>
+        </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+SHA-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy SHA-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+BLAKE2b-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">82c6dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy BLAKE2b-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Upload date</th>
+        <td><time datetime="2026-11-26T15:58:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 26, 2026
+  </time></td>
+      </tr>
+      <tr>
+        <th scope="row">
+Uploaded using Trusted Publishing?          <br>
+          <a href="https://docs.pypi.org/trusted-publishers/">What is trusted publishing?</a>
+        </th>
+        <td>
+No        </td>
+      </tr>
+        <tr>
+          <th scope="row">Uploaded via</th>
+          <td>
+            <code class="code-block code-block--tight">twine/7.0.0 CPython/3.13.2</code>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+</div><div id="security"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="security-tab"
+     tabindex="-1">
+  <div class="split-layout">
+    <h2 class="page-title no-bottom-padding margin-bottom">Security for httpx 0.29.0</h2>
+    <div>
+      <a class="button button--outline"
+         href="https://pypi.org/project/httpx/submit-malware-report/"
+         rel="nofollow">Report project as malware</a>
+    </div>
+  </div>
+  <h3 class="no-top-margin">Provenance</h3>
+  <p>
+<strong>Provenance</strong> describes where a file came from. On PyPI, provenance is shared via <strong>attestations</strong>, which provide a verifiable record of the build or publishing details. <a href="https://docs.pypi.org/using-pypi/package-security/provenance/">View details, limitations and caveats.</a>  </p>
+  <div class="provenance-status">
+<div class="callout-block">
+  <h4 class="callout-block__heading">
+    <i class="fa-solid fa-circle-info primary" aria-hidden="true"></i>
+No provenance found  </h4>
+  <p>None of the files in this release were uploaded with provenance metadata.</p>
+</div>  </div>
+  <h3>A note on package security</h3>
+  <p>
+PyPI is a repository for distributing packages, not a service for auditing them. While third-party security researchers and our staff do their best to detect and remove malicious packages, PyPI cannot guarantee the quality, security or suitability of any given package.  </p>
+  <p>
+To learn more about protecting yourself from malicious actors, visit our <a href="https://docs.pypi.org/using-pypi/package-security/introduction/">package security documentation</a>.  </p>
+</div><div id="history"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="history-tab"
+     tabindex="-1">
+  <h2 class="page-title split-layout">
+    <span>Release history</span>
+    <span class="reset-text margin-top">
+      <a href="https://docs.pypi.org/api/feeds/#project-releases-feed">Release notifications</a> |
+      <a href="/rss/project/httpx/releases.xml">RSS feed <i class="fa fa-rss" aria-hidden="true"></i></a>
+    </span>
+  </h2>
+  <div class="release-timeline">
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/1.0.dev6/">1.0.dev6</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-08-31T17:59:54+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 31, 2026
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev6/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev6/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/1.0.dev5/">1.0.dev5</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-08-21T10:59:57+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 21, 2026
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev5/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev5/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/1.0.dev4/">1.0.dev4</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-08-19T12:36:32+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 19, 2026
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev4/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev4/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/1.0.dev3/">1.0.dev3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2025-09-15T16:15:10+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 15, 2025
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/1.0.dev2/">1.0.dev2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2025-08-04T16:41:09+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 4, 2025
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/1.0.dev1/">1.0.dev1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2025-07-02T18:49:48+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 2, 2025
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/1.0.dev1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--current">
+        <div class="release__current-badge">
+            <span class="badge">This release</span>
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/blue-cube.572a5bfb.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.29.0/">0.29.0</a>
+                <span class="badge">This release</span>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-11-26T15:58:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 26, 2026
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.29.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.29.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.28.1/">0.28.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-12-06T15:37:21+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 6, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.28.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.28.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.28.0/">0.28.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-11-28T14:54:55+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 28, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.28.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.28.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.27.2/">0.27.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-08-27T12:53:59+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 27, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.27.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.27.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.27.1/">0.27.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-08-27T11:30:38+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 27, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.27.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.27.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.27.0/">0.27.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-02-21T13:07:50+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Feb 21, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.27.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.27.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.26.0/">0.26.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-12-20T11:02:55+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 20, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.26.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.26.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.25.2/">0.25.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-11-24T12:36:31+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 24, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.25.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.25.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.25.1/">0.25.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-11-03T13:28:55+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 3, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.25.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.25.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.25.0/">0.25.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-09-11T10:17:06+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 11, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.25.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.25.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.24.1/">0.24.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-05-19T00:50:54+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 19, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.24.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.24.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.24.0/">0.24.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-04-11T10:01:39+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Apr 11, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.24.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.24.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.23.3/">0.23.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-01-04T09:41:19+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 4, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.23.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.23.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.23.2/">0.23.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-01-02T11:48:21+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 2, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.23.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.23.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.23.1/">0.23.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2022-11-18T12:50:41+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 18, 2022
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.23.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.23.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.23.0/">0.23.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2022-05-23T15:32:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 23, 2022
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.23.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.23.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.22.0/">0.22.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2022-01-26T14:50:22+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 26, 2022
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.22.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.22.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.21.3/">0.21.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2022-01-06T14:37:54+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 6, 2022
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.21.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.21.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.21.2/">0.21.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2022-01-05T16:25:52+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 5, 2022
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.21.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.21.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.21.1/">0.21.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-11-16T11:52:52+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 16, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.21.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.21.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.21.0/">0.21.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-11-15T14:31:54+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 15, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.21.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.21.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.20.0/">0.20.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-10-13T09:45:23+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 13, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.20.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.20.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.19.0/">0.19.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-08-19T11:38:42+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 19, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.19.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.19.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.18.2/">0.18.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-06-17T10:31:31+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jun 17, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.18.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.18.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.18.1/">0.18.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-04-29T12:58:23+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Apr 29, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.18.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.18.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.18.0/">0.18.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-04-27T14:23:27+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Apr 27, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.18.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.18.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.17.1/">0.17.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-03-15T09:20:06+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Mar 15, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.17.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.17.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.17.0/">0.17.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-02-28T16:10:02+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Feb 28, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.17.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.17.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.16.1/">0.16.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-10-08T12:16:10+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 8, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.16.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.16.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.16.0/">0.16.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-10-06T14:31:20+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 6, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.16.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.16.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.15.5/">0.15.5</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-10-01T12:59:09+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 1, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.5/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.5/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.15.4/">0.15.4</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-09-25T11:36:31+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 25, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.4/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.4/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.15.3/">0.15.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-09-24T09:41:00+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 24, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.15.2/">0.15.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-09-23T10:29:53+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 23, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.15.1/">0.15.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-09-23T09:23:59+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 23, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.15.0/">0.15.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-09-22T10:51:36+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 22, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.15.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.14.3/">0.14.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-09-02T11:18:59+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 2, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.14.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.14.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.14.2/">0.14.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-08-24T10:05:15+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 24, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.14.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.14.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.14.1/">0.14.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-08-11T11:05:34+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 11, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.14.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.14.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.14.0/">0.14.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-08-07T14:52:16+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 7, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.14.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.14.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.13.3/">0.13.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-05-29T10:30:07+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 29, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.13.2/">0.13.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-05-27T15:00:39+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 27, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.13.1/">0.13.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-05-22T09:35:10+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 22, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.13.0/">0.13.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-05-22T08:43:57+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 22, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.13.0.dev2/">0.13.0.dev2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-05-12T09:22:18+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 12, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.0.dev2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.0.dev2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.13.0.dev1/">0.13.0.dev1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-05-06T14:57:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 6, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.0.dev1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.0.dev1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.13.dev0/">0.13.dev0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-04-30T16:16:44+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Apr 30, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.dev0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.13.dev0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.12.1/">0.12.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-03-19T20:59:24+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Mar 19, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.12.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.12.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.12.0/">0.12.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-03-09T10:19:26+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Mar 9, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.12.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.12.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.11.1/">0.11.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-01-17T21:32:42+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 17, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.11.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.11.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.11.0/">0.11.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-01-09T09:37:39+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 9, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.11.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.11.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.10.1/">0.10.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-01-01T15:37:07+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 1, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.10.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.10.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.10.0/">0.10.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-12-29T17:02:14+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 29, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.10.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.10.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.9.5/">0.9.5</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-12-20T11:19:04+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 20, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.5/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.5/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.9.4/">0.9.4</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-12-13T10:45:04+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 13, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.4/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.4/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.9.3/">0.9.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-12-07T09:08:24+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 7, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.9.2/">0.9.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-12-07T08:50:00+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 7, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.9.1/">0.9.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-12-06T17:46:40+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 6, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.9.0/">0.9.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-12-06T15:33:30+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 6, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.9.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.8.0/">0.8.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-11-27T13:35:12+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 27, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.8.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.8.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.8/">0.7.8</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-11-19T21:06:50+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 19, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.8/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.8/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.7/">0.7.7</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-11-15T21:56:58+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 15, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.7/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.7/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.6/">0.7.6</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-11-02T11:10:24+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 2, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.6/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.6/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.5/">0.7.5</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-10-10T14:20:49+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 10, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.5/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.5/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.4/">0.7.4</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-09-26T11:51:08+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 26, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.4/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.4/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.3/">0.7.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-09-20T19:06:58+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 20, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.2/">0.7.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-08-29T12:21:48+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 29, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.1/">0.7.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-08-18T10:21:32+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 18, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.7.0/">0.7.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-08-17T20:15:27+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 17, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.7.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.6.8/">0.6.8</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-07-25T21:53:58+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 25, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.6.8/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.6.8/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.6.7/">0.6.7</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-07-19T14:23:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 19, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.6.7/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/httpx/0.6.7/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/httpx/0.0.1/">0.0.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2015-03-18T02:22:26+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Mar 18, 2015
+  </time></span>
+            </p>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__left">
+      <a class="footer__logo" href="/">
+        <img src="/static/images/white-cube.2351a86c.svg"
+             alt=""
+             class="-js-white-cube">
+        <span>PyPI</span>
+      </a>
+      <p class="footer__tagline">Developed and maintained by the <a href="https://www.python.org/psf/" title="External link" target="_blank" rel="noopener">Python Software Foundation</a> and Python community, for the Python community.</p>
+        <p class="footer__status">
+          <span class="footer__status-dot" aria-hidden="true"></span>
+          <a href="https://status.python.org/"
+             title="External link"
+             target="_blank"
+             rel="noopener">Status: <span data-statuspage-domain="https://2p66nmmycsj3.statuspage.io">all systems operational</span></a>
+        </p>
+      <div class="footer__donate">
+        <a class="button button--small" href="https://donate.pypi.org">Donate today!</a>
+      </div>
+    </div>
+    <div class="footer__right">
+      <div class="footer__menu">
+        <h2>Help</h2>
+        <nav aria-label="Help navigation">
+          <ul>
+            <li>
+              <a href="https://docs.pypi.org/">PyPI documentation</a>
+            </li>
+            <li>
+              <a href="https://docs.pypi.org/about/getting-help/">Getting help</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/tutorials/installing-packages/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Installing packages</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/tutorials/packaging-projects/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Uploading packages</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Packaging user guide</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>About PyPI</h2>
+        <nav aria-label="About PyPI navigation">
+          <ul>
+            <li>
+              <a href="https://blog.pypi.org">PyPI blog</a>
+            </li>
+            <li>
+              <a href="https://dtdg.co/pypi"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Infrastructure dashboard</a>
+            </li>
+            <li>
+              <a href="/stats/">Statistics</a>
+            </li>
+            <li>
+              <a href="/trademarks/">Logos & trademarks</a>
+            </li>
+            <li>
+              <a href="/sponsors/">Our sponsors</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>Contributing to PyPI</h2>
+        <nav aria-label="How to contribute navigation">
+          <ul>
+            <li>
+              <a href="https://docs.pypi.org/about/contributing/#reporting-bugs">Bugs and feedback</a>
+            </li>
+            <li>
+              <a href="https://github.com/pypi/warehouse"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Contribute on GitHub</a>
+            </li>
+            <li>
+              <a href="https://hosted.weblate.org/projects/pypa/warehouse/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Translate PyPI</a>
+            </li>
+            <li>
+              <a href="/sponsors/">Sponsor PyPI</a>
+            </li>
+            <li>
+              <a href="https://github.com/pypi/warehouse/graphs/contributors"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Development credits</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>Using PyPI</h2>
+        <nav aria-label="Using PyPI navigation">
+          <ul>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Terms-of-Service/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Terms of Service</a>
+            </li>
+            <li>
+              <a href="/security/">Report security issue</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/python.org/code-of-conduct/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Code of conduct</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Privacy-Notice/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Privacy Notice</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Acceptable-Use-Policy/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Acceptable Use Policy</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="footer__switch-viewport hide-on-desktop">
+    <button type="button"
+            class="button button--small button--switch-to-desktop hidden"
+            data-viewport-toggle-target="switchToDesktop"
+            data-action="viewport-toggle#switchToDesktop">Switch to desktop version</button>
+  </div>
+</footer>
+<div class="sponsors">
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.anthropic.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/0e16ff2846ab7bc04f1e52d760b072c987232f52/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f416e7468726f7069635f6c6f676f5f2d5f536c6174652e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Anthropic, PBC</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.techatbloomberg.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/2056e7cc45e271b6b509980e9ff24b8b6346f2f4/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f626c6f6f6d626572672e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Bloomberg</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.hudsonrivertrading.com/careers/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/7e24ecafc35532bbd56c7c91521ea6701110c742/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6872742e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Hudson River Trading</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://about.facebook.com/meta/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/6f7cbf25b7d9ee146661528e012e8fa51d6f3337/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f4d6574615f6c6f636b75705f706f7369746976655f7072696d6172795f5247425f636f70795f68546b493532472e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Meta</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://developer.nvidia.com">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/22baa32a7b36b109ce052634015d878f5d029280/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6e76696469612e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">NVIDIA</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://aka.ms/python">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/34ebcaca9a4316e862f2f7641b12534f0cb81bf1/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6d6963726f736f66742e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Microsoft</span>
+        <span class="sponsors__description">Sustainability sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://depot.dev">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/237c8773674b9f8beff9f894a07424e3b579cd6a/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f6465706f742d636f6c6f722d6c6f676f2d35567a75416e7a6b2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Depot</span>
+        <span class="sponsors__description">Continuous Integration</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://aws.amazon.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/f0e9bd2edb2aa1c533d61b0d4fda0ee761bef88a/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f6177732d636f6c6f722d6c6f676f2d416c6f43525230612e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">AWS</span>
+        <span class="sponsors__description">Cloud computing and Security Sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.datadoghq.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/530379bec76c3440bd94a24092f49e27323ad0d7/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f64617461646f672d636f6c6f722d6c6f676f2d71616563774a67722e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Datadog</span>
+        <span class="sponsors__description">Monitoring</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.fastly.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/9706778018adad6f5bf682f55d7bbc226abe551c/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f666173746c792d636f6c6f722d6c6f676f2d766c6d424c33654c2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Fastly</span>
+        <span class="sponsors__description">CDN</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://careers.google.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/522342e78db3080c18697369dde99a0ed7925e86/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f676f6f676c652d636f6c6f722d6c6f676f2d32755437496c54702e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Google</span>
+        <span class="sponsors__description">Download Analytics</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://sentry.io/for/python/?utm_source=pypi&amp;utm_medium=paid-community&amp;utm_campaign=python-na-evergreen&amp;utm_content=static-ad-pypi-sponsor-learnmore">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/f2a422796f8e4d51d60d7030b7973aa1651bd096/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f73656e7472792d636f6c6f722d6c6f676f2d346e306a654878502e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Sentry</span>
+        <span class="sponsors__description">Error logging</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://statuspage.io">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/b0ba0741ac65afcb01ebb4bbf0634c54b8a15827/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f737461747573706167652d636f6c6f722d6c6f676f2d423232436b746e6b2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">StatusPage</span>
+        <span class="sponsors__description">Status page</span>
+      </a>
+</div><div class="legal-footer">
+  <ul>
+    <li>"PyPI", "Python Package Index", and the blocks logos are registered <a href="/trademarks/">trademarks</a> of the <a href="https://www.python.org/psf-landing" target="_blank" rel="noopener">Python Software Foundation</a>.</li>
+    <li>
+      © 2026 <a href="https://www.python.org/psf-landing/"
+    title="External link"
+    target="_blank"
+    rel="noopener">Python Software Foundation</a>
+    </li>
+    <li>
+      <a href="/sitemap/">Site map</a>
+    </li>
+      <li>
+Deployed from <a href="https://github.com/pypi/warehouse/commit/4d99e054e39045420a6d35fb9b1da19bc706fa9b" title="External link" target="_blank" rel="noopener"><code>4d99e05</code></a>      </li>
+  </ul>
+</div>
+</body>
+</html>
