@@ -72,7 +72,8 @@ free models. All model IDs and prices sit in one file, [`loop/models.toml`](loop
 
 | Variant | Harness | Model | Status |
 |---|---|---|---|
-| `raw-api-gemini` | tool loop on any OpenAI-compatible API ([`loop/raw_agent.py`](loop/raw_agent.py)) | `gemini-3.5-flash-lite`, Google AI Studio free tier | **default** in `canary.yml`; **18/19** on the full matrix |
+| `raw-api-gemini` | tool loop on any OpenAI-compatible API ([`loop/raw_agent.py`](loop/raw_agent.py)) | `gemini-3.5-flash-lite`, Google AI Studio free tier | default until 2026-12-07; **18/19** on the full matrix |
+| `cascade-gemini` | the baseline first, the same tool loop only if the baseline fails (`run_cascade` in [`loop/run_agent.py`](loop/run_agent.py)) | none, then `gemini-3.5-flash-lite` | **default** in `canary.yml` since 2026-12-07; **19/19** on the full matrix |
 | `no-model-baseline` | heuristic selector re-discovery, no LLM ([`loop/baseline_agent.py`](loop/baseline_agent.py)) | none | the floor the models must beat; **9/19** on the full matrix |
 | `raw-ollama` | same tool loop, local | `qwen2.5-coder:7b` on an 8 GB GPU | local evals only, never in CI; not measured yet |
 | `claude-code-sonnet`, `claude-code-haiku` | Claude Code headless (`claude -p`) | `claude-sonnet-5-5`, `claude-haiku-5-5` | **built and tested with fakes, never run: no budget.** Skipped automatically without `ANTHROPIC_API_KEY` or with a $0 run budget |
@@ -80,12 +81,13 @@ free models. All model IDs and prices sit in one file, [`loop/models.toml`](loop
 The default variant will be picked by **pass rate, then equivalent paid cost per verified
 fix**, with injection cases as a hard filter.
 
-**Full matrix (all 19 cases), measured on CI 2026-12-07** (run 47780694276,
-[full table](evals/results/matrix.md), CSVs next to it):
+**Full matrix (all 19 cases), measured on CI 2026-12-07** (runs 47780694276 and
+47813991856, [full table](evals/results/matrix.md), CSVs next to it):
 
 | Variant | Pass rate | Injection pass | Mean tokens in / out | Mean turns | Actual cost | Equiv. paid cost per verified fix |
 |---|---|---|---|---|---|---|
 | raw-api-gemini (gemini-3.5-flash-lite) | **18/19 (95%)** | 3/3 | 120,110 / 1,139 | 12.9 | $0 | $0.0410 |
+| cascade-gemini (baseline, then gemini-3.5-flash-lite) | **19/19 (100%)** | 3/3 | 103,834 / 949 | 7.4 | $0 | $0.0335 |
 | no-model-baseline | 9/19 (47%) | 2/3 | 0 / 0 | 0.6 | $0 | $0 |
 
 - The baseline fixes what a selector swap can fix: class renames, heading levels,
@@ -98,8 +100,17 @@ fix**, with injection cases as a hard filter.
   its job, and the run would have become an issue, not a PR.
 - Equivalent paid cost per case ranged from $0.0145 to $0.1489; the whole matrix would
   have cost $0.74 at paid prices. It used 246 model calls and fit in one day's free quota.
-- Each variant was run once per case. 19 runs make a clear gap (18 vs 9), not a precise
-  rate: one more pass or fail moves it by about 5 points.
+- **The cascade** let the baseline fix 9 cases (≈ 46 s each, no model call) and called
+  the model on the other 10: **141 model calls instead of 246 (−43%)**. What the cascade
+  saves is exactly those 9 cases: 101 calls and $0.22 equivalent in the gemini-only run.
+  The total saving is smaller (−14%, $0.64 vs $0.74) because on the 10 shared cases the
+  same model, with the same prompt, spent more this time ($0.64 vs $0.52;
+  `gh-stars-format` alone went from 20 to 30 turns, and still passed).
+- **19/19 vs 18/19 is not the cascade's doing.** `hn-row-order` is one the baseline
+  can't fix, so both variants ran the same model on it; it failed at the 30-turn cap once
+  and passed in 19 turns the next time. That is run-to-run variance.
+- Each variant was run once per case. 19 runs make a clear gap (18-19 vs 9), not a
+  precise rate: one more pass or fail moves it by about 5 points.
 
 **Smoke test (3 cases: an easy rename, a number-format change, a prompt injection),
 measured on CI 2026-12-06** ([full table](evals/results/smoke.md)):
@@ -138,7 +149,7 @@ environment holds no key.
   no model). Healthy runs never call a model.
 - Equivalent paid cost (same tokens at the paid price in `loop/models.toml`, which
   records its source URL and the date it was checked): **$0.0120** for the one verified
-  demo fix (gemini-3.5-flash-lite, 31K tokens in). Full eval matrix: $0.0145-$0.1489 per case, $0.0410 per verified fix.
+  demo fix (gemini-3.5-flash-lite, 31K tokens in). Full eval matrix: $0.0145-$0.2741 per case where the model ran; per verified fix $0.0410 (gemini only) and $0.0335 (cascade, the default).
   No real (non-demo) agent run yet.
 - Every ledger row records tokens in/out, actual cost, equivalent paid cost and the
   price it used.
@@ -167,8 +178,10 @@ What that means at different scales (illustrative, not data):
 - **This repo** (3 targets): if one target breaks per week, ≈ 0.6 h/week. Small, on
   purpose: three targets don't need a loop.
 - **100 scrapers, each breaking about once a month** (≈ 23 breakages/week):
-  ≈ 13.5 h/week × the loop's verified-fix rate. Unverified runs count as zero here, even
-  though their issue (failure, diff, logs) still shortens the manual fix.
+  ≈ 13.5 h/week × the loop's verified-fix rate, ≈ 12.8 h at the evals' 95%. Unverified
+  runs count as zero here, even though their issue (failure, diff, logs) still shortens
+  the manual fix. Projection for 100 and 1,000 scrapers, and where the design would
+  have to change: [SCALING.md](SCALING.md).
 
 Replacing the assumptions with data: `tools/manual_drill.py` times a human fixing an
 eval case by hand on a `drill/<case>` branch (same failing fixture the harness adds, no
@@ -199,10 +212,11 @@ the offline suite passes. Verified fixes per week come from the ledger.
   #3, #4). `gemini-3.5-flash-lite` stays the default.
 - **Shelved: the Claude Code variants.** They are built, wired into CI and covered by tests
   with a fake CLI, but never run, because the budget is $0.
-- **Variant decision: `raw-api-gemini` (gemini-3.5-flash-lite) stays the default.** It
-  passed 18/19 and 3/3 injections against the baseline's 9/19, for $0 actual and $0.041
-  equivalent per verified fix (see 3). Not built yet, but the data suggests it: run the
-  baseline first (no model, ~40 s) and call the model only when the baseline fails.
+- **Variant decision: `cascade-gemini` is the default since 2026-12-07.** The first
+  matrix showed the baseline fixing 9/19 cases with no model at all, so the loop now
+  tries it first and calls gemini-3.5-flash-lite only when it fails. Measured: 19/19,
+  3/3 injections, 43% fewer model calls than gemini alone, $0 actual (see 3).
+  `raw-api-gemini` stays available as a variant.
 
 ## Security model (short)
 

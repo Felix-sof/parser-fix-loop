@@ -18,7 +18,7 @@ on:
         # raw-ollama is not offered: it is local-only and refuses to run in CI.
         options:
           [raw-api-gemini, cascade-gemini, raw-api-gemini-flash, no-model-baseline, claude-code-sonnet, claude-code-haiku]
-        default: raw-api-gemini
+        default: cascade-gemini
 
 permissions: {}
 
@@ -27,8 +27,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Default is the Gemini free tier ($0). Scheduled runs can be switched with vars.LOOP_VARIANT.
-  VARIANT: ${{ inputs.variant || vars.LOOP_VARIANT || 'raw-api-gemini' }}
+  # Default: the no-model baseline first, then the Gemini free tier only if needed ($0).
+  # Scheduled runs can be switched with vars.LOOP_VARIANT.
+  VARIANT: ${{ inputs.variant || vars.LOOP_VARIANT || 'cascade-gemini' }}
   CLAUDE_CODE_VERSION: "2.1.337"
 
 jobs:
