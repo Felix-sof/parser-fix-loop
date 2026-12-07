@@ -9,9 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       force_break_target:
-        description: "Demo: break this target's page on purpose before parsing"
-        type: choice
-        options: ["", hn, gh_trending, pypi]
+        description: "Demo: break these targets' pages on purpose (comma-separated: hn,gh_trending,pypi)"
+        type: string
         default: ""
       variant:
         description: "Agent variant"
@@ -44,6 +43,7 @@ jobs:
     outputs:
       status: ${{ steps.detect.outputs.status || steps.budget_stop.outputs.status }}
       broken_target: ${{ steps.detect.outputs.broken_target }}
+      fix_targets: ${{ steps.detect.outputs.fix_targets }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -93,6 +93,7 @@ jobs:
         if: steps.budget.outputs.over_budget != 'true'
         env:
           FORCE: ${{ inputs.force_break_target }}
+          MAX_FIXES_PER_RUN: ${{ vars.MAX_FIXES_PER_RUN || '3' }}
         run: uv run python -m loop.detect --out-dir "$LOOP_OUT" ${FORCE:+--force-break "$FORCE"}
 
       - uses: actions/upload-artifact@v7
@@ -104,11 +105,18 @@ jobs:
 
   fix:
     needs: detect
-    if: needs.detect.outputs.status == 'broken'
+    if: needs.detect.outputs.status == 'broken' && needs.detect.outputs.fix_targets != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # one free-tier quota: several broken targets are fixed one after another
+      matrix:
+        target: ${{ fromJSON(needs.detect.outputs.fix_targets) }}
+    env:
+      TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -123,6 +131,8 @@ jobs:
         with:
           name: detect
           path: ${{ runner.temp }}/loop
+      - name: Focus on this job's target
+        run: uv run python -m loop.focus --out-dir "$LOOP_OUT" --target "$TARGET"
 
       - name: Prepare case (harness adds the failing fixture)
         id: prepare
@@ -175,7 +185,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: fix
+          name: fix-${{ matrix.target }}
           path: |
             ${{ runner.temp }}/loop
             !${{ runner.temp }}/loop/snapshots
@@ -183,7 +193,7 @@ jobs:
 
   handoff:
     needs: [detect, fix]
-    if: always() && needs.detect.outputs.status == 'broken'
+    if: always() && needs.detect.outputs.status == 'broken' && needs.detect.outputs.fix_targets != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -191,6 +201,12 @@ jobs:
       pull-requests: write
       issues: write
       actions: write # dispatch ci/guard on the branch (PRs by GITHUB_TOKEN trigger nothing)
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.detect.outputs.fix_targets) }}
+    env:
+      TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
@@ -200,9 +216,17 @@ jobs:
       - run: echo "LOOP_OUT=$RUNNER_TEMP/loop" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v8
         with:
-          pattern: "{detect,fix}"
-          merge-multiple: true
+          name: detect
           path: ${{ runner.temp }}/loop
+      - uses: actions/download-artifact@v8
+        continue-on-error: true # a cancelled fix job may have left nothing: then an issue
+        with:
+          name: fix-${{ matrix.target }}
+          path: ${{ runner.temp }}/fix
+      - name: Focus on this job's target
+        run: |
+          if [ -d "$RUNNER_TEMP/fix" ]; then cp -a "$RUNNER_TEMP/fix/." "$LOOP_OUT/"; fi
+          uv run python -m loop.focus --out-dir "$LOOP_OUT" --target "$TARGET"
       - name: Open PR (verified) or issue (not verified). Never merges.
         env:
           GH_TOKEN: ${{ github.token }}
@@ -210,7 +234,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: handoff
+          name: handoff-${{ matrix.target }}
           path: ${{ runner.temp }}/loop/handoff*
 
   ledger:
@@ -229,13 +253,28 @@ jobs:
       - run: echo "LOOP_OUT=$RUNNER_TEMP/loop" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v8
         with:
-          merge-multiple: true
-          path: ${{ runner.temp }}/loop
-      - name: Build ledger row
-        run: >
-          uv run python -m loop.ledger record --out-dir "$LOOP_OUT"
-          --ledger "$LOOP_OUT/new_row.jsonl"
-          --run-budget-usd "${{ vars.RUN_BUDGET_USD || '0' }}"
+          path: ${{ runner.temp }}/artifacts # one folder per artifact
+      - name: Build ledger rows (one per fixed target; one if nothing was fixed)
+        env:
+          RUN_BUDGET: ${{ vars.RUN_BUDGET_USD || '0' }}
+        run: |
+          art="$RUNNER_TEMP/artifacts"
+          mkdir -p "$LOOP_OUT"
+          record() { uv run python -m loop.ledger record --out-dir "$1" --ledger "$LOOP_OUT/new_row.jsonl" --run-budget-usd "$RUN_BUDGET"; }
+          targets=$(jq -r '(.fix_targets // []) | .[]' "$art/detect/detect.json" 2>/dev/null || true)
+          if [ -z "$targets" ]; then
+            record "$art/detect"
+          fi
+          for t in $targets; do
+            d="$RUNNER_TEMP/row-$t"
+            mkdir -p "$d"
+            cp -a "$art/detect/." "$d/"
+            for a in "fix-$t" "handoff-$t"; do
+              if [ -d "$art/$a" ]; then cp -a "$art/$a/." "$d/"; fi
+            done
+            uv run python -m loop.focus --out-dir "$d" --target "$t"
+            record "$d"
+          done
       - name: Append row to the ledger branch
         run: |
           git config user.name "github-actions[bot]"

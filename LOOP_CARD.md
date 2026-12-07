@@ -34,8 +34,13 @@ Every number here was measured by this repo. Where there is no data yet, it says
 - A run only calls the agent if a page **arrived** and the parse **failed**. A bot
   challenge or rate limit is recorded as `blocked`, never "fixed". (This is real: PyPI
   served its "Client Challenge" page to 4 of 4 version-page requests during development, while the project page itself came through.)
-- `force_break_target` breaks a page on purpose for demos. Those runs are tagged `demo`
-  in the ledger, branch name, PR title and labels, and are never counted as detections.
+- **Several targets broken in one run:** each gets its own fix job and its own PR or
+  issue, one after another (one free-tier quota), up to `MAX_FIXES_PER_RUN` (default 3).
+  The rest are recorded as `deferred` and named in the PR body; the next run sees them
+  still broken and picks them up. The ledger gets one row per fixed target.
+- `force_break_target` breaks one page or several (`hn,pypi`) on purpose for demos. Those
+  runs are tagged `demo` in the ledger, branch name, PR title and labels, and are never
+  counted as detections.
 
 ## 2. How do you know when it's wrong?
 

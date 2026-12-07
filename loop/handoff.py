@@ -57,6 +57,14 @@ def _fence(text: str, limit: int = 3000) -> str:
     return f"```\n{text}\n```"
 
 
+def _also_broken(detect: dict) -> list[str]:
+    """Table rows naming the run's other broken targets, if any."""
+    mine = detect.get("broken_target")
+    others = [f"`{t}` (own fix job)" for t in detect.get("fix_targets", []) if t != mine]
+    others += [f"`{t}` (deferred to the next run)" for t in detect.get("deferred", [])]
+    return [f"| Also broken in this run | {', '.join(others)} |"] if others else []
+
+
 def build_body(out_dir: Path, verified: bool) -> str:
     detect = _load(out_dir, "detect.json")
     case = _load(out_dir, "case.json")
@@ -100,6 +108,7 @@ def build_body(out_dir: Path, verified: bool) -> str:
         f"| Independent re-test | {'PASS' if selfcheck.get('passed') else 'FAIL'} |",
         f"| Diff guard | {'PASS' if guard.get('passed') else 'FAIL'} |",
         f"| Run | {run_url} |",
+        *_also_broken(detect),
         "",
         "### What the canary saw",
         _fence(failure.get("detail", "")),

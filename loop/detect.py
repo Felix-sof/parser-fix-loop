@@ -1,13 +1,17 @@
 """Run every live canary once and record what happened.
 
-    python -m loop.detect --out-dir OUT [--force-break hn]
+    python -m loop.detect --out-dir OUT [--force-break hn,pypi]
 
 Writes OUT/detect.json (all results) and, if something broke, OUT/failure.json plus the
-page snapshot under OUT/snapshots/. Sets GitHub outputs `status` and `broken_target`.
+page snapshot under OUT/snapshots/. Sets GitHub outputs `status`, `broken_target` (the
+first) and `fix_targets` (JSON list). Every broken target gets its own fix job, up to
+MAX_FIXES_PER_RUN (env, default 3) per run; the rest are recorded as `deferred` and are
+picked up by the next run, which sees them still broken.
 
---force-break is for demos: the harness fetches the real page as usual, then applies a
-known breaking mutation to it before parsing. If the site blocks us, the newest committed
-fixture is used instead. The PR this produces is labelled as a forced demo.
+--force-break is for demos (one target or several, comma-separated): the harness fetches
+the real page as usual, then applies a known breaking mutation to it before parsing. If
+the site blocks us, the newest committed fixture is used instead. The PRs this produces
+are labelled as forced demos.
 """
 
 import argparse
@@ -24,6 +28,7 @@ from loop.canary import CanaryResult, check_live, write_failure
 from targets import TARGETS, Target, evaluate
 
 FIXTURE_DIR = Path("tests/offline/fixtures")
+DEFAULT_MAX_FIXES = 3
 # Worst first: the run's overall status is the most severe one seen.
 _SEVERITY = ["broken", "fetch_error", "blocked", "healthy"]
 
@@ -53,6 +58,24 @@ def _forced(target: Target, snapshot_dir: Path) -> CanaryResult:
     )
 
 
+def parse_targets(value: str) -> list[str]:
+    names = [name.strip() for name in value.split(",") if name.strip()]
+    unknown = [name for name in names if name not in TARGETS]
+    if unknown:
+        raise ValueError(f"unknown target(s): {', '.join(unknown)}")
+    return names
+
+
+def plan_fixes(broken: list[str], cap: int) -> tuple[list[str], list[str]]:
+    """Which broken targets get a fix job this run, and which wait for the next run.
+
+    Detection order (targets.py) is the priority. A cap keeps one run's model calls,
+    free-tier quota and PRs to review bounded when many scrapers break at once.
+    """
+    cap = max(cap, 0)
+    return broken[:cap], broken[cap:]
+
+
 def _set_output(name: str, value: str) -> None:
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
@@ -64,14 +87,16 @@ def _set_output(name: str, value: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run live canaries")
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--force-break", choices=sorted(TARGETS), default=None)
+    parser.add_argument("--force-break", default="", help="comma-separated targets")
     args = parser.parse_args(argv)
+    forced = parse_targets(args.force_break)
+    cap = int(os.environ.get("MAX_FIXES_PER_RUN") or DEFAULT_MAX_FIXES)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     snapshot_dir = args.out_dir / "snapshots"
 
     results = []
     for name, target in TARGETS.items():
-        if name == args.force_break:
+        if name in forced:
             results.append(_forced(target, snapshot_dir))
         else:
             results.append(check_live(target, snapshot_dir))
@@ -79,16 +104,22 @@ def main(argv: list[str] | None = None) -> int:
 
     broken = write_failure(results, args.out_dir / "failure.json")
     status = min((r.status for r in results), key=_SEVERITY.index)
+    fix_targets, deferred = plan_fixes([r.target for r in broken], cap)
+    if deferred:
+        print(f"deferred to the next run (cap {cap}): {', '.join(deferred)}")
     summary = {
         "ts": min(r.ts for r in results),
         "status": status,
-        "broken_target": broken[0].target if broken else None,
-        "forced_target": args.force_break,
+        "broken_target": fix_targets[0] if fix_targets else None,
+        "fix_targets": fix_targets,
+        "deferred": deferred,
+        "forced_target": ",".join(forced) or None,
         "results": [asdict(r) for r in results],
     }
     (args.out_dir / "detect.json").write_text(json.dumps(summary, indent=2) + "\n", "utf-8")
     _set_output("status", status)
     _set_output("broken_target", summary["broken_target"] or "")
+    _set_output("fix_targets", json.dumps(fix_targets))
     return 0
 
 
