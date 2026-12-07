@@ -12,7 +12,7 @@ Measured inputs are marked as such; everything else is an assumption, stated.
 | Equivalent paid cost per breakage | $0.0335 (mean; actual $0 on the free tier) | **measured**: same run |
 | Breakages the no-model step fixes alone | 9 of 19 | **measured**: same run |
 | Verified-fix rate | 95% | eval matrix: 18/19 (`raw-api-gemini`) and 19/19 (`cascade-gemini`), on synthetic breakages. Real ones are likely harder |
-| Wall time, detection to verified PR | 7 min | **measured**, once (PR #2, demo) |
+| Wall time, detection to verified PR | 7 min for one target; 12 min for two in one run | **measured** on demos (PR #2; PRs #5 and #6) |
 | Breakages per scraper | 1 a month | **assumption** |
 | Manual fix | 45 min | **assumption** (LOOP_CARD.md, section 5) |
 | Review of a verified loop PR | 10 min | **assumption** (same) |

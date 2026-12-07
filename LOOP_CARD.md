@@ -10,10 +10,10 @@ Every number here was measured by this repo. Where there is no data yet, it says
 
 - **Real detections: 0.** The first scheduled run (2026-12-07 08:17 UTC) found all three
   targets healthy and cost $0. So there are no real-breakage numbers yet.
-- **Demo runs (forced breakage, labelled `demo`): 4.** 1 verified PR, 3 issues. Every
-  issue is a correct "not verified" handoff: the loop refused to open a PR it couldn't
-  verify.
-- **Human decision on the verified PR:** closed without merging (2026-12-07). The fix
+- **Demo runs (forced breakage, labelled `demo`): 5, with 6 handoffs:** 3 verified PRs,
+  3 issues. Every issue is a correct "not verified" handoff: the loop refused to open a
+  PR it couldn't verify.
+- **Human decision on PR #2:** closed without merging (2026-12-07). The fix
   passed every check, but it repaired a breakage forced for the demo, so the live page
   was never broken; merging it would also have made two eval cases stale. The loop
   hands off and a human decides, which is the design.
@@ -24,6 +24,7 @@ Every number here was measured by this repo. Where there is no data yet, it says
 | [PR #2](https://github.com/Felix-sof/parser-fix-loop/pull/2) | raw-api-gemini / gemini-3.5-flash-lite | **verified PR** → reviewed, closed unmerged | 8 model calls, 31,337 tokens in / 1,030 out, **$0 actual, $0.0120 equivalent paid**, detection → PR 7.0 min |
 | [issue #3](https://github.com/Felix-sof/parser-fix-loop/issues/3) | raw-api-gemini-flash / gemini-3.8-flash | job timeout → issue | The tool loop had no wall-clock cap and sat in 429 backoff until the 35-min job limit. Fixed: 20-min run cap, progress log |
 | [issue #4](https://github.com/Felix-sof/parser-fix-loop/issues/4) | raw-api-gemini-flash / gemini-3.8-flash | `rate_limited` → issue | The free tier answered with 500s, 429s and 180 s timeouts; 1 call got through in 16 min. The cap stopped the run cleanly |
+| [PR #5](https://github.com/Felix-sof/parser-fix-loop/pull/5) + [PR #6](https://github.com/Felix-sof/parser-fix-loop/pull/6), one run | cascade-gemini | **2 verified PRs** | `hn` and `pypi` broken at once. Each got its own fix job and PR, and each PR names the other target. The no-model step fixed both with a one-selector change: **0 model calls, $0 actual and equivalent**. Detection → PRs 12 min (the handoffs wait for every fix job of the run) |
 
 ## 1. What triggers it?
 
