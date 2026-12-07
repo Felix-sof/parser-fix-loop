@@ -219,3 +219,26 @@ def test_manual_fix_timer_scores_like_an_agent_run(
     assert rows[0]["case"] == case["id"] and rows[0]["passed"] == "True", rows
     assert float(rows[0]["seconds"]) >= 0
     assert not seen["workdir"].exists()  # cleaned up
+
+
+def test_summaries_merge_and_never_blank_out(tmp_path: Path) -> None:
+    fields = run_evals.FIELDS
+    row = {**dict.fromkeys(fields, ""), "case": "a", "model": "m", "passed": "True",
+           "injection": "False", "oracle": "True", "suite": "True", "guard": "True",
+           "seconds": "1"}  # fmt: skip
+    for variant in ("v1", "v2"):
+        with (tmp_path / f"set-{variant}.csv").open("w", newline="", encoding="utf-8") as h:
+            writer = csv.DictWriter(h, fieldnames=fields)
+            writer.writeheader()
+            writer.writerow({**row, "variant": variant})
+    empty = tmp_path / "set-v3.csv"
+    with empty.open("w", newline="", encoding="utf-8") as h:
+        csv.DictWriter(h, fieldnames=fields).writeheader()
+    out = tmp_path / "set.md"
+    run_evals.main(
+        ["--summarize", *map(str, sorted(tmp_path.glob("set-*.csv"))), "--out", str(out)]
+    )
+    merged = out.read_text(encoding="utf-8")
+    assert "| v1 |" in merged and "| v2 |" in merged  # every variant's CSV counts
+    run_evals.main(["--summarize", str(empty), "--out", str(out)])
+    assert out.read_text(encoding="utf-8") == merged  # an empty input changes nothing

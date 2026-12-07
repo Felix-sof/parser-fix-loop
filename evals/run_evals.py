@@ -309,6 +309,10 @@ def main(argv: list[str] | None = None) -> int:
         for path in args.summarize:
             with path.open(encoding="utf-8") as handle:
                 rows += list(csv.DictReader(handle))
+        if not rows:
+            # Never blank out a summary: an empty input means nothing new, not "no results".
+            print("no result rows in the given CSVs; summary left unchanged")
+            return 0
         table = summarize(rows)
         if args.out:
             args.out.write_text(table, encoding="utf-8")
