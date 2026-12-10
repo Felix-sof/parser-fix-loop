@@ -131,6 +131,14 @@ def test_a_grounded_draft_passes() -> None:
     assert check.problems(_draft(answer), PARAMS, WORKS) == []
 
 
+def test_values_the_docs_name_are_not_taken_for_parameters() -> None:
+    """Eval finding: the `google` engine name in backticks was flagged as an invented param."""
+    answer = "The `google` engine phased out `num`; use `page=2`."
+    assert check.problems(_draft(answer), PARAMS, WORKS) == []
+    invented = check.problems(_draft("Try the `google_results` option."), PARAMS, WORKS)
+    assert invented == ["names a parameter that is not in the docs: google_results"]
+
+
 @pytest.mark.parametrize(
     ("draft", "repro", "expected"),
     [

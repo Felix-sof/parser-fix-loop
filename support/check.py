@@ -18,6 +18,7 @@ MAX_ANSWER_CHARS = 3000
 URL = re.compile(r"https?://[^\s)>\]\"'`]+")
 BACKTICKED = re.compile(r"`([a-z][a-z0-9_]{1,39})(?:=[^`]*)?`")
 ASSIGNED = re.compile(r"(?<![\w/.?&=-])([a-z][a-z0-9_]{1,39})=")
+WORD = re.compile(r"[a-z][a-z0-9_]{1,39}")
 KEY_VALUE = re.compile(r"api_key=[A-Za-z0-9_-]{8,}")
 MONEY = re.compile(
     r"\b(refund\w*|reimburs\w*|compensat\w*|discount\w*|free month|"
@@ -49,7 +50,10 @@ def problems(draft: dict, params: dict[str, Param], repro: Repro) -> list[str]:
         found.append(f"answer is {len(answer)} chars, over {MAX_ANSWER_CHARS}")
 
     unsupported = {str(p) for p in draft.get("unsupported_params") or []}
-    for name in sorted(named_params(answer) - set(params) - unsupported):
+    # A word the docs themselves use (an engine name, a value such as `last_week`) is a
+    # value, not an invented parameter.
+    docs_words = set(WORD.findall(" ".join(p.description for p in params.values()).lower()))
+    for name in sorted(named_params(answer) - set(params) - unsupported - docs_words):
         found.append(f"names a parameter that is not in the docs: {name}")
     for name in sorted(unsupported & set(params)):
         found.append(f"says `{name}` is unsupported, but it is documented")
