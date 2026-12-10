@@ -1,0 +1,101 @@
+{
+  "engine": "bing",
+  "source": "https://www.searchapi.io/docs/bing",
+  "params": [
+    {
+      "name": "q",
+      "status": "Required",
+      "description": "This parameter is used for the terms you want to search on Bing. Queries can include operators and advanced filters like \"machine learning models\", site:, feed:, AND, or OR."
+    },
+    {
+      "name": "device",
+      "status": "Optional",
+      "description": "The default parameter desktop defines the search on a desktop device. The mobile parameter defines the search on a mobile device."
+    },
+    {
+      "name": "location",
+      "status": "Optional",
+      "description": "This parameter is used to specify the canonical location of the search. For exact targeting or to see all available options, check out the Locations API. If multiple locations match your input, the most popular one will be selected. For example - location=New York would select New York,United States"
+    },
+    {
+      "name": "market_code",
+      "status": "Optional",
+      "description": "Defines the country for search results. Format is language-country, like en-US. For a list of market values, check the full list of supported Bing market_code codes. Note: the market_code parameter can't be used together with country_code parameter."
+    },
+    {
+      "name": "lat",
+      "status": "Optional",
+      "description": "Parameter defines the latitude of the location you want to use for the search."
+    },
+    {
+      "name": "lon",
+      "status": "Optional",
+      "description": "Parameter defines the longitude of the location you want to use for the search."
+    },
+    {
+      "name": "country_code",
+      "status": "Optional",
+      "description": "Specifies the country for the search results if market_code is not specified. Defaults to US if unspecified or market_code is not used. Check the full list of supported Bing coutry_code countries. Note: the country_code parameter can't be used together with market_code parameter."
+    },
+    {
+      "name": "language",
+      "status": "Optional",
+      "description": "Sets the language for user interface text. Use 2-letter (ISO 639-1) or 4-letter codes ('-'). Defaults to en (English) if unspecified. Check the full list of supported Bing language languages."
+    },
+    {
+      "name": "safe_search",
+      "status": "Optional",
+      "description": "This parameter toggles the safe_search feature for the results. Default is Moderate. safe_search operates by filtering out adult content from your search results. Options are: off - returns results with adult text, images, and videos moderate - returns results with adult text. strict - don't return "
+    },
+    {
+      "name": "time_period",
+      "status": "Optional",
+      "description": "This parameter restricts results to URLs based on date. Supported values are: last_day - data from the past 24 hours. last_week - data from the past week. last_month - data from the past month. last_year - data from the past year. Using time_period_min or time_period_max parameters, you can specify "
+    },
+    {
+      "name": "time_period_min",
+      "status": "Optional",
+      "description": "This parameter specifies the start of the time period. It could be used in combination with the time_period_max parameter. The value should be in the format MM/DD/YYYY or YYYY-MM-DD."
+    },
+    {
+      "name": "time_period_max",
+      "status": "Optional",
+      "description": "This parameter specifies the end of the time period. It could be used in combination with the time_period_min parameter. The value should be in the format MM/DD/YYYY or YYYY-MM-DD."
+    },
+    {
+      "name": "filters",
+      "status": "Optional",
+      "description": "This parameter allows to use various filters to restrict search results. It supports a wide range of filtering options, including date-based: ex1%3a\"ez1\" - data from the past 24 hours. ex1%3a\"ez2\" - data from the past week. ex1%3a\"ez3\" - data from the past month. For date filtering, prefer the time_"
+    },
+    {
+      "name": "page",
+      "status": "Optional",
+      "description": "This parameter indicates which page of results to return. By default, it is set to 1. Bing's first page can hold fewer than 10 organic results, so page=2, which always starts at result 11, may skip some. Use next_page_token to continue right after the last result."
+    },
+    {
+      "name": "next_page_token",
+      "status": "Optional",
+      "description": "A token for fetching the next set of results. You can obtain this token from the pagination.next_page_token field in the previous response. The next page starts right after the last organic result of that response, while page=2 always starts at result 11. The token takes precedence over page. Use it"
+    },
+    {
+      "name": "num",
+      "status": "Deprecated, Optional",
+      "description": "Phased out by Bing. It no longer has any effect. Use next_page_token to fetch more results."
+    },
+    {
+      "name": "engine",
+      "status": "Required",
+      "description": "Parameter defines an engine that will be used to retrieve real-time data. It must be set to bing."
+    },
+    {
+      "name": "api_key",
+      "status": "Required",
+      "description": "The api_key authenticates your requests. Use it as a query parameter (https://www.searchapi.io/api/v1/search?api_key=YOUR_API_KEY) or in the Authorization header (Bearer YOUR_API_KEY)."
+    },
+    {
+      "name": "zero_retention",
+      "status": "Enterprise Only, Optional",
+      "description": "Set this parameter to true to disable all logging and persistent storage. No request parameters, HTML, or JSON responses are stored or logged. Suitable for high-compliance use cases. Debugging and support may be limited while enabled."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "engine": "google",
+  "source": "https://www.searchapi.io/docs/google",
+  "params": [
+    {
+      "name": "q",
+      "status": "Required",
+      "description": "This parameter is used for the terms you want to search on Google. Queries can include operators and advanced filters like \"machine learning models\", site:, inurl:, intitle:, AND, or OR."
+    },
+    {
+      "name": "kgmid",
+      "status": "Optional",
+      "description": "Defines a Knowledge Graph identifier (kgmid), representing entities in Google's Knowledge Graph. Format: Location Identifier (/m/): Typically followed by 2 to 7 characters. Used primarily to represent specific locations. Find the identifier by searching for the \"Freebase ID\" on Wikidata. Example: kg"
+    },
+    {
+      "name": "device",
+      "status": "Optional",
+      "description": "The default parameter desktop defines the search on a desktop device. The mobile parameter defines the search on a mobile device. The tablet parameter defines the search on a tablet device."
+    },
+    {
+      "name": "location",
+      "status": "Optional",
+      "description": "This parameter is used to specify the canonical location of the search. For exact targeting or to see all available options, check out the Locations API. If multiple locations match your input, the most popular one will be selected. For example - location=New York would select New York,United States"
+    },
+    {
+      "name": "uule",
+      "status": "Optional",
+      "description": "This parameter sets the exact Google-encoded location for the search, and uule and location cannot be used at the same time. SearchApi builds it for you when you use the location parameter, but you can provide your own if you want precise control."
+    },
+    {
+      "name": "latitude",
+      "status": "Optional",
+      "description": "Latitude of the search location, in decimal degrees (-90 to 90). Use with longitude. Cannot be combined with location or uule."
+    },
+    {
+      "name": "longitude",
+      "status": "Optional",
+      "description": "Longitude of the search location, in decimal degrees (-180 to 180). Use with latitude. Cannot be combined with location or uule."
+    },
+    {
+      "name": "google_domain",
+      "status": "Deprecated, Optional",
+      "description": "As of Apr 15, 2025, Google began phasing out country code top-level domains (ccTLDs). Users using the search bar or visiting local domains like google.de or google.co.uk are now automatically redirected to google.com. For localized searches, use the gl (country), hl (language) or other localization "
+    },
+    {
+      "name": "gl",
+      "status": "Optional",
+      "description": "The default parameter us defines the country of the search. Check the full list of supported Google gl countries. When latitude and longitude are used, gl is inferred from the coordinates, and coordinates in a country this engine does not support are rejected. If you also send gl, it must match the "
+    },
+    {
+      "name": "hl",
+      "status": "Optional",
+      "description": "The default parameter en defines the interface language of the search. Check the full list of supported Google hl languages. For Hebrew, use iw."
+    },
+    {
+      "name": "lr",
+      "status": "Optional",
+      "description": "The lr parameter restricts search results to documents written in a particular language or a set of languages. The accepted format for this parameter is lang_{2-letter country code}. For instance, to filter documents written in Japanese, the value should be set to lang_jp. To incorporate multiple la"
+    },
+    {
+      "name": "cr",
+      "status": "Optional",
+      "description": "The cr parameter restricts search results to documents originating in a particular country. Google determines the country of a document by the top-level domain (TLD) of the document's URL or by Web server's IP address geographic location. Check the full list of supported Google cr countries."
+    },
+    {
+      "name": "nfpr",
+      "status": "Optional",
+      "description": "This parameter controls whether results from queries that have been auto-corrected for spelling errors are included. To exclude these auto-corrected results, set the value to 1. By default, the value is 0, meaning auto-corrected results are included."
+    },
+    {
+      "name": "filter",
+      "status": "Optional",
+      "description": "This parameter controls whether the \"Duplicate Content\" and \"Host Crowding\" filters are enabled. Set the value to 1 to enable these filters, which is the default setting. To disable these filters, set the value to 0. When Google omits results similar to the ones shown, the response sets search_infor"
+    },
+    {
+      "name": "safe",
+      "status": "Optional",
+      "description": "This parameter toggles the SafeSearch feature for the results. SafeSearch operates by filtering out adult content from your search results. Google's filters use proprietary technology to check keywords, phrases and URLs. While no filters are 100 percent accurate, SafeSearch will remove the overwhelm"
+    },
+    {
+      "name": "time_period",
+      "status": "Optional",
+      "description": "This parameter restricts results to URLs based on date. Supported values are: last_1_minute - data from the past minute. last_5_minutes - data from the past 5 minutes. last_15_minutes - data from the past 15 minutes. last_30_minutes - data from the past 30 minutes. last_hour - data from the past hou"
+    },
+    {
+      "name": "time_period_min",
+      "status": "Optional",
+      "description": "This parameter specifies the start of the time period. It could be used in combination with the time_period_max parameter. The value should be in the format MM/DD/YYYY."
+    },
+    {
+      "name": "time_period_max",
+      "status": "Optional",
+      "description": "This parameter specifies the end of the time period. It could be used in combination with the time_period_min parameter. The value should be in the format MM/DD/YYYY."
+    },
+    {
+      "name": "verbatim",
+      "status": "Optional",
+      "description": "This parameter forces Google to use your exact keywords, bypassing automatic spelling corrections, synonyms, and personalized or stemmed variations. Set the value to true to enable. When combined with time_period, time_period_min or time_period_max, the time filter is ignored. Note: Verbatim mode is"
+    },
+    {
+      "name": "num",
+      "status": "Optional",
+      "description": "Phased out by Google on September 2025. It is now constant 10. Check the Google Rank Tracking API for num=100 support."
+    },
+    {
+      "name": "page",
+      "status": "Optional",
+      "description": "This parameter indicates which page of results to return. By default, it is set to 1."
+    },
+    {
+      "name": "optimization_strategy",
+      "status": "Optional",
+      "description": "Controls how the search request is optimized. Available options: performance Default ads - optimizes for higher ad collection success rate, which may result in longer request processing times. It supports fewer gl countries than performance, and an unsupported one returns an error."
+    },
+    {
+      "name": "link",
+      "status": "Optional",
+      "description": "Phased out. A Google redirect link now comes with a link_token: send it to the Google Resolve API to get the destination URL."
+    },
+    {
+      "name": "engine",
+      "status": "Required",
+      "description": "Parameter defines an engine that will be used to retrieve real-time data. It must be set to google."
+    },
+    {
+      "name": "api_key",
+      "status": "Required",
+      "description": "The api_key authenticates your requests. Use it as a query parameter (https://www.searchapi.io/api/v1/search?api_key=YOUR_API_KEY) or in the Authorization header (Bearer YOUR_API_KEY)."
+    },
+    {
+      "name": "zero_retention",
+      "status": "Enterprise Only, Optional",
+      "description": "Set this parameter to true to disable all logging and persistent storage. No request parameters, HTML, or JSON responses are stored or logged. Suitable for high-compliance use cases. Debugging and support may be limited while enabled."
+    }
+  ]
+}

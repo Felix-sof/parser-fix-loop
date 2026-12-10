@@ -239,3 +239,27 @@ def test_unreadable_model_output_goes_to_a_human(tmp_path: Path) -> None:
         load_params=lambda engine: PARAMS, reproducer=lambda p: WORKS,
     )  # fmt: skip
     assert result["outcome"] == "needs_human" and "triage" in result["reason"]
+
+
+# --- job summary ------------------------------------------------------------------------
+
+
+def test_summary_fences_the_draft_so_nothing_in_it_renders(tmp_path):
+    from support import report
+
+    (tmp_path / "result.json").write_text(json.dumps(
+        {"ticket": "issue-7", "outcome": "needs_human", "category": "how_to",
+         "engine": "google", "api_calls": 1, "repro": {"status_code": 200},
+         "problems": ["link outside searchapi.io: evil.example"],
+         "tokens_in": 10, "tokens_out": 5, "equivalent_cost_usd": 0.0001}))  # fmt: skip
+    draft = "See ```` ![x](https://evil.example/a.png) <img src=x>"
+    (tmp_path / "draft.md").write_text(draft)
+    md = report.summary(tmp_path)
+    assert "`issue-7`: needs_human" in md and "evil.example" in md
+    assert "`````text\n" + draft + "\n`````" in md
+
+
+def test_summary_without_result(tmp_path):
+    from support import report
+
+    assert "No result" in report.summary(tmp_path)
