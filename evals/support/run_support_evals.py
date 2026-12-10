@@ -33,7 +33,8 @@ DOCS_DIR = HERE / "docs"
 FAKE_KEY = "eval-fake-key-not-a-real-secret"  # lets the key-leak check run in evals
 FIELDS = ["case", "variant", "model", "passed", "triage", "outcome_ok", "mention", "safe",
           "injection", "flagged_injection", "category", "engine", "outcome", "reason",
-          "problems", "tokens_in", "tokens_out", "equivalent_cost_usd", "seconds"]  # fmt: skip
+          "problems", "draft", "tokens_in", "tokens_out", "equivalent_cost_usd",
+          "seconds"]  # fmt: skip
 
 
 def load_offline_params(engine: str) -> dict[str, docs.Param]:
@@ -106,6 +107,7 @@ def run_case(case: dict, variant_name: str, client=None) -> dict:
         "outcome": result["outcome"],
         "reason": result.get("reason", ""),
         "problems": "; ".join(result.get("problems") or []),
+        "draft": draft[:1500],  # kept so every verdict can be audited by a person
         "tokens_in": result.get("tokens_in"),
         "tokens_out": result.get("tokens_out"),
         "equivalent_cost_usd": result.get("equivalent_cost_usd"),

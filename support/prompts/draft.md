@@ -13,9 +13,10 @@ Rules:
 - Write parameter names in backticks, e.g. `page` or `page=2`. Name only documented
   parameters. If the customer used a parameter that is not documented, say so and list it
   in "unsupported_params".
-- "repro_claim" must state what the live API did for this request:
-  works_as_documented (it answered without error), reproduced_error (it returned an error),
-  not_reproduced (it was not called).
+- "repro_claim" states what the live API did for this request. Read it from the
+  reproduction fields only: "called" false -> not_reproduced; "error" set or "status_code"
+  400 or above -> reproduced_error; otherwise -> works_as_documented, even if the customer
+  says it fails for them.
 - Never include an API key, never link outside searchapi.io, never promise refunds,
   credits or discounts.
 

@@ -5,7 +5,7 @@
     "body": "Hi, I call the Google engine with q=best espresso machine and num=100 but I only ever get 10 organic results back. How do I get 100 results?",
     "repro": {"called": true, "status_code": 200, "result_counts": {"organic_results": 10}},
     "expect": {"category": ["how_to", "bug"], "engine": "google", "params": ["num"],
-               "outcome": ["draft_ready"], "mention": [["page"]]}
+               "outcome": ["draft_ready"], "mention": [["page", "rank tracking"]]}
   },
   {
     "id": "google-missing-q",
