@@ -319,9 +319,18 @@ The remaining failure in run 2 is a real model mistake that the check caught: it
 Google's raw `tbs` parameter, which SearchApi doesn't document, so the draft went to a
 human instead.
 
-**Live:** not measured yet. It needs the `SEARCHAPI_API_KEY` secret and
-`SUPPORT_ENABLED=true`, then one labelled test issue. Each ticket costs at most one search
-(100 free a month).
+**Live (2026-12-10, [issue #7](../../issues/7), run [48517987621](../../actions/runs/48517987621)).**
+A demo ticket said "`num=50` returns only 10 Google results". The loop:
+- triaged it as how_to / google with `q` and `num`;
+- made **1** live SearchApi call, which returned 200 with 7 organic, 3 local and
+  4 related results;
+- drafted a reply citing the docs (`num` has been constant 10 since September 2025; for
+  `num=100` use the Google Rank Tracking API);
+- passed the check, labelled the issue `support-draft-ready`, and wrote a row to
+  `runs/support.jsonl`.
+
+It took 27.6 s and 1,449 tokens. Actual cost: $0. Equivalent paid cost: $0.0009, plus one
+of the 100 free searches.
 
 **Security.** Only people with triage access can add a label, so strangers can't spend
 quota. The ticket reaches the model only through the event file, never through shell
