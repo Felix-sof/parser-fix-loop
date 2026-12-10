@@ -1,0 +1,180 @@
+# Support loop: a maintainer labels an issue `support` -> draft (triage, docs, one live
+# SearchApi call, draft, check; read-only) -> handoff (a label only) -> ledger.
+# Nothing is ever posted to the customer: a human reads the draft in the job summary and
+# replies. Only people with triage access can add a label, so a stranger opening issues
+# cannot spend model or API quota. Kill switch: repository variable SUPPORT_ENABLED.
+# workflow_dispatch runs the offline evals instead (snapshotted docs, recorded API replies).
+name: support
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Comma-separated eval ticket ids (empty = all)"
+        default: ""
+      variant:
+        description: "Model variant"
+        default: "raw-api-gemini"
+
+permissions: {}
+
+concurrency:
+  group: support-${{ github.event.issue.number || 'evals' }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: >
+      github.event_name == 'issues' && github.event.label.name == 'support'
+      && vars.SUPPORT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      # The ticket is read from the event payload file by Python. The issue title and body
+      # are never interpolated into a shell command.
+      - name: Triage, reproduce, draft, check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SEARCHAPI_API_KEY: ${{ secrets.SEARCHAPI_API_KEY }}
+        run: >
+          uv run python -m support.run --event "$GITHUB_EVENT_PATH"
+          --out "$RUNNER_TEMP/support" --variant raw-api-gemini > /dev/null
+      - name: Job summary (the draft, for a human to review)
+        if: always()
+        run: uv run python -m support.report "$RUNNER_TEMP/support" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: support
+          path: ${{ runner.temp }}/support
+          if-no-files-found: ignore
+
+  handoff:
+    needs: draft
+    if: always() && needs.draft.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push to the ledger branch only
+      issues: write # labels only; the loop never comments
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: support
+          path: ${{ runner.temp }}/support
+      - name: Label the issue with the outcome
+        run: |
+          result="$RUNNER_TEMP/support/result.json"
+          outcome=$(jq -r '.outcome // "needs_human"' "$result" 2>/dev/null || echo needs_human)
+          case "$outcome" in
+            draft_ready) label=support-draft-ready; other=support-needs-human ;;
+            *) label=support-needs-human; other=support-draft-ready ;;
+          esac
+          gh label create support-draft-ready --color 0e8a16 --force \
+            --description "Support loop: a checked draft is in the run summary"
+          gh label create support-needs-human --color d93f0b --force \
+            --description "Support loop: a human must answer this one"
+          gh issue edit "$ISSUE" --add-label "$label" --remove-label "$other"
+          echo "issue #$ISSUE -> $label"
+      - name: Append the result to the support ledger
+        run: |
+          result="$RUNNER_TEMP/support/result.json"
+          if [ -f "$result" ]; then
+            row=$(jq -c . "$result")
+          else
+            row=$(jq -cn --arg run "$GITHUB_RUN_ID" --arg issue "issue-$ISSUE" \
+              '{run_id: $run, ticket: $issue, outcome: "needs_human", reason: "draft job failed"}')
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            if git fetch -q origin ledger; then
+              git switch -q -C ledger FETCH_HEAD
+            else
+              git switch -q --orphan ledger
+            fi
+            mkdir -p runs
+            echo "$row" >> runs/support.jsonl
+            git add runs/support.jsonl
+            git commit -qm "support ledger: run ${GITHUB_RUN_ID}"
+            if git push -q origin ledger; then exit 0; fi
+            echo "push raced with another ledger write; retrying"
+          done
+          exit 1
+
+  evals:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Run the support evals (no live API calls)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CASES: ${{ inputs.cases }}
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/support-evals"
+          uv run python -m evals.support.run_support_evals --variant "$VARIANT" --cases "$CASES" \
+            --csv "$RUNNER_TEMP/support-evals/support-$VARIANT.csv" \
+            --md "$RUNNER_TEMP/support-evals/support-$VARIANT.md"
+          cat "$RUNNER_TEMP/support-evals/support-$VARIANT.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: support-evals
+          path: ${{ runner.temp }}/support-evals
+
+  persist-evals:
+    needs: evals
+    if: needs.evals.result == 'success' && inputs.cases == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push to the eval-results branch only
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: support-evals
+          path: ${{ runner.temp }}/support-evals
+      - name: Commit the results to the eval-results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="$RUNNER_TEMP/eval-results"
+          if git fetch -q origin eval-results; then
+            git worktree add -q -B eval-results "$branch" FETCH_HEAD
+          else
+            git worktree add -q --orphan -b eval-results "$branch"
+          fi
+          mkdir -p "$branch/evals/results"
+          cp "$RUNNER_TEMP"/support-evals/* "$branch/evals/results/"
+          cd "$branch"
+          git add evals/results
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -qm "support evals: run ${GITHUB_RUN_ID}"
+          git push -q origin eval-results
