@@ -183,14 +183,21 @@ jobs:
           git apply --include='parsers/*.py' "$LOOP_OUT/agent.patch" || echo "agent patch did not apply"
           uv run python -m loop.selfcheck --out-dir "$LOOP_OUT" || true
 
+      # The artifact holds its own fix-<target>/ folder, so every download gives the same
+      # layout. (download-artifact drops the folder when it gets a single artifact: that
+      # logged four healthy runs as "unknown", 2026-12-08..10.)
+      - name: Stage this target's artifact
+        if: always()
+        run: |
+          stage="$RUNNER_TEMP/upload/fix-$TARGET"
+          mkdir -p "$stage"
+          cp -a "$LOOP_OUT/." "$stage/" || true
+          rm -rf "$stage/snapshots" "$stage/ledger.jsonl"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fix-${{ matrix.target }}
-          path: |
-            ${{ runner.temp }}/loop
-            !${{ runner.temp }}/loop/snapshots
-            !${{ runner.temp }}/loop/ledger.jsonl
+          path: ${{ runner.temp }}/upload
 
   handoff:
     needs: [detect, fix]
@@ -226,17 +233,23 @@ jobs:
           path: ${{ runner.temp }}/fix
       - name: Focus on this job's target
         run: |
-          if [ -d "$RUNNER_TEMP/fix" ]; then cp -a "$RUNNER_TEMP/fix/." "$LOOP_OUT/"; fi
+          fix="$RUNNER_TEMP/fix/fix-$TARGET"
+          if [ -d "$fix" ]; then cp -a "$fix/." "$LOOP_OUT/"; fi
           uv run python -m loop.focus --out-dir "$LOOP_OUT" --target "$TARGET"
       - name: Open PR (verified) or issue (not verified). Never merges.
         env:
           GH_TOKEN: ${{ github.token }}
         run: uv run python -m loop.handoff --out-dir "$LOOP_OUT"
+      - name: Stage this target's artifact (its own handoff-<target>/ folder)
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/upload/handoff-$TARGET"
+          cp -a "$LOOP_OUT"/handoff* "$RUNNER_TEMP/upload/handoff-$TARGET/" || true
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: handoff-${{ matrix.target }}
-          path: ${{ runner.temp }}/loop/handoff*
+          path: ${{ runner.temp }}/upload
 
   ledger:
     needs: [detect, fix, handoff]
@@ -252,30 +265,25 @@ jobs:
           python-version: "3.12"
       - run: uv sync --locked
       - run: echo "LOOP_OUT=$RUNNER_TEMP/loop" >> "$GITHUB_ENV"
+      # Fixed layout: artifacts/detect/ plus artifacts/{fix,handoff}-<target>/.
+      # A missing detect artifact still gives a row ("unknown"), which the check fails on.
       - uses: actions/download-artifact@v8
+        continue-on-error: true
         with:
-          path: ${{ runner.temp }}/artifacts # one folder per artifact
+          name: detect
+          path: ${{ runner.temp }}/artifacts/detect
+      - uses: actions/download-artifact@v8
+        if: needs.detect.outputs.fix_targets != '' && needs.detect.outputs.fix_targets != '[]'
+        continue-on-error: true # a fix or handoff job may have uploaded nothing
+        with:
+          pattern: "{fix,handoff}-*"
+          merge-multiple: true # each artifact carries its own folder
+          path: ${{ runner.temp }}/artifacts
       - name: Build ledger rows (one per fixed target; one if nothing was fixed)
-        env:
-          RUN_BUDGET: ${{ vars.RUN_BUDGET_USD || '0' }}
-        run: |
-          art="$RUNNER_TEMP/artifacts"
-          mkdir -p "$LOOP_OUT"
-          record() { uv run python -m loop.ledger record --out-dir "$1" --ledger "$LOOP_OUT/new_row.jsonl" --run-budget-usd "$RUN_BUDGET"; }
-          targets=$(jq -r '(.fix_targets // []) | .[]' "$art/detect/detect.json" 2>/dev/null || true)
-          if [ -z "$targets" ]; then
-            record "$art/detect"
-          fi
-          for t in $targets; do
-            d="$RUNNER_TEMP/row-$t"
-            mkdir -p "$d"
-            cp -a "$art/detect/." "$d/"
-            for a in "fix-$t" "handoff-$t"; do
-              if [ -d "$art/$a" ]; then cp -a "$art/$a/." "$d/"; fi
-            done
-            uv run python -m loop.focus --out-dir "$d" --target "$t"
-            record "$d"
-          done
+        run: >
+          uv run python -m loop.ledger record-run --artifacts "$RUNNER_TEMP/artifacts"
+          --ledger "$LOOP_OUT/new_row.jsonl"
+          --run-budget-usd "${{ vars.RUN_BUDGET_USD || '0' }}"
       - name: Append row to the ledger branch
         run: |
           git config user.name "github-actions[bot]"
