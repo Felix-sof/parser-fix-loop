@@ -5,6 +5,8 @@ The workflow fetches it before the budget check and pushes the new row after the
 
     python -m loop.ledger budget --ledger L --monthly-usd 0 --variant raw-api-gemini
     python -m loop.ledger record --out-dir D --ledger L          # builds + appends a row
+    python -m loop.ledger record-run --artifacts A --ledger L    # one row per fixed target
+    python -m loop.ledger check --ledger L                       # fail on a silent run
 
 Budget rule: a cap of 0 is valid. Free variants (free tier, local model, no-model
 baseline) always pass the gate, because they spend nothing. Paid variants pass only
@@ -16,11 +18,14 @@ price in loop/models.toml, with that table's source URL and date).
 import argparse
 import json
 import os
+import shutil
 import sys
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
 from loop import models
+from loop.focus import focus
 
 LEDGER_PATH = Path("runs/ledger.jsonl")
 
@@ -113,6 +118,43 @@ def build_row(out_dir: Path, run_budget_usd: float | None) -> dict:
     return row
 
 
+def record_run(artifacts: Path, run_budget_usd: float | None) -> list[dict]:
+    """Ledger rows for one canary run, from its artifacts.
+
+    Expected layout (canary.yml makes it so whatever the number of artifacts):
+    artifacts/detect/, plus artifacts/fix-<target>/ and artifacts/handoff-<target>/ for
+    each target that got a fix job. One row per fixed target, or one row for the run if
+    nothing was fixed. If detect.json is missing, the row says "unknown" and `check`
+    fails the job: a run that recorded nothing must never look green.
+    """
+    detect_dir = artifacts / "detect"
+    detect = _load_json(detect_dir / "detect.json")
+    targets = detect.get("fix_targets") or []
+    if not targets:
+        return [build_row(detect_dir, run_budget_usd)]
+    rows = []
+    for target in targets:
+        with tempfile.TemporaryDirectory(prefix=f"row-{target}-") as tmp:
+            merged = Path(tmp)
+            for part in ("detect", f"fix-{target}", f"handoff-{target}"):
+                if (artifacts / part).is_dir():
+                    shutil.copytree(artifacts / part, merged, dirs_exist_ok=True)
+            focus(merged, target)
+            rows.append(build_row(merged, run_budget_usd))
+    return rows
+
+
+def silent_failures(rows: list[dict]) -> list[str]:
+    """Scheduled runs that ended without a known status: the loop ran but recorded nothing."""
+    return [
+        f"run {row.get('run_id')} ({row.get('ts', '?')}): status "
+        f"{row.get('status')!r}, {len(row.get('statuses') or {})} target statuses"
+        for row in rows
+        if row.get("trigger") == "schedule"
+        and (row.get("status") in (None, "unknown") or not row.get("statuses"))
+    ]
+
+
 def _set_output(name: str, value: str) -> None:
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
@@ -132,7 +174,26 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--out-dir", type=Path, required=True)
     record.add_argument("--ledger", type=Path, default=LEDGER_PATH)
     record.add_argument("--run-budget-usd", type=float, default=None)
+    run = sub.add_parser("record-run", help="rows for a whole canary run, from its artifacts")
+    run.add_argument("--artifacts", type=Path, required=True)
+    run.add_argument("--ledger", type=Path, default=LEDGER_PATH)
+    run.add_argument("--run-budget-usd", type=float, default=None)
+    check = sub.add_parser("check", help="exit 1 if a scheduled run recorded no status")
+    check.add_argument("--ledger", type=Path, required=True)
     args = parser.parse_args(argv)
+
+    if args.cmd == "check":
+        reasons = silent_failures(read(args.ledger))
+        _set_output("silent_failure", "true" if reasons else "false")
+        for reason in reasons:
+            print(f"silent failure: {reason}")
+        return 1 if reasons else 0
+
+    if args.cmd == "record-run":
+        for row in record_run(args.artifacts, args.run_budget_usd):
+            append(row, args.ledger)
+            print(json.dumps(row, indent=2))
+        return 0
 
     if args.cmd == "budget":
         month = datetime.now(UTC).strftime("%Y-%m")
