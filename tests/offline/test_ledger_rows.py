@@ -100,3 +100,8 @@ def test_canary_ledger_job_runs_the_check_and_opens_an_issue() -> None:
     assert "issues: write" in ledger_job
     assert "--label loop-silent-failure" in ledger_job
     assert "steps.silent.outputs.silent_failure == 'true'" in ledger_job
+    # Default `run:` shell is `bash -e` without pipefail: `check | tee` would exit 0 and the
+    # guard itself would fail silently (seen in the first run with this step).
+    check_line = next(line for line in ledger_job.splitlines() if "loop.ledger check" in line)
+    assert " | " not in check_line
+    assert "exit $status" in ledger_job

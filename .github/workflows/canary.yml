@@ -304,7 +304,12 @@ jobs:
       # job fails, and an issue says so: a loop that logs nothing must not look green.
       - name: Silent-failure check
         id: silent
-        run: uv run python -m loop.ledger check --ledger "$LOOP_OUT/new_row.jsonl" | tee "$LOOP_OUT/silent.txt"
+        # No pipe: the default shell has no pipefail, so `check | tee` would always exit 0.
+        run: |
+          status=0
+          uv run python -m loop.ledger check --ledger "$LOOP_OUT/new_row.jsonl" > "$LOOP_OUT/silent.txt" || status=$?
+          cat "$LOOP_OUT/silent.txt"
+          exit $status
       - name: Silent failure -> open or update the issue
         if: failure() && steps.silent.outputs.silent_failure == 'true'
         env:
