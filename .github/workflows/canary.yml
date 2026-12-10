@@ -258,6 +258,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write # push to the ledger branch only
+      issues: write # only for the loop-silent-failure issue
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
@@ -298,3 +299,27 @@ jobs:
           git add runs/ledger.jsonl
           git commit -qm "ledger: run ${GITHUB_RUN_ID}"
           git push -q origin ledger
+
+      # A scheduled run must record a status. If it doesn't, the row is kept (above), this
+      # job fails, and an issue says so: a loop that logs nothing must not look green.
+      - name: Silent-failure check
+        id: silent
+        run: uv run python -m loop.ledger check --ledger "$LOOP_OUT/new_row.jsonl" | tee "$LOOP_OUT/silent.txt"
+      - name: Silent failure -> open or update the issue
+        if: failure() && steps.silent.outputs.silent_failure == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create loop-silent-failure --color d93f0b --force
+          body="Scheduled canary run $RUN_URL finished without recording a status in the ledger.
+          The loop ran but its result was lost, so a broken parser could go unnoticed.
+
+          $(cat "$LOOP_OUT/silent.txt")"
+          open=$(gh issue list --label loop-silent-failure --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --label loop-silent-failure \
+              --title "loop: scheduled run recorded no status (run ${GITHUB_RUN_ID})" --body "$body"
+          fi

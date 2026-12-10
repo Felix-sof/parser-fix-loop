@@ -89,3 +89,14 @@ def test_check_command_fails_and_sets_an_output(tmp_path: Path, monkeypatch, cap
     rows.write_text("", encoding="utf-8")
     ledger.append({"trigger": "schedule", "status": "healthy", "statuses": {"hn": "ok"}}, rows)
     assert ledger.main(["check", "--ledger", str(rows)]) == 0
+
+
+def test_canary_ledger_job_runs_the_check_and_opens_an_issue() -> None:
+    workflow = (Path(__file__).parents[2] / ".github" / "workflows" / "canary.yml").read_text(
+        encoding="utf-8"
+    )
+    ledger_job = workflow[workflow.index("\n  ledger:") :]
+    assert ledger_job.index("Append row") < ledger_job.index("loop.ledger check")  # row kept
+    assert "issues: write" in ledger_job
+    assert "--label loop-silent-failure" in ledger_job
+    assert "steps.silent.outputs.silent_failure == 'true'" in ledger_job
