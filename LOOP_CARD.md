@@ -6,10 +6,12 @@ coding agent, re-checks the fix itself, and hands a PR to a human. It never merg
 Every number here was measured by this repo. Where there is no data yet, it says
 **not measured yet**. Last updated: 2026-12-07.
 
-## Measured so far (ledger, 2026-12-06 .. 2026-12-07)
+## Measured so far (ledger, 2026-12-06 .. 2026-12-10)
 
-- **Real detections: 0.** The first scheduled run (2026-12-07 08:17 UTC) found all three
-  targets healthy and cost $0. So there are no real-breakage numbers yet.
+- **Real detections: 0.** 5 scheduled runs (2026-12-07 08:17 to 2026-12-10 03:05 UTC)
+  found all three targets healthy and cost $0; 4 of them were logged wrongly (incident
+  below). So there are no real-breakage numbers yet. GitHub ran the 6-hourly cron 5 times
+  in about 67 hours instead of about 11: scheduled runs are best-effort.
 - **Demo runs (forced breakage, labelled `demo`): 5, with 6 handoffs:** 3 verified PRs,
   3 issues. Every issue is a correct "not verified" handoff: the loop refused to open a
   PR it couldn't verify.
@@ -17,6 +19,36 @@ Every number here was measured by this repo. Where there is no data yet, it says
   passed every check, but it repaired a breakage forced for the demo, so the live page
   was never broken; merging it would also have made two eval cases stale. The loop
   hands off and a human decides, which is the design.
+
+### Incident: four healthy runs logged as "unknown" (real, not a demo)
+
+- **When:** introduced 2026-12-07 ~12:30 UTC by `8bf7615` (one fix job per broken
+  target). Every scheduled run from **2026-12-08 02:02 to 2026-12-10 03:05 UTC** (4 runs)
+  was written to the ledger as `status: unknown` with no target statuses, while every job
+  stayed green. Found **2026-12-10** by a person reading the ledger, not by the loop.
+- **Root cause:** the ledger job downloaded all of the run's artifacts and expected one
+  folder per artifact. On a healthy run the only artifact is `detect`, and
+  `actions/download-artifact` extracts a single artifact without its folder, so
+  `artifacts/detect/detect.json` didn't exist (the job log shows the download going to
+  `artifacts/`, not `artifacts/detect`). Runs with a fix have several artifacts and
+  worked, which is why the two-target demo the same day looked fine.
+- **Why the tests missed it:** the change was checked with a local simulation of the
+  ledger step, and that simulation laid out the artifacts the multi-artifact way. It
+  tested my assumption instead of the action's behaviour.
+- **Impact:** detection itself was fine. The 4 runs' `detect` artifacts were still
+  stored; they show all three targets healthy in all 4 runs, so no breakage was missed.
+  Only the record was lost. The 4 ledger rows stay as written (append-only); their real
+  statuses are the ones given here.
+- **Fix:** `detect` is downloaded by name into its own folder, and the fix and handoff
+  artifacts carry their own folder, so the layout no longer depends on how many artifacts
+  exist (`331b58b`). The rows are now built by `ledger record-run`, with a test that
+  reproduces the incident layout (`e8bc086`).
+- **Guard:** if a scheduled run records no status, the ledger job fails and opens an
+  issue labelled `loop-silent-failure` (`0e24b61`). The first version of the guard had
+  the same kind of bug: `check | tee` under `bash -e` without pipefail would have exited
+  0. The verification run showed the step's shell, and `4b9fda5` fixed it, with a test.
+- **Proof:** manual run 48503365960 (2026-12-10 08:18 UTC), one artifact, the same
+  situation as the incident: the ledger row is `healthy` with all three statuses.
 
 | Run | Variant / model | Outcome | What happened |
 |---|---|---|---|
@@ -57,6 +89,20 @@ Four independent layers, none of which trust the agent's own report:
    so a reviewed `.expected.json` is an exact-match oracle the agent never sees.
 4. **Human review.** `main` is protected and needs 1 approving review plus green CI.
    The loop opens PRs and issues; it has no way to merge.
+
+**Live accuracy against independent sources** (`tools/live_accuracy.py`, 2026-12-10,
+two runs a few minutes apart). The invariants only say a parse looks sane; this checks
+it is right:
+
+- **Hacker News:** every parsed story compared with the official HN API. Titles, URLs
+  and authors matched 30/30 in the first run. In the second, 1 title differed: the page
+  itself says "turns whatever's" and the API "Turns whatever’s", so the parser read the
+  page correctly and HN serves two versions of that title. Points and comment counts
+  differed by 0-3, always higher in the API, which was read seconds after the page.
+- **PyPI (`httpx`):** name, version, summary and release time equal to PyPI's JSON API.
+- **GitHub Trending:** 12 repos, none without description or language. There is no API
+  to compare with; three independent selectors agree that the page holds 12 repos (as
+  did the reviewed 2026-12-06 fixture), so none were dropped.
 
 What the evals found in this repo's own checks (measured):
 
