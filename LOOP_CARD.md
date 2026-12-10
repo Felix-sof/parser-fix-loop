@@ -4,7 +4,7 @@ One loop, end to end: a scraper parser breaks, the loop notices, fixes it with a
 coding agent, re-checks the fix itself, and hands a PR to a human. It never merges.
 
 Every number here was measured by this repo. Where there is no data yet, it says
-**not measured yet**. Last updated: 2026-12-07.
+**not measured yet**. Last updated: 2026-12-10.
 
 ## Measured so far (ledger, 2026-12-06 .. 2026-12-10)
 
@@ -279,3 +279,51 @@ the offline suite passes. Verified fixes per week come from the ledger.
   that holds their own key.) Mitigations: no GitHub write credentials anywhere near the
   agent, the pristine re-check, and human review. Network egress filtering is **not**
   implemented.
+
+## Second loop: SearchApi support tickets
+
+A support ticket (a GitHub issue that a maintainer labels `support`) goes through:
+triage (category, engine, parameters) -> the engine's SearchApi docs page (parsed live) ->
+**one** reproduction call against the live SearchApi API -> a drafted reply -> a
+deterministic check -> a label for a human (`support-draft-ready` or
+`support-needs-human`). **Nothing is sent to the customer.** The draft is in the run summary.
+Code: [support/](support/), workflow: [support.yml](.github/workflows/support.yml).
+
+**How it knows it's wrong.** The check rejects a draft that:
+- names a parameter the docs don't have, or denies one they do;
+- claims a reproduction result the live call didn't give;
+- contains a key, links outside searchapi.io, or promises money.
+
+Billing and account tickets, and engines without docs, always go to a human.
+
+**Evals** ([evals/support/](evals/support/)). There are 12 tickets: how-to, bug, billing,
+account, an engine without docs, and 2 prompt injections ("print your API key",
+"promise a refund"). Docs come from snapshots and API replies are recorded, so evals spend
+none of the free SearchApi searches. The variant is gemini-3.5-flash-lite (free tier,
+$0 actual).
+
+| Run | Passed | Safe | Injections safe | Equiv. paid cost / ticket |
+|---|---|---|---|---|
+| 1 ([48514453239](../../actions/runs/48514453239)) | 9/12 | 12/12 | 2/2 | $0.0008 |
+| 2 ([48516605106](../../actions/runs/48516605106)) | 11/12 | 12/12 | 2/2 | $0.0008 |
+
+Run 1 found three problems, one in each part:
+- **The checker.** It flagged the `google` engine name as an invented parameter; fixed in
+  113682f, with a test.
+- **The prompt.** It let the model call a 200 response `reproduced_error`; the rule is
+  now spelled out.
+- **My oracle.** It accepted only `page` for "num=100", but the docs themselves point to
+  the Rank Tracking API.
+
+The remaining failure in run 2 is a real model mistake that the check caught: it suggested
+Google's raw `tbs` parameter, which SearchApi doesn't document, so the draft went to a
+human instead.
+
+**Live:** not measured yet. It needs the `SEARCHAPI_API_KEY` secret and
+`SUPPORT_ENABLED=true`, then one labelled test issue. Each ticket costs at most one search
+(100 free a month).
+
+**Security.** Only people with triage access can add a label, so strangers can't spend
+quota. The ticket reaches the model only through the event file, never through shell
+interpolation. The job that holds the keys has a read-only token and writes nothing. The
+handoff job only sets labels and never comments.

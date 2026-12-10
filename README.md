@@ -14,6 +14,11 @@ correction can become a new eval case.
 - **Tracks cost:** every run goes to a ledger with tokens, actual cost and the
   equivalent paid cost. Per-run and monthly caps; both are $0 today.
 
+**Second loop: SearchApi support tickets.** It triages a ticket, reads the engine's docs,
+reproduces the request against the live SearchApi API (one call), drafts a reply, checks
+it, and labels it for a human. It never replies itself. Evals: 11/12 on 12 tickets, and 2/2
+injections safe ([details](LOOP_CARD.md#second-loop-searchapi-support-tickets)).
+
 Numbers and decisions: **[LOOP_CARD.md](LOOP_CARD.md)**. From 3 scrapers to 1,000:
 **[SCALING.md](SCALING.md)**. Live ledger: the
 [`ledger` branch](../../tree/ledger/runs/ledger.jsonl).
@@ -148,6 +153,7 @@ in this repo and must not pick up extra tools.
 invariants · `targets.py` URLs + checks · `fetch.py` polite fetcher · `loop/` harness
 (detect, prepare_case, run_agent, raw_agent, baseline_agent, guard, selfcheck, handoff,
 ledger, report; `models.toml` holds every model ID and price) ·
-`evals/` cases, mutations, runner · `tests/` offline + live.
+`evals/` cases, mutations, runner · `support/` the support-ticket loop (docs, searchapi,
+check, run, report) · `tests/` offline + live.
 
 MIT licensed.
