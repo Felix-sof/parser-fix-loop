@@ -73,6 +73,11 @@ Every number here was measured by this repo. Where there is no data yet, it says
 ## 1. What triggers it?
 
 - `canary.yml` on a schedule, **every 6 hours** (`17 */6 * * *`), plus manual dispatch.
+  **Measured: GitHub does not keep that schedule.** From 2026-12-07 to 2026-12-11 it fired
+  6 scheduled runs instead of about 16, each 1-2 h late (GitHub delays and drops
+  scheduled runs under load). So in practice a break is noticed within about a day, not
+  6 hours. If that matters, the fix is an external trigger (`workflow_dispatch` from a
+  cron elsewhere), not a tighter cron.
 - Each run fetches 3 live pages once (Hacker News, GitHub Trending, PyPI `httpx`),
   parses them and checks content-independent invariants (counts, rank continuity,
   URL/name/version formats, uniqueness).

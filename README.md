@@ -4,7 +4,8 @@ A scraper parser breaks. This loop notices, gets a headless coding agent to fix 
 **checks the fix itself**, and opens a PR for a human. It never merges. Every human
 correction can become a new eval case.
 
-- **Runs unattended:** GitHub Actions every 6 hours ([canary.yml](.github/workflows/canary.yml)).
+- **Runs unattended:** GitHub Actions cron, every 6 hours as written; GitHub actually
+  fires it about once a day ([canary.yml](.github/workflows/canary.yml), see LOOP_CARD 1).
 - **Notices failure:** live canaries on Hacker News, GitHub Trending and PyPI, with invariants.
 - **Checks itself:** pristine re-test + diff guard; the agent's "tests pass" is ignored.
 - **Model only when needed:** a no-model selector fix is tried first; the model runs only
