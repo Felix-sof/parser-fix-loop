@@ -49,6 +49,16 @@ Every number here was measured by this repo. Where there is no data yet, it says
   0. The verification run showed the step's shell, and `4b9fda5` fixed it, with a test.
 - **Proof:** manual run 48503365960 (2026-12-10 08:18 UTC), one artifact, the same
   situation as the incident: the ledger row is `healthy` with all three statuses.
+- **The guard failed again, in its first scheduled run** (run
+  [48665827365](../../actions/runs/48665827365), 2026-12-10 22:46 UTC). The run was
+  healthy and its row was recorded correctly, but the check step crashed with
+  `No module named loop.ledger`: the step before it had switched the checkout to the
+  `ledger` branch, where there is no code. A green job would have hidden it, but here the
+  guard failed loudly, so it was seen the next morning. It could not have opened the issue
+  for a real silent failure either. My tests had checked the workflow text, not a run.
+  Fix: ledger writes now go through a separate `git worktree`, so the code from main stays
+  in place (`e2fc641`). The fix was simulated against a local remote for both the first write
+  and an existing branch, and a test bans `git switch` in the workflows.
 
 | Run | Variant / model | Outcome | What happened |
 |---|---|---|---|
