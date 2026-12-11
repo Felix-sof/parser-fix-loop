@@ -58,7 +58,9 @@ Every number here was measured by this repo. Where there is no data yet, it says
   for a real silent failure either. My tests had checked the workflow text, not a run.
   Fix: ledger writes now go through a separate `git worktree`, so the code from main stays
   in place (`e2fc641`). The fix was simulated against a local remote for both the first write
-  and an existing branch, and a test bans `git switch` in the workflows.
+  and an existing branch, and a test bans `git switch` in the workflows. Proof: manual
+  run [48747868011](../../actions/runs/48747868011) (2026-12-11 08:46 UTC): row `healthy`,
+  check step ran and printed `silent_failure=false`.
 
 | Run | Variant / model | Outcome | What happened |
 |---|---|---|---|
