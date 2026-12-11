@@ -103,17 +103,20 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # A separate worktree, so the checkout of main is never switched away.
+          branch="$RUNNER_TEMP/ledger"
           for attempt in 1 2 3; do
+            git worktree remove -f "$branch" 2>/dev/null || true
             if git fetch -q origin ledger; then
-              git switch -q -C ledger FETCH_HEAD
+              git worktree add -q -B ledger "$branch" FETCH_HEAD
             else
-              git switch -q --orphan ledger
+              git worktree add -q --orphan -b ledger "$branch"
             fi
-            mkdir -p runs
-            echo "$row" >> runs/support.jsonl
-            git add runs/support.jsonl
-            git commit -qm "support ledger: run ${GITHUB_RUN_ID}"
-            if git push -q origin ledger; then exit 0; fi
+            mkdir -p "$branch/runs"
+            echo "$row" >> "$branch/runs/support.jsonl"
+            git -C "$branch" add runs/support.jsonl
+            git -C "$branch" commit -qm "support ledger: run ${GITHUB_RUN_ID}"
+            if git -C "$branch" push -q origin ledger; then exit 0; fi
             echo "push raced with another ledger write; retrying"
           done
           exit 1

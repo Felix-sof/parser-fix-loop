@@ -105,3 +105,18 @@ def test_canary_ledger_job_runs_the_check_and_opens_an_issue() -> None:
     check_line = next(line for line in ledger_job.splitlines() if "loop.ledger check" in line)
     assert " | " not in check_line
     assert "exit $status" in ledger_job
+
+
+def test_ledger_writes_never_switch_the_main_checkout() -> None:
+    """Steps after a ledger write still run code from main.
+
+    Seen in run 48665827365 (2026-12-10): the append step ran `git switch ledger` in the
+    main checkout, so the silent-failure check that followed found no `loop/` package
+    ("No module named loop.ledger"), failed a healthy run, and could not have opened the
+    issue for a real silent failure either. Ledger writes go through a separate worktree.
+    """
+    workflows = Path(__file__).parents[2] / ".github" / "workflows"
+    for name in ("canary.yml", "support.yml"):
+        text = (workflows / name).read_text(encoding="utf-8")
+        assert "git switch" not in text and "git checkout" not in text, name
+        assert "git worktree add" in text, name
