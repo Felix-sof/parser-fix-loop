@@ -88,6 +88,38 @@ There's no money for API calls, so the loop is built to run on free models:
   products. The loop only sends public web pages (HN, GitHub Trending, a PyPI project
   page), this public repo's code and test output. API keys never reach the model's tools.
 
+## Schedule: an outside cron, because GitHub drops most cron runs
+
+GitHub fired the 6-hour cron about once a day (see LOOP_CARD 1). So a free outside cron
+(cron-job.org) dispatches the canary every 6 hours. GitHub's own cron stays as a backup.
+Overlapping runs queue up (`concurrency: canary`). A dispatch with `scheduled=true` is
+recorded as `trigger: schedule-external`, and the silent-failure guard covers it like a
+cron run.
+
+Setup ($0):
+1. Create a fine-grained token at github.com/settings/personal-access-tokens/new:
+   - repository access: **only** `parser-fix-loop`;
+   - permissions: **Actions: Read and write** and nothing else;
+   - expiry: 90 days.
+
+   That token can start, cancel and re-run this repo's workflows, and delete their logs
+   and artifacts. It can't read secrets or push code. The kill switch `LOOP_ENABLED`
+   still applies.
+2. On cron-job.org, create a job with these settings:
+
+   | Setting | Value |
+   |---|---|
+   | URL | `https://api.github.com/repos/Felix-sof/parser-fix-loop/actions/workflows/canary.yml/dispatches` |
+   | Schedule | every 6 hours, at minute 37 |
+   | Method | `POST` |
+   | Body | `{"ref":"main","inputs":{"scheduled":"true"}}` |
+   | Header | `Authorization: Bearer <token>` |
+   | Header | `Accept: application/vnd.github+json` |
+   | Header | `X-GitHub-Api-Version: 2022-11-28` |
+   | Header | `Content-Type: application/json` |
+
+   A working call returns `204`.
+
 ## Security model
 
 | Risk | Control |

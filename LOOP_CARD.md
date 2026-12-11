@@ -76,8 +76,9 @@ Every number here was measured by this repo. Where there is no data yet, it says
   **Measured: GitHub does not keep that schedule.** From 2026-12-07 to 2026-12-11 it fired
   6 scheduled runs instead of about 16, each 1-2 h late (GitHub delays and drops
   scheduled runs under load). So in practice a break is noticed within about a day, not
-  6 hours. If that matters, the fix is an external trigger (`workflow_dispatch` from a
-  cron elsewhere), not a tighter cron.
+  6 hours. Fix: an outside cron (cron-job.org, free) dispatches the canary every 6 hours
+  with `scheduled=true`. Those runs are recorded as `schedule-external` and guarded like
+  cron runs; GitHub's cron stays as a backup (setup in the README).
 - Each run fetches 3 live pages once (Hacker News, GitHub Trending, PyPI `httpx`),
   parses them and checks content-independent invariants (counts, rank continuity,
   URL/name/version formats, uniqueness).
