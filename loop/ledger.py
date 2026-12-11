@@ -80,7 +80,8 @@ def build_row(out_dir: Path, run_budget_usd: float | None) -> dict:
     row = {
         "ts": datetime.now(UTC).isoformat(timespec="seconds"),
         "run_id": os.environ.get("GITHUB_RUN_ID"),
-        "trigger": os.environ.get("GITHUB_EVENT_NAME", "local"),
+        # LOOP_TRIGGER marks a dispatch from the outside scheduler as "schedule-external".
+        "trigger": os.environ.get("LOOP_TRIGGER") or os.environ.get("GITHUB_EVENT_NAME", "local"),
         "forced_target": detect.get("forced_target"),
         # Forced demo runs are tagged so reports never count them as real detections.
         "demo": bool(detect.get("forced_target")),
@@ -144,13 +145,16 @@ def record_run(artifacts: Path, run_budget_usd: float | None) -> list[dict]:
     return rows
 
 
+SCHEDULED = ("schedule", "schedule-external")
+
+
 def silent_failures(rows: list[dict]) -> list[str]:
     """Scheduled runs that ended without a known status: the loop ran but recorded nothing."""
     return [
         f"run {row.get('run_id')} ({row.get('ts', '?')}): status "
         f"{row.get('status')!r}, {len(row.get('statuses') or {})} target statuses"
         for row in rows
-        if row.get("trigger") == "schedule"
+        if row.get("trigger") in SCHEDULED
         and (row.get("status") in (None, "unknown") or not row.get("statuses"))
     ]
 

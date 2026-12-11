@@ -8,6 +8,10 @@ on:
     - cron: "17 */6 * * *" # every 6 hours
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: "Set by the outside scheduler (GitHub drops most cron runs); counts as a scheduled run"
+        type: boolean
+        default: false
       force_break_target:
         description: "Demo: break these targets' pages on purpose (comma-separated: hn,gh_trending,pypi)"
         type: string
@@ -281,6 +285,8 @@ jobs:
           merge-multiple: true # each artifact carries its own folder
           path: ${{ runner.temp }}/artifacts
       - name: Build ledger rows (one per fixed target; one if nothing was fixed)
+        env:
+          LOOP_TRIGGER: ${{ inputs.scheduled && 'schedule-external' || github.event_name }}
         run: >
           uv run python -m loop.ledger record-run --artifacts "$RUNNER_TEMP/artifacts"
           --ledger "$LOOP_OUT/new_row.jsonl"

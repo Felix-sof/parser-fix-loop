@@ -120,3 +120,32 @@ def test_ledger_writes_never_switch_the_main_checkout() -> None:
         text = (workflows / name).read_text(encoding="utf-8")
         assert "git switch" not in text and "git checkout" not in text, name
         assert "git worktree add" in text, name
+
+
+def test_external_schedule_runs_are_recorded_and_guarded_like_scheduled_ones(
+    tmp_path, monkeypatch
+) -> None:
+    """GitHub drops most cron runs, so an outside cron dispatches the canary instead.
+
+    Those runs arrive as workflow_dispatch; the silent-failure guard must cover them too.
+    """
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.setenv("LOOP_TRIGGER", "schedule-external")
+    assert ledger.build_row(tmp_path, None)["trigger"] == "schedule-external"
+    monkeypatch.delenv("LOOP_TRIGGER")
+    assert ledger.build_row(tmp_path, None)["trigger"] == "workflow_dispatch"
+
+    external_unknown = {"trigger": "schedule-external", "status": "unknown", "statuses": {}}
+    assert ledger.silent_failures([external_unknown])
+
+
+def test_canary_accepts_an_external_scheduler() -> None:
+    workflow = (Path(__file__).parents[2] / ".github" / "workflows" / "canary.yml").read_text(
+        encoding="utf-8"
+    )
+    dispatch = workflow[workflow.index("workflow_dispatch:") : workflow.index("permissions:")]
+    assert "scheduled:" in dispatch and "type: boolean" in dispatch
+    ledger_job = workflow[workflow.index("\n  ledger:") :]
+    assert "LOOP_TRIGGER: ${{ inputs.scheduled && 'schedule-external' || github.event_name }}" in (
+        ledger_job
+    )
