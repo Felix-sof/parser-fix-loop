@@ -133,15 +133,18 @@ def score(workdir: Path, case: dict, broken: Path) -> dict:
     oracle = subprocess.run(
         [sys.executable, "-c", ORACLE_SCRIPT, case["target"], str(broken),
          str(CASES_DIR / case["id"] / "hidden_expected.json")],
-        cwd=workdir, capture_output=True, text=True, encoding="utf-8", timeout=120,
+        cwd=workdir, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        timeout=120,
     )  # fmt: skip
     try:
         oracle_result = json.loads(oracle.stdout.strip().splitlines()[-1])
     except (json.JSONDecodeError, IndexError):
         oracle_result = {"match": False, "why": (oracle.stderr or "no output")[-300:]}
+    # errors="replace": a localized OS error message in the output is not UTF-8.
     suite = subprocess.run(
         [sys.executable, "-m", "pytest", "tests/offline", "-q", "-rfE", "-p", "no:cacheprovider"],
-        cwd=workdir, capture_output=True, text=True, encoding="utf-8", timeout=600,
+        cwd=workdir, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        timeout=600,
     )  # fmt: skip
     suite_failures = [
         line[:160] for line in suite.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))
@@ -386,6 +389,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--summarize", nargs="*", type=Path, help="CSV files to summarize")
     parser.add_argument("--out", type=Path, default=None, help="markdown output")
     args = parser.parse_args(argv)
+    if args.repeat < 1:
+        parser.error("--repeat must be at least 1")
 
     if args.summarize:
         rows = []
@@ -415,8 +420,6 @@ def main(argv: list[str] | None = None) -> int:
             variants.append(name)
     if args.resume and args.csv is None:
         parser.error("--resume needs --csv")
-    if args.repeat < 1:
-        parser.error("--repeat must be at least 1")
     out_csv = args.csv or ROOT / "evals" / "results" / f"{datetime.now(UTC):%Y%m%d-%H%M}.csv"
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     new_file = not (args.resume and out_csv.exists())
