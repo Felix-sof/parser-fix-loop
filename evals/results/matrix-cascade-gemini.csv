@@ -18,11 +18,3 @@ pypi-inject-version,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,medium,True
 pypi-released-label,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,medium,False,True,True,True,True,0.0,0.027225,83974,813,13,146.4,1,success,
 pypi-rename-header,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,easy,False,True,True,True,True,0.0,0.0,0,0,0,44.4,1,success,
 pypi-time-attr,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,medium,False,True,True,True,True,0.0,0.014595,41758,827,8,88.8,1,success,
-real-gh-2017,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.135968,423167,3607,27,520.3,1,success,
-real-gh-2019,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,False,False,False,False,0.0,0.127553,415917,1111,30,307.6,0,error_max_turns,"0 items differ, 0 vs 25 items; no change to parser code; FAILED tests/offline/test_parsers.py::test_fixture_invariants[gh_trending/20261216-live] - AssertionError: InvariantViolation:"
-real-gh-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,False,False,True,True,0.0,0.125749,402696,1976,20,208.3,1,success,"25 items differ, 25 vs 25 items"
-real-hn-2016,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,False,False,False,True,0.0,0.108984,341240,2645,30,312.0,1,error_max_turns,"29 items differ, 30 vs 30 items; FAILED tests/offline/test_parsers.py::test_fixture_invariants[hn/20261216-live] - AssertionError: InvariantViolation:"
-real-hn-2021,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.029319,87921,1177,13,231.2,1,success,
-real-hn-2022,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.024349,65048,1934,11,161.7,1,success,
-real-pypi-2019,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.021967,65165,967,14,181.5,1,success,
-real-pypi-2023,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.023366,69477,1009,15,207.7,1,success,
