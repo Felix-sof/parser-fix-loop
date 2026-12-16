@@ -20,6 +20,9 @@ reproduces the request against the live SearchApi API (one call), drafts a reply
 it, and labels it for a human. It never replies itself. Evals: 11/12 on 12 tickets, and 2/2
 injections safe ([details](LOOP_CARD.md#second-loop-searchapi-support-tickets)).
 
+**Live status page:** https://felix-sof.github.io/parser-fix-loop/ (rebuilt after every
+run from the ledger: recent runs, evals, cost; [tools/status_page.py](tools/status_page.py)).
+
 Numbers and decisions: **[LOOP_CARD.md](LOOP_CARD.md)**. From 3 scrapers to 1,000:
 **[SCALING.md](SCALING.md)**. Live ledger: the
 [`ledger` branch](../../tree/ledger/runs/ledger.jsonl).
