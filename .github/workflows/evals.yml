@@ -22,6 +22,9 @@ on:
       run_budget_usd:
         description: "Per-run cap for paid variants, USD"
         default: "0"
+      repeat:
+        description: "Runs per (case, variant): 3 gives confidence intervals and flaky cases"
+        default: "1"
   schedule:
     - cron: "41 9 * * *" # daily, after the free-tier quota resets (midnight Pacific)
 
@@ -96,6 +99,7 @@ jobs:
           --cases "$CASES"
           --max-usd "${{ needs.plan.outputs.per_variant_usd }}"
           --run-budget-usd "${{ inputs.run_budget_usd || '0' }}"
+          --repeat "${{ inputs.repeat || '1' }}"
           --csv "$CSV" --resume
       - uses: actions/upload-artifact@v7
         if: always()

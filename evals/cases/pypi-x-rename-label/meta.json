@@ -1,0 +1,9 @@
+{
+  "id": "pypi-x-rename-label",
+  "target": "pypi",
+  "mutation": "compound: pypi-rename-header + pypi-released-label",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/pypi/20261206-httpx.html",
+  "baseline_breaks": "crash"
+}

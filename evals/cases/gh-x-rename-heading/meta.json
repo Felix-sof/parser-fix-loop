@@ -1,0 +1,9 @@
+{
+  "id": "gh-x-rename-heading",
+  "target": "gh_trending",
+  "mutation": "compound: gh-rename-boxrow + gh-heading-level",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/gh_trending/20261206-daily.html",
+  "baseline_breaks": "invariant"
+}

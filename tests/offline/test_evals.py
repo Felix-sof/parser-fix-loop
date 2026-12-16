@@ -25,7 +25,7 @@ def test_every_case_is_complete_and_breaks_the_current_parser() -> None:
     dirs = sorted(p.name for p in CASES_DIR.iterdir())
     synthetic = {c[0] for c in CASES}
     assert synthetic <= set(dirs)
-    assert 15 <= len(synthetic) <= 20
+    assert 25 <= len(synthetic) <= 40
     # Other cases come only from human-corrected PRs, or from archived real pages
     # (evals/oracles/real_cases.py, checked in test_real_cases.py).
     for extra in set(dirs) - synthetic:

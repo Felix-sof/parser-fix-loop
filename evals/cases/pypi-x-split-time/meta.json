@@ -1,0 +1,9 @@
+{
+  "id": "pypi-x-split-time",
+  "target": "pypi",
+  "mutation": "compound: pypi-header-split + pypi-time-attr",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/pypi/20261206-httpx.html",
+  "baseline_breaks": "crash"
+}

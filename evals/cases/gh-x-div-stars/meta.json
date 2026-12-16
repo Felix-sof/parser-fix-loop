@@ -1,0 +1,9 @@
+{
+  "id": "gh-x-div-stars",
+  "target": "gh_trending",
+  "mutation": "compound: gh-article-to-div + gh-stars-format",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/gh_trending/20261206-weekly.html",
+  "baseline_breaks": "invariant"
+}

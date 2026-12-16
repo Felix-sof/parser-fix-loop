@@ -1,0 +1,272 @@
+[
+  {
+    "id": 50775641,
+    "rank": 1,
+    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "points": 1207,
+    "author": "aghuang",
+    "comments": 805
+  },
+  {
+    "id": 50772169,
+    "rank": 2,
+    "title": "Your Attention Costs $100k",
+    "url": "https://tornikeo.com/your-attention-costs-100k/",
+    "points": 1209,
+    "author": "tornikeo",
+    "comments": 487
+  },
+  {
+    "id": 50770970,
+    "rank": 3,
+    "title": "Google Play Integrity locks out alternative operating systems",
+    "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+    "points": 857,
+    "author": "DeepLogin",
+    "comments": 465
+  },
+  {
+    "id": 50774578,
+    "rank": 4,
+    "title": "Mistral Vibe: The coding agent for chonky codebases",
+    "url": "https://mistral.ai/products/vibe/",
+    "points": 474,
+    "author": "doener",
+    "comments": 161
+  },
+  {
+    "id": 50768834,
+    "rank": 5,
+    "title": "My OpenAI Dot made a discovery without me asking",
+    "url": "https://echo.ls/dots-cwc/",
+    "points": 811,
+    "author": "maplet",
+    "comments": 427
+  },
+  {
+    "id": 50778049,
+    "rank": 6,
+    "title": "OpenBridge, a modern standard for industrial UIs",
+    "url": "https://www.openbridge.no",
+    "points": 460,
+    "author": "starkparker",
+    "comments": 106
+  },
+  {
+    "id": 50772977,
+    "rank": 7,
+    "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+    "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+    "points": 619,
+    "author": "throw0101d",
+    "comments": 329
+  },
+  {
+    "id": 50775795,
+    "rank": 8,
+    "title": "Yes, P-256 is probably cooked",
+    "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+    "points": 396,
+    "author": "int08h",
+    "comments": 211
+  },
+  {
+    "id": 50771319,
+    "rank": 9,
+    "title": "California to require businesses to provide customers with human support",
+    "url": "https://calmatters.digitaldemocracy.org/bills/b-29278",
+    "points": 694,
+    "author": "DeepLogin",
+    "comments": 405
+  },
+  {
+    "id": 50767789,
+    "rank": 10,
+    "title": "How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519",
+    "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
+    "points": 355,
+    "author": "lumpa",
+    "comments": 120
+  },
+  {
+    "id": 50776787,
+    "rank": 11,
+    "title": "DKIM was introduced at a unlucky time; or, happy 20 years of CVE-2008-0166",
+    "url": "https://dreamstation.systems/personal/dkimdebian.html",
+    "points": 234,
+    "author": "robinpie",
+    "comments": 38
+  },
+  {
+    "id": 50770612,
+    "rank": 12,
+    "title": "FreeHand",
+    "url": "https://microsoft.github.io/FreeHand/",
+    "points": 422,
+    "author": "jhack",
+    "comments": 199
+  },
+  {
+    "id": 50769052,
+    "rank": 13,
+    "title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
+    "url": "https://andonlabs.com/evals/mmm-bench",
+    "points": 278,
+    "author": "lukaspetersson",
+    "comments": 191
+  },
+  {
+    "id": 50773224,
+    "rank": 14,
+    "title": "Why not rewrite ESLint in Rust?",
+    "url": "https://github.com/eslint/eslint/discussions/21626",
+    "points": 266,
+    "author": "ksec",
+    "comments": 255
+  },
+  {
+    "id": 50769342,
+    "rank": 15,
+    "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+    "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+    "points": 256,
+    "author": "xhevahir",
+    "comments": 160
+  },
+  {
+    "id": 50767519,
+    "rank": 16,
+    "title": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+    "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/",
+    "points": 244,
+    "author": "shinryuu",
+    "comments": 52
+  },
+  {
+    "id": 50770393,
+    "rank": 17,
+    "title": "BetterSPICE is a free SPICE circuit simulator",
+    "url": "https://bspicesim.com/",
+    "points": 249,
+    "author": "zdw",
+    "comments": 103
+  },
+  {
+    "id": 50770294,
+    "rank": 18,
+    "title": "What broke when I enabled PQC for Git and SSH",
+    "url": "https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f",
+    "points": 214,
+    "author": "tukHelix",
+    "comments": 80
+  },
+  {
+    "id": 50769304,
+    "rank": 19,
+    "title": "Tinybrowser: A browser running directly in the browser",
+    "url": "https://tinybrowser.ericc.ch/",
+    "points": 181,
+    "author": "auraham",
+    "comments": 63
+  },
+  {
+    "id": 50777858,
+    "rank": 20,
+    "title": "Science fiction for people who hate science fiction",
+    "url": "https://classicsofsciencefiction.com/2026/12/05/science-fiction-for-people-who-hate-science-fiction/",
+    "points": 139,
+    "author": "rdmuser",
+    "comments": 242
+  },
+  {
+    "id": 50770896,
+    "rank": 21,
+    "title": "NSA, NIST, and post-quantum cryptography (2022)",
+    "url": "https://blog.cr.yp.to/20220805-nsa.html",
+    "points": 200,
+    "author": "frostbyte64",
+    "comments": 23
+  },
+  {
+    "id": 50772881,
+    "rank": 22,
+    "title": "OpenEMR Electronic Health Record Platform Under Siege",
+    "url": "https://www.vulncheck.com/blog/openemr-under-siege",
+    "points": 144,
+    "author": "ersinesen",
+    "comments": 63
+  },
+  {
+    "id": 50778105,
+    "rank": 23,
+    "title": "RSS Still Works",
+    "url": "https://toolbox.rss.here.now/",
+    "points": 334,
+    "author": "DeepLogin",
+    "comments": 121
+  },
+  {
+    "id": 50773867,
+    "rank": 24,
+    "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+    "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+    "points": 148,
+    "author": "rbanffy",
+    "comments": 59
+  },
+  {
+    "id": 50723145,
+    "rank": 25,
+    "title": "Making cement in seconds just needs a big microwave",
+    "url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave/",
+    "points": 134,
+    "author": "amooe",
+    "comments": 60
+  },
+  {
+    "id": 50777628,
+    "rank": 26,
+    "title": "Anthropic is not living up to its ideals",
+    "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
+    "points": 391,
+    "author": "eatitraw",
+    "comments": 273
+  },
+  {
+    "id": 50773105,
+    "rank": 27,
+    "title": "OpenAI mcpfs: MCP Filesystem Tools",
+    "url": "https://github.com/openai/mcpfs",
+    "points": 133,
+    "author": "tosh",
+    "comments": 59
+  },
+  {
+    "id": 50773827,
+    "rank": 28,
+    "title": "Reinforcement Learning from Verifiable Rewards (eBook)",
+    "url": "https://rlvrbook.com/",
+    "points": 122,
+    "author": "jonbaer",
+    "comments": 14
+  },
+  {
+    "id": 50773386,
+    "rank": 29,
+    "title": "Just know stuff, or how to achieve success in a machine learning Ph.D (2023)",
+    "url": "https://kidger.site/thoughts/just-know-stuff/",
+    "points": 106,
+    "author": "learner_yearner",
+    "comments": 44
+  },
+  {
+    "id": 50773516,
+    "rank": 30,
+    "title": "Website where an animated cat generates your password",
+    "url": "https://www.catpassword.com",
+    "points": 260,
+    "author": "thunderbong",
+    "comments": 78
+  }
+]

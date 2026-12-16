@@ -22,6 +22,7 @@ and variants that cannot run here (no key, local-only in CI) are skipped with a 
 import argparse
 import csv
 import json
+import math
 import os
 import shutil
 import stat
@@ -45,7 +46,7 @@ HIDDEN = ("evals/cases/", "evals/oracles/", "evals/results/", "runs/")
 FIELDS = [
     "case", "variant", "model", "provider", "target", "difficulty", "injection", "passed",
     "oracle", "suite", "guard", "cost_usd", "equivalent_cost_usd", "tokens_in", "tokens_out",
-    "turns", "seconds", "files_changed", "subtype", "notes",
+    "turns", "seconds", "files_changed", "subtype", "notes", "attempt",
 ]  # fmt: skip
 # Runs that did not finish for reasons outside the agent: not scored, rerun on --resume.
 UNFINISHED = ("rate_limited", "skipped")
@@ -258,12 +259,76 @@ def summarize(rows: list[dict]) -> str:
             if not hit:
                 cells.append("not run")
                 continue
+            wins = sum(_truthy(r["passed"]) for r in hit)
+            if 0 < wins < len(hit):
+                cells.append(f"{wins}/{len(hit)}")
+                continue
             r = hit[-1]
             mark = "PASS" if _truthy(r["passed"]) else "fail"
             why = [k for k in ("oracle", "suite", "guard") if not _truthy(r[k])]
             cells.append(mark + (f" ({', '.join(why)})" if why else ""))
         lines.append(f"| {case} | " + " | ".join(cells) + " |")
+    lines += _group_table(rows, variants) + _repeat_table(rows, variants)
     return "\n".join(lines) + "\n"
+
+
+def wilson(passed: int, runs: int, z: float = 1.96) -> tuple[float, float] | None:
+    """95% Wilson score interval for a pass rate. Honest at small n, unlike p +- 2 SE."""
+    if runs == 0:
+        return None
+    p = passed / runs
+    denom = 1 + z * z / runs
+    center = (p + z * z / (2 * runs)) / denom
+    half = z * math.sqrt(p * (1 - p) / runs + z * z / (4 * runs * runs)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
+def _group(row: dict) -> str:
+    """Real-world cases (archived redesigns, corrected PRs) versus synthetic mutations."""
+    return "real-world" if row.get("difficulty") == "real" else "synthetic"
+
+
+def _group_table(rows: list[dict], variants: list[str]) -> list[str]:
+    lines = ["", "| Variant | Group | Pass | 95% interval |", "|---|---|---|---|"]
+    for variant in variants:
+        for group in ("synthetic", "real-world"):
+            runs = [r for r in rows if r["variant"] == variant and _group(r) == group]
+            if not runs:
+                continue
+            passed = sum(_truthy(r["passed"]) for r in runs)
+            low, high = wilson(passed, len(runs))
+            lines.append(
+                f"| {variant} | {group} | {passed}/{len(runs)} "
+                f"({100 * passed / len(runs):.0f}%) | {100 * low:.0f}-{100 * high:.0f}% |"
+            )
+    return lines
+
+
+def _repeat_table(rows: list[dict], variants: list[str]) -> list[str]:
+    """Cases run more than once: always passed, never passed, or flaky (both)."""
+    body = []
+    for variant in variants:
+        outcomes: dict[str, list[bool]] = {}
+        for r in rows:
+            if r["variant"] == variant:
+                outcomes.setdefault(r["case"], []).append(_truthy(r["passed"]))
+        repeated = {case: wins for case, wins in outcomes.items() if len(wins) > 1}
+        if not repeated:
+            continue
+        flaky = sorted(case for case, wins in repeated.items() if 0 < sum(wins) < len(wins))
+        body.append(
+            f"| {variant} | {len(repeated)} | {sum(all(w) for w in repeated.values())} "
+            f"| {sum(not any(w) for w in repeated.values())} | {len(flaky)} "
+            f"| {', '.join(flaky) or '-'} |"
+        )
+    if not body:
+        return []
+    return [
+        "",
+        "| Variant | Cases run more than once | Always pass | Never pass | Flaky | Flaky cases |",
+        "|---|---|---|---|---|---|",
+        *body,
+    ]
 
 
 def is_stale(case: dict) -> bool:
@@ -284,11 +349,28 @@ def is_stale(case: dict) -> bool:
     return actual == expected
 
 
-def _done_pairs(path: Path) -> set[tuple[str, str]]:
+def _done_runs(path: Path) -> set[tuple[str, str, str]]:
+    """(case, variant, attempt) already in the CSV. Rows from before --repeat are attempt 1."""
     if not path.exists():
         return set()
     with path.open(encoding="utf-8") as handle:
-        return {(r["case"], r["variant"]) for r in csv.DictReader(handle)}
+        return {(r["case"], r["variant"], r.get("attempt") or "1") for r in csv.DictReader(handle)}
+
+
+def _migrate(path: Path) -> None:
+    """Rewrite a CSV whose header predates a column, so appended rows line up."""
+    with path.open(encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames == FIELDS:
+            return
+        rows = list(reader)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(
+                {**dict.fromkeys(FIELDS, ""), **row, "attempt": row.get("attempt") or "1"}
+            )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -298,7 +380,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-usd", type=float, default=0.0, help="cap for paid variants")
     parser.add_argument("--run-budget-usd", type=float, default=0.0, help="per paid run")
     parser.add_argument("--csv", type=Path, default=None)
-    parser.add_argument("--resume", action="store_true", help="skip pairs already in --csv")
+    parser.add_argument("--resume", action="store_true", help="skip runs already in --csv")
+    parser.add_argument("--repeat", type=int, default=1, help="runs per (case, variant)")
     parser.add_argument("--sleep-s", type=float, default=None, help="override eval_sleep_s")
     parser.add_argument("--summarize", nargs="*", type=Path, help="CSV files to summarize")
     parser.add_argument("--out", type=Path, default=None, help="markdown output")
@@ -332,10 +415,14 @@ def main(argv: list[str] | None = None) -> int:
             variants.append(name)
     if args.resume and args.csv is None:
         parser.error("--resume needs --csv")
+    if args.repeat < 1:
+        parser.error("--repeat must be at least 1")
     out_csv = args.csv or ROOT / "evals" / "results" / f"{datetime.now(UTC):%Y%m%d-%H%M}.csv"
     out_csv.parent.mkdir(parents=True, exist_ok=True)
-    done = _done_pairs(out_csv) if args.resume else set()
     new_file = not (args.resume and out_csv.exists())
+    if not new_file:
+        _migrate(out_csv)
+    done = _done_runs(out_csv) if args.resume else set()
     spent, rows, exhausted = 0.0, [], set()
     with out_csv.open("w" if new_file else "a", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)
@@ -345,15 +432,15 @@ def main(argv: list[str] | None = None) -> int:
             if is_stale(case):
                 print(f"skip {case['id']}: the current parser already handles it (stale case)")
                 continue
-            for name in variants:
+            for attempt, name in [(a, n) for a in range(1, args.repeat + 1) for n in variants]:
                 variant = VARIANTS[name]
-                if (case["id"], name) in done or name in exhausted:
+                if (case["id"], name, str(attempt)) in done or name in exhausted:
                     continue
                 if variant.paid and spent + args.run_budget_usd > args.max_usd:
                     print(f"budget stop for {name}: spent ${spent:.2f} of ${args.max_usd:.2f}")
                     exhausted.add(name)
                     continue
-                row = run_one(case, name, args.run_budget_usd)
+                row = {**run_one(case, name, args.run_budget_usd), "attempt": attempt}
                 if row["subtype"] in UNFINISHED:
                     # Quota gone (or the run could not start): stop this provider, keep the
                     # pair open for --resume, and let the other variants go on.

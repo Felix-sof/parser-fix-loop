@@ -1,0 +1,9 @@
+{
+  "id": "hn-x-rename-points",
+  "target": "hn",
+  "mutation": "compound: hn-rename-titleline + hn-points-format",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261206-front.html",
+  "baseline_breaks": "crash"
+}

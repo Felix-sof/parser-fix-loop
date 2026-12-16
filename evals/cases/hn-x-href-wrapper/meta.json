@@ -1,0 +1,9 @@
+{
+  "id": "hn-x-href-wrapper",
+  "target": "hn",
+  "mutation": "compound: hn-href-moved + hn-wrapper-title",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261205-day.html",
+  "baseline_breaks": "crash"
+}

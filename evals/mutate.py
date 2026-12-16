@@ -147,3 +147,39 @@ CASES: list[tuple[str, str, str, str, str, bool, Mutation]] = [
     ("hn-subtext-rename", "hn", "20261206-front", "class renamed", "easy", False,
      lambda h: rename_class(h, "subtext", "meta-line")),
 ]  # fmt: skip
+
+
+# --- compound cases: two real-looking changes in one redesign ---------------------------
+# Sites rarely change one thing at a time. Each compound case applies two of the single
+# mutations above, in order, to one fixture. Order matters where one pattern would hide
+# the other (e.g. move href before wrapping the link).
+
+_BY_ID = {case[0]: case[6] for case in CASES}
+
+
+def _compound(first: str, second: str) -> Mutation:
+    return lambda h: _BY_ID[second](_BY_ID[first](h))
+
+
+COMPOUND = [
+    # (case id, target, source fixture stem, first mutation, second mutation)
+    ("hn-x-rename-points", "hn", "20261206-front", "hn-rename-titleline", "hn-points-format"),
+    ("hn-x-href-wrapper", "hn", "20261205-day", "hn-href-moved", "hn-wrapper-title"),
+    ("hn-x-athing-subtext", "hn", "20261206-front", "hn-rename-athing", "hn-subtext-rename"),
+    ("hn-x-order-points", "hn", "20261206-front", "hn-row-order", "hn-points-format"),
+    ("gh-x-div-stars", "gh_trending", "20261206-weekly", "gh-article-to-div", "gh-stars-format"),
+    ("gh-x-heading-href", "gh_trending", "20261206-daily", "gh-heading-level",
+     "gh-stargazers-href"),
+    ("gh-x-rename-heading", "gh_trending", "20261206-daily", "gh-rename-boxrow",
+     "gh-heading-level"),
+    ("pypi-x-rename-label", "pypi", "20261206-httpx", "pypi-rename-header",
+     "pypi-released-label"),
+    ("pypi-x-split-time", "pypi", "20261206-httpx", "pypi-header-split", "pypi-time-attr"),
+    ("pypi-x-label-time", "pypi", "20261206-httpx", "pypi-released-label", "pypi-time-attr"),
+]  # fmt: skip
+
+CASES += [
+    (case_id, target, stem, f"compound: {first} + {second}", "hard", False,
+     _compound(first, second))
+    for case_id, target, stem, first, second in COMPOUND
+]  # fmt: skip

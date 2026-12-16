@@ -1,0 +1,9 @@
+{
+  "id": "hn-x-order-points",
+  "target": "hn",
+  "mutation": "compound: hn-row-order + hn-points-format",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261206-front.html",
+  "baseline_breaks": "invariant"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "gh-x-heading-href",
+  "target": "gh_trending",
+  "mutation": "compound: gh-heading-level + gh-stargazers-href",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/gh_trending/20261206-daily.html",
+  "baseline_breaks": "crash"
+}

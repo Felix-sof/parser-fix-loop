@@ -1,0 +1,9 @@
+{
+  "id": "hn-x-athing-subtext",
+  "target": "hn",
+  "mutation": "compound: hn-rename-athing + hn-subtext-rename",
+  "difficulty": "hard",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/hn/20261206-front.html",
+  "baseline_breaks": "invariant"
+}
