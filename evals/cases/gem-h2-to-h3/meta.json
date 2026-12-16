@@ -1,0 +1,9 @@
+{
+  "id": "gem-h2-to-h3",
+  "target": "rubygems",
+  "mutation": "tag changed",
+  "difficulty": "easy",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/rubygems/20261216-rails.html",
+  "baseline_breaks": "crash"
+}

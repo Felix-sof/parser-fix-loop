@@ -102,7 +102,7 @@ def test_demo_break_keeps_visible_data(target: str) -> None:
     reviewed = sorted((FIXTURES / target).glob("*.expected.json"))[0]
     html = reviewed.with_name(reviewed.name.replace(".expected.json", ".html")).read_text("utf-8")
     name, broken = demo_break(target, html, breaks=lambda h: True)
-    assert name.startswith("rename_class:")
+    assert name.startswith(("rename_class:", "retag:"))  # retag: rubygems has no classes
     assert broken != html
     assert _visible_text(broken) == _visible_text(html)
 

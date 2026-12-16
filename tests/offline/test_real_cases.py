@@ -105,6 +105,17 @@ SPOT_CHECKS = {
     "real-pypi-2019": (0, {"name": "httpx", "version": "0.9.4",
                            "summary": "The next generation HTTP client.",
                            "release_date": "2019-12-13T10:45:04Z"}),
+    "real-py-2018": (0, {"version": "2.7.15", "release_date": "2018-05-01",
+                         "url": "https://www.python.org/downloads/release/python-2715/"}),
+    "real-gem-2021": (0, {"name": "rails", "version": "6.1.3.2", "release_date": "2021-05-05",
+                          "total_downloads": 287115903, "version_downloads": 1327522}),
+    "real-arxiv-2018": (0, {"rank": 1, "arxiv_id": "1805.12565",
+                            "title": "Approximate Knowledge Compilation by Online Collapsed "
+                                     "Importance Sampling",
+                            "authors": ["Tal Friedman", "Guy Van den Broeck"]}),
+    "real-arxiv-2021": (0, {"rank": 1, "arxiv_id": "2106.02003",
+                            "title": "Individual vs. Joint Perception: a Pragmatic Model of "
+                                     "Pointing as Communicative Smithian Helping"}),
     "real-pypi-2023": (0, {"name": "httpx", "version": "0.24.1",
                            "summary": "The next generation HTTP client.",
                            "release_date": "2023-05-19T00:50:54Z"}),

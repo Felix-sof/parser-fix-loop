@@ -8,7 +8,7 @@ an empty list means the parse looks healthy.
 
 import re
 from collections.abc import Sequence
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from urllib.parse import urlparse
 
 from packaging.utils import canonicalize_name
@@ -135,4 +135,100 @@ def check_pypi(items: Sequence[PyPIRelease], package: str) -> list[str]:
         problems.append("release_date has no timezone")
     elif not datetime(2003, 1, 1, tzinfo=UTC) <= date <= datetime.now(UTC) + timedelta(days=1):
         problems.append(f"release_date out of range: {date.isoformat()}")
+    return problems
+
+
+# --- targets added to run the loop at more than three sites -----------------------------
+
+
+class PythonRelease(_Model):
+    version: str  # "3.15.3"
+    release_date: date
+    url: str
+
+
+class RubyGem(_Model):
+    name: str
+    version: str  # RubyGems versions: "8.1.4.1", "7.1.0.rc2"
+    release_date: date
+    total_downloads: int
+    version_downloads: int
+
+
+class ArxivPaper(_Model):
+    rank: int
+    arxiv_id: str  # "2612.25135"
+    title: str
+    authors: list[str]
+    primary_subject: str  # "Artificial Intelligence (cs.AI)"
+
+
+# A broken parse finds 0 or a handful. Real pages: 98 rows in 2018, 276 in 2026-12.
+PY_MIN_RELEASES = 50
+ARXIV_MIN_PAPERS = 10  # the listing shows 25 per page
+_GEM_VERSION = re.compile(r"^\d+(?:\.[0-9A-Za-z]+)+$")
+_ARXIV_ID = re.compile(r"^\d{4}\.\d{4,5}$")
+_ARXIV_SUBJECT = re.compile(r"^\S.* \([a-z-]+(?:\.[A-Za-z-]+)?\)$")
+
+
+def _in_range(day: date, first: date) -> bool:
+    return first <= day <= datetime.now(UTC).date() + timedelta(days=1)
+
+
+def check_python_releases(items: Sequence[PythonRelease]) -> list[str]:
+    if problems := _check_types(items, PythonRelease):
+        return problems
+    problems = []
+    if len(items) < PY_MIN_RELEASES:
+        problems.append(f"expected >= {PY_MIN_RELEASES} releases, got {len(items)}")
+    for release in items:
+        try:
+            Version(release.version)
+        except InvalidVersion:
+            problems.append(f"version {release.version!r} is not PEP 440")
+        if not _in_range(release.release_date, date(1991, 2, 20)):  # Python 0.9.0
+            problems.append(f"{release.version}: release_date out of range")
+        if not _is_http_url(release.url):
+            problems.append(f"{release.version}: url is not absolute http(s): {release.url!r}")
+    if len({release.version for release in items}) != len(items):
+        problems.append("duplicate versions")
+    return problems
+
+
+def check_rubygems(items: Sequence[RubyGem], gem: str) -> list[str]:
+    if problems := _check_types(items, RubyGem):
+        return problems
+    if len(items) != 1:
+        return [f"expected exactly 1 gem, got {len(items)}"]
+    item = items[0]
+    problems = []
+    if item.name != gem:
+        problems.append(f"name {item.name!r} != requested gem {gem!r}")
+    if not _GEM_VERSION.match(item.version):
+        problems.append(f"version {item.version!r} is not a RubyGems version")
+    if not 0 <= item.version_downloads <= item.total_downloads:
+        problems.append("downloads: need 0 <= this version <= total")
+    if not _in_range(item.release_date, date(2004, 1, 1)):  # rubygems.org's first year
+        problems.append(f"release_date out of range: {item.release_date.isoformat()}")
+    return problems
+
+
+def check_arxiv(items: Sequence[ArxivPaper]) -> list[str]:
+    if problems := _check_types(items, ArxivPaper):
+        return problems
+    problems = []
+    if len(items) < ARXIV_MIN_PAPERS:
+        problems.append(f"expected >= {ARXIV_MIN_PAPERS} papers, got {len(items)}")
+    for paper in items:
+        if not _ARXIV_ID.match(paper.arxiv_id):
+            problems.append(f"paper {paper.rank}: id is not YYMM.NNNNN: {paper.arxiv_id!r}")
+        if not paper.title.strip():
+            problems.append(f"paper {paper.arxiv_id}: empty title")
+        if not paper.authors or not all(name.strip() for name in paper.authors):
+            problems.append(f"paper {paper.arxiv_id}: missing or blank authors")
+        if not _ARXIV_SUBJECT.match(paper.primary_subject):
+            problems.append(f"paper {paper.arxiv_id}: subject is not 'Name (cat)'")
+    problems += _check_ranks([paper.rank for paper in items])
+    if len({paper.arxiv_id for paper in items}) != len(items):
+        problems.append("duplicate arxiv ids")
     return problems

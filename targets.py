@@ -12,9 +12,10 @@ from functools import partial
 from pydantic import BaseModel
 
 import schemas
-from parsers import gh_trending, hn, pypi
+from parsers import arxiv, gh_trending, hn, pypi, python_releases, rubygems
 
 PYPI_PACKAGE = "httpx"
+RUBYGEM = "rails"
 
 
 @dataclass(frozen=True)
@@ -38,6 +39,25 @@ TARGETS: dict[str, Target] = {
         f"https://pypi.org/project/{PYPI_PACKAGE}/",
         pypi.parse,
         partial(schemas.check_pypi, package=PYPI_PACKAGE),
+    ),
+    # Added later; detection order is fix priority, so the first three keep theirs.
+    "python_releases": Target(
+        "python_releases",
+        "https://www.python.org/downloads/",
+        python_releases.parse,
+        schemas.check_python_releases,
+    ),
+    "rubygems": Target(
+        "rubygems",
+        f"https://rubygems.org/gems/{RUBYGEM}",
+        rubygems.parse,
+        partial(schemas.check_rubygems, gem=RUBYGEM),
+    ),
+    "arxiv": Target(
+        "arxiv",
+        "https://arxiv.org/list/cs.AI/recent?skip=0&show=25",
+        arxiv.parse,
+        schemas.check_arxiv,
     ),
 }
 

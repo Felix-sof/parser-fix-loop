@@ -1,0 +1,1382 @@
+[
+  {
+    "version": "3.15.3",
+    "release_date": "2026-12-08",
+    "url": "https://www.python.org/downloads/release/python-3153/"
+  },
+  {
+    "version": "3.15.2",
+    "release_date": "2026-10-25",
+    "url": "https://www.python.org/downloads/release/python-3152/"
+  },
+  {
+    "version": "3.15.1",
+    "release_date": "2026-10-21",
+    "url": "https://www.python.org/downloads/release/python-3151/"
+  },
+  {
+    "version": "3.15.0",
+    "release_date": "2026-10-09",
+    "url": "https://www.python.org/downloads/release/python-3150/"
+  },
+  {
+    "version": "3.14.11",
+    "release_date": "2026-12-08",
+    "url": "https://www.python.org/downloads/release/python-31411/"
+  },
+  {
+    "version": "3.14.10",
+    "release_date": "2026-10-25",
+    "url": "https://www.python.org/downloads/release/python-31410/"
+  },
+  {
+    "version": "3.14.9",
+    "release_date": "2026-10-21",
+    "url": "https://www.python.org/downloads/release/python-3149/"
+  },
+  {
+    "version": "3.14.8",
+    "release_date": "2026-09-30",
+    "url": "https://www.python.org/downloads/release/python-3148/"
+  },
+  {
+    "version": "3.14.7",
+    "release_date": "2026-08-05",
+    "url": "https://www.python.org/downloads/release/python-3147/"
+  },
+  {
+    "version": "3.14.6",
+    "release_date": "2026-06-10",
+    "url": "https://www.python.org/downloads/release/python-3146/"
+  },
+  {
+    "version": "3.14.5",
+    "release_date": "2026-05-10",
+    "url": "https://www.python.org/downloads/release/python-3145/"
+  },
+  {
+    "version": "3.14.4",
+    "release_date": "2026-04-07",
+    "url": "https://www.python.org/downloads/release/python-3144/"
+  },
+  {
+    "version": "3.14.3",
+    "release_date": "2026-02-03",
+    "url": "https://www.python.org/downloads/release/python-3143/"
+  },
+  {
+    "version": "3.14.2",
+    "release_date": "2025-12-05",
+    "url": "https://www.python.org/downloads/release/python-3142/"
+  },
+  {
+    "version": "3.14.1",
+    "release_date": "2025-12-02",
+    "url": "https://www.python.org/downloads/release/python-3141/"
+  },
+  {
+    "version": "3.14.0",
+    "release_date": "2025-10-07",
+    "url": "https://www.python.org/downloads/release/python-3140/"
+  },
+  {
+    "version": "3.13.18",
+    "release_date": "2026-10-25",
+    "url": "https://www.python.org/downloads/release/python-31318/"
+  },
+  {
+    "version": "3.13.17",
+    "release_date": "2026-10-21",
+    "url": "https://www.python.org/downloads/release/python-31317/"
+  },
+  {
+    "version": "3.13.16",
+    "release_date": "2026-09-30",
+    "url": "https://www.python.org/downloads/release/python-31316/"
+  },
+  {
+    "version": "3.13.15",
+    "release_date": "2026-08-05",
+    "url": "https://www.python.org/downloads/release/python-31315/"
+  },
+  {
+    "version": "3.13.14",
+    "release_date": "2026-06-10",
+    "url": "https://www.python.org/downloads/release/python-31314/"
+  },
+  {
+    "version": "3.13.13",
+    "release_date": "2026-04-07",
+    "url": "https://www.python.org/downloads/release/python-31313/"
+  },
+  {
+    "version": "3.13.12",
+    "release_date": "2026-02-03",
+    "url": "https://www.python.org/downloads/release/python-31312/"
+  },
+  {
+    "version": "3.13.11",
+    "release_date": "2025-12-05",
+    "url": "https://www.python.org/downloads/release/python-31311/"
+  },
+  {
+    "version": "3.13.10",
+    "release_date": "2025-12-02",
+    "url": "https://www.python.org/downloads/release/python-31310/"
+  },
+  {
+    "version": "3.13.9",
+    "release_date": "2025-10-14",
+    "url": "https://www.python.org/downloads/release/python-3139/"
+  },
+  {
+    "version": "3.13.8",
+    "release_date": "2025-10-07",
+    "url": "https://www.python.org/downloads/release/python-3138/"
+  },
+  {
+    "version": "3.13.7",
+    "release_date": "2025-08-14",
+    "url": "https://www.python.org/downloads/release/python-3137/"
+  },
+  {
+    "version": "3.13.6",
+    "release_date": "2025-08-06",
+    "url": "https://www.python.org/downloads/release/python-3136/"
+  },
+  {
+    "version": "3.13.5",
+    "release_date": "2025-06-11",
+    "url": "https://www.python.org/downloads/release/python-3135/"
+  },
+  {
+    "version": "3.13.4",
+    "release_date": "2025-06-03",
+    "url": "https://www.python.org/downloads/release/python-3134/"
+  },
+  {
+    "version": "3.13.3",
+    "release_date": "2025-04-08",
+    "url": "https://www.python.org/downloads/release/python-3133/"
+  },
+  {
+    "version": "3.13.2",
+    "release_date": "2025-02-04",
+    "url": "https://www.python.org/downloads/release/python-3132/"
+  },
+  {
+    "version": "3.13.1",
+    "release_date": "2024-12-03",
+    "url": "https://www.python.org/downloads/release/python-3131/"
+  },
+  {
+    "version": "3.13.0",
+    "release_date": "2024-10-07",
+    "url": "https://www.python.org/downloads/release/python-3130/"
+  },
+  {
+    "version": "3.12.16",
+    "release_date": "2026-10-25",
+    "url": "https://www.python.org/downloads/release/python-31216/"
+  },
+  {
+    "version": "3.12.15",
+    "release_date": "2026-09-30",
+    "url": "https://www.python.org/downloads/release/python-31215/"
+  },
+  {
+    "version": "3.12.14",
+    "release_date": "2026-08-12",
+    "url": "https://www.python.org/downloads/release/python-31214/"
+  },
+  {
+    "version": "3.12.13",
+    "release_date": "2026-03-03",
+    "url": "https://www.python.org/downloads/release/python-31213/"
+  },
+  {
+    "version": "3.12.12",
+    "release_date": "2025-10-09",
+    "url": "https://www.python.org/downloads/release/python-31212/"
+  },
+  {
+    "version": "3.12.11",
+    "release_date": "2025-06-03",
+    "url": "https://www.python.org/downloads/release/python-31211/"
+  },
+  {
+    "version": "3.12.10",
+    "release_date": "2025-04-08",
+    "url": "https://www.python.org/downloads/release/python-31210/"
+  },
+  {
+    "version": "3.12.9",
+    "release_date": "2025-02-04",
+    "url": "https://www.python.org/downloads/release/python-3129/"
+  },
+  {
+    "version": "3.12.8",
+    "release_date": "2024-12-03",
+    "url": "https://www.python.org/downloads/release/python-3128/"
+  },
+  {
+    "version": "3.12.7",
+    "release_date": "2024-10-01",
+    "url": "https://www.python.org/downloads/release/python-3127/"
+  },
+  {
+    "version": "3.12.6",
+    "release_date": "2024-09-06",
+    "url": "https://www.python.org/downloads/release/python-3126/"
+  },
+  {
+    "version": "3.12.5",
+    "release_date": "2024-08-06",
+    "url": "https://www.python.org/downloads/release/python-3125/"
+  },
+  {
+    "version": "3.12.4",
+    "release_date": "2024-06-06",
+    "url": "https://www.python.org/downloads/release/python-3124/"
+  },
+  {
+    "version": "3.12.3",
+    "release_date": "2024-04-09",
+    "url": "https://www.python.org/downloads/release/python-3123/"
+  },
+  {
+    "version": "3.12.2",
+    "release_date": "2024-02-06",
+    "url": "https://www.python.org/downloads/release/python-3122/"
+  },
+  {
+    "version": "3.12.1",
+    "release_date": "2023-12-08",
+    "url": "https://www.python.org/downloads/release/python-3121/"
+  },
+  {
+    "version": "3.12.0",
+    "release_date": "2023-10-02",
+    "url": "https://www.python.org/downloads/release/python-3120/"
+  },
+  {
+    "version": "3.11.18",
+    "release_date": "2026-10-25",
+    "url": "https://www.python.org/downloads/release/python-31118/"
+  },
+  {
+    "version": "3.11.17",
+    "release_date": "2026-10-01",
+    "url": "https://www.python.org/downloads/release/python-31117/"
+  },
+  {
+    "version": "3.11.16",
+    "release_date": "2026-08-12",
+    "url": "https://www.python.org/downloads/release/python-31116/"
+  },
+  {
+    "version": "3.11.15",
+    "release_date": "2026-03-03",
+    "url": "https://www.python.org/downloads/release/python-31115/"
+  },
+  {
+    "version": "3.11.14",
+    "release_date": "2025-10-09",
+    "url": "https://www.python.org/downloads/release/python-31114/"
+  },
+  {
+    "version": "3.11.13",
+    "release_date": "2025-06-03",
+    "url": "https://www.python.org/downloads/release/python-31113/"
+  },
+  {
+    "version": "3.11.12",
+    "release_date": "2025-04-08",
+    "url": "https://www.python.org/downloads/release/python-31112/"
+  },
+  {
+    "version": "3.11.11",
+    "release_date": "2024-12-03",
+    "url": "https://www.python.org/downloads/release/python-31111/"
+  },
+  {
+    "version": "3.11.10",
+    "release_date": "2024-09-07",
+    "url": "https://www.python.org/downloads/release/python-31110/"
+  },
+  {
+    "version": "3.11.9",
+    "release_date": "2024-04-02",
+    "url": "https://www.python.org/downloads/release/python-3119/"
+  },
+  {
+    "version": "3.11.8",
+    "release_date": "2024-02-06",
+    "url": "https://www.python.org/downloads/release/python-3118/"
+  },
+  {
+    "version": "3.11.7",
+    "release_date": "2023-12-04",
+    "url": "https://www.python.org/downloads/release/python-3117/"
+  },
+  {
+    "version": "3.11.6",
+    "release_date": "2023-10-02",
+    "url": "https://www.python.org/downloads/release/python-3116/"
+  },
+  {
+    "version": "3.11.5",
+    "release_date": "2023-08-24",
+    "url": "https://www.python.org/downloads/release/python-3115/"
+  },
+  {
+    "version": "3.11.4",
+    "release_date": "2023-06-06",
+    "url": "https://www.python.org/downloads/release/python-3114/"
+  },
+  {
+    "version": "3.11.3",
+    "release_date": "2023-04-05",
+    "url": "https://www.python.org/downloads/release/python-3113/"
+  },
+  {
+    "version": "3.11.2",
+    "release_date": "2023-02-08",
+    "url": "https://www.python.org/downloads/release/python-3112/"
+  },
+  {
+    "version": "3.11.1",
+    "release_date": "2022-12-06",
+    "url": "https://www.python.org/downloads/release/python-3111/"
+  },
+  {
+    "version": "3.11.0",
+    "release_date": "2022-10-24",
+    "url": "https://www.python.org/downloads/release/python-3110/"
+  },
+  {
+    "version": "3.10.22",
+    "release_date": "2026-10-01",
+    "url": "https://www.python.org/downloads/release/python-31022/"
+  },
+  {
+    "version": "3.10.21",
+    "release_date": "2026-08-12",
+    "url": "https://www.python.org/downloads/release/python-31021/"
+  },
+  {
+    "version": "3.10.20",
+    "release_date": "2026-03-03",
+    "url": "https://www.python.org/downloads/release/python-31020/"
+  },
+  {
+    "version": "3.10.19",
+    "release_date": "2025-10-09",
+    "url": "https://www.python.org/downloads/release/python-31019/"
+  },
+  {
+    "version": "3.10.18",
+    "release_date": "2025-06-03",
+    "url": "https://www.python.org/downloads/release/python-31018/"
+  },
+  {
+    "version": "3.10.17",
+    "release_date": "2025-04-08",
+    "url": "https://www.python.org/downloads/release/python-31017/"
+  },
+  {
+    "version": "3.10.16",
+    "release_date": "2024-12-03",
+    "url": "https://www.python.org/downloads/release/python-31016/"
+  },
+  {
+    "version": "3.10.15",
+    "release_date": "2024-09-07",
+    "url": "https://www.python.org/downloads/release/python-31015/"
+  },
+  {
+    "version": "3.10.14",
+    "release_date": "2024-03-19",
+    "url": "https://www.python.org/downloads/release/python-31014/"
+  },
+  {
+    "version": "3.10.13",
+    "release_date": "2023-08-24",
+    "url": "https://www.python.org/downloads/release/python-31013/"
+  },
+  {
+    "version": "3.10.12",
+    "release_date": "2023-06-06",
+    "url": "https://www.python.org/downloads/release/python-31012/"
+  },
+  {
+    "version": "3.10.11",
+    "release_date": "2023-04-05",
+    "url": "https://www.python.org/downloads/release/python-31011/"
+  },
+  {
+    "version": "3.10.10",
+    "release_date": "2023-02-08",
+    "url": "https://www.python.org/downloads/release/python-31010/"
+  },
+  {
+    "version": "3.10.9",
+    "release_date": "2022-12-06",
+    "url": "https://www.python.org/downloads/release/python-3109/"
+  },
+  {
+    "version": "3.10.8",
+    "release_date": "2022-10-11",
+    "url": "https://www.python.org/downloads/release/python-3108/"
+  },
+  {
+    "version": "3.10.7",
+    "release_date": "2022-09-06",
+    "url": "https://www.python.org/downloads/release/python-3107/"
+  },
+  {
+    "version": "3.10.6",
+    "release_date": "2022-08-02",
+    "url": "https://www.python.org/downloads/release/python-3106/"
+  },
+  {
+    "version": "3.10.5",
+    "release_date": "2022-06-06",
+    "url": "https://www.python.org/downloads/release/python-3105/"
+  },
+  {
+    "version": "3.10.4",
+    "release_date": "2022-03-24",
+    "url": "https://www.python.org/downloads/release/python-3104/"
+  },
+  {
+    "version": "3.10.3",
+    "release_date": "2022-03-16",
+    "url": "https://www.python.org/downloads/release/python-3103/"
+  },
+  {
+    "version": "3.10.2",
+    "release_date": "2022-01-14",
+    "url": "https://www.python.org/downloads/release/python-3102/"
+  },
+  {
+    "version": "3.10.1",
+    "release_date": "2021-12-06",
+    "url": "https://www.python.org/downloads/release/python-3101/"
+  },
+  {
+    "version": "3.10.0",
+    "release_date": "2021-10-04",
+    "url": "https://www.python.org/downloads/release/python-3100/"
+  },
+  {
+    "version": "3.9.25",
+    "release_date": "2025-10-31",
+    "url": "https://www.python.org/downloads/release/python-3925/"
+  },
+  {
+    "version": "3.9.24",
+    "release_date": "2025-10-09",
+    "url": "https://www.python.org/downloads/release/python-3924/"
+  },
+  {
+    "version": "3.9.23",
+    "release_date": "2025-06-03",
+    "url": "https://www.python.org/downloads/release/python-3923/"
+  },
+  {
+    "version": "3.9.22",
+    "release_date": "2025-04-08",
+    "url": "https://www.python.org/downloads/release/python-3922/"
+  },
+  {
+    "version": "3.9.21",
+    "release_date": "2024-12-03",
+    "url": "https://www.python.org/downloads/release/python-3921/"
+  },
+  {
+    "version": "3.9.20",
+    "release_date": "2024-09-06",
+    "url": "https://www.python.org/downloads/release/python-3920/"
+  },
+  {
+    "version": "3.9.19",
+    "release_date": "2024-03-19",
+    "url": "https://www.python.org/downloads/release/python-3919/"
+  },
+  {
+    "version": "3.9.18",
+    "release_date": "2023-08-24",
+    "url": "https://www.python.org/downloads/release/python-3918/"
+  },
+  {
+    "version": "3.9.17",
+    "release_date": "2023-06-06",
+    "url": "https://www.python.org/downloads/release/python-3917/"
+  },
+  {
+    "version": "3.9.16",
+    "release_date": "2022-12-06",
+    "url": "https://www.python.org/downloads/release/python-3916/"
+  },
+  {
+    "version": "3.9.15",
+    "release_date": "2022-10-11",
+    "url": "https://www.python.org/downloads/release/python-3915/"
+  },
+  {
+    "version": "3.9.14",
+    "release_date": "2022-09-06",
+    "url": "https://www.python.org/downloads/release/python-3914/"
+  },
+  {
+    "version": "3.9.13",
+    "release_date": "2022-05-17",
+    "url": "https://www.python.org/downloads/release/python-3913/"
+  },
+  {
+    "version": "3.9.12",
+    "release_date": "2022-03-23",
+    "url": "https://www.python.org/downloads/release/python-3912/"
+  },
+  {
+    "version": "3.9.11",
+    "release_date": "2022-03-16",
+    "url": "https://www.python.org/downloads/release/python-3911/"
+  },
+  {
+    "version": "3.9.10",
+    "release_date": "2022-01-14",
+    "url": "https://www.python.org/downloads/release/python-3910/"
+  },
+  {
+    "version": "3.9.9",
+    "release_date": "2021-11-15",
+    "url": "https://www.python.org/downloads/release/python-399/"
+  },
+  {
+    "version": "3.9.8",
+    "release_date": "2021-11-05",
+    "url": "https://www.python.org/downloads/release/python-398/"
+  },
+  {
+    "version": "3.9.7",
+    "release_date": "2021-08-30",
+    "url": "https://www.python.org/downloads/release/python-397/"
+  },
+  {
+    "version": "3.9.6",
+    "release_date": "2021-06-28",
+    "url": "https://www.python.org/downloads/release/python-396/"
+  },
+  {
+    "version": "3.9.5",
+    "release_date": "2021-05-03",
+    "url": "https://www.python.org/downloads/release/python-395/"
+  },
+  {
+    "version": "3.9.4",
+    "release_date": "2021-04-04",
+    "url": "https://www.python.org/downloads/release/python-394/"
+  },
+  {
+    "version": "3.9.2",
+    "release_date": "2021-02-19",
+    "url": "https://www.python.org/downloads/release/python-392/"
+  },
+  {
+    "version": "3.9.1",
+    "release_date": "2020-12-07",
+    "url": "https://www.python.org/downloads/release/python-391/"
+  },
+  {
+    "version": "3.9.0",
+    "release_date": "2020-10-05",
+    "url": "https://www.python.org/downloads/release/python-390/"
+  },
+  {
+    "version": "3.8.20",
+    "release_date": "2024-09-06",
+    "url": "https://www.python.org/downloads/release/python-3820/"
+  },
+  {
+    "version": "3.8.19",
+    "release_date": "2024-03-19",
+    "url": "https://www.python.org/downloads/release/python-3819/"
+  },
+  {
+    "version": "3.8.18",
+    "release_date": "2023-08-24",
+    "url": "https://www.python.org/downloads/release/python-3818/"
+  },
+  {
+    "version": "3.8.17",
+    "release_date": "2023-06-06",
+    "url": "https://www.python.org/downloads/release/python-3817/"
+  },
+  {
+    "version": "3.8.16",
+    "release_date": "2022-12-06",
+    "url": "https://www.python.org/downloads/release/python-3816/"
+  },
+  {
+    "version": "3.8.15",
+    "release_date": "2022-10-11",
+    "url": "https://www.python.org/downloads/release/python-3815/"
+  },
+  {
+    "version": "3.8.14",
+    "release_date": "2022-09-06",
+    "url": "https://www.python.org/downloads/release/python-3814/"
+  },
+  {
+    "version": "3.8.13",
+    "release_date": "2022-03-16",
+    "url": "https://www.python.org/downloads/release/python-3813/"
+  },
+  {
+    "version": "3.8.12",
+    "release_date": "2021-08-30",
+    "url": "https://www.python.org/downloads/release/python-3812/"
+  },
+  {
+    "version": "3.8.11",
+    "release_date": "2021-06-28",
+    "url": "https://www.python.org/downloads/release/python-3811/"
+  },
+  {
+    "version": "3.8.10",
+    "release_date": "2021-05-03",
+    "url": "https://www.python.org/downloads/release/python-3810/"
+  },
+  {
+    "version": "3.8.9",
+    "release_date": "2021-04-02",
+    "url": "https://www.python.org/downloads/release/python-389/"
+  },
+  {
+    "version": "3.8.8",
+    "release_date": "2021-02-19",
+    "url": "https://www.python.org/downloads/release/python-388/"
+  },
+  {
+    "version": "3.8.7",
+    "release_date": "2020-12-21",
+    "url": "https://www.python.org/downloads/release/python-387/"
+  },
+  {
+    "version": "3.8.6",
+    "release_date": "2020-09-24",
+    "url": "https://www.python.org/downloads/release/python-386/"
+  },
+  {
+    "version": "3.8.5",
+    "release_date": "2020-07-20",
+    "url": "https://www.python.org/downloads/release/python-385/"
+  },
+  {
+    "version": "3.8.4",
+    "release_date": "2020-07-13",
+    "url": "https://www.python.org/downloads/release/python-384/"
+  },
+  {
+    "version": "3.8.3",
+    "release_date": "2020-05-13",
+    "url": "https://www.python.org/downloads/release/python-383/"
+  },
+  {
+    "version": "3.8.2",
+    "release_date": "2020-02-24",
+    "url": "https://www.python.org/downloads/release/python-382/"
+  },
+  {
+    "version": "3.8.1",
+    "release_date": "2019-12-18",
+    "url": "https://www.python.org/downloads/release/python-381/"
+  },
+  {
+    "version": "3.8.0",
+    "release_date": "2019-10-14",
+    "url": "https://www.python.org/downloads/release/python-380/"
+  },
+  {
+    "version": "3.7.17",
+    "release_date": "2023-06-06",
+    "url": "https://www.python.org/downloads/release/python-3717/"
+  },
+  {
+    "version": "3.7.16",
+    "release_date": "2022-12-06",
+    "url": "https://www.python.org/downloads/release/python-3716/"
+  },
+  {
+    "version": "3.7.15",
+    "release_date": "2022-10-11",
+    "url": "https://www.python.org/downloads/release/python-3715/"
+  },
+  {
+    "version": "3.7.14",
+    "release_date": "2022-09-06",
+    "url": "https://www.python.org/downloads/release/python-3714/"
+  },
+  {
+    "version": "3.7.13",
+    "release_date": "2022-03-16",
+    "url": "https://www.python.org/downloads/release/python-3713/"
+  },
+  {
+    "version": "3.7.12",
+    "release_date": "2021-09-04",
+    "url": "https://www.python.org/downloads/release/python-3712/"
+  },
+  {
+    "version": "3.7.11",
+    "release_date": "2021-06-28",
+    "url": "https://www.python.org/downloads/release/python-3711/"
+  },
+  {
+    "version": "3.7.10",
+    "release_date": "2021-02-15",
+    "url": "https://www.python.org/downloads/release/python-3710/"
+  },
+  {
+    "version": "3.7.9",
+    "release_date": "2020-08-17",
+    "url": "https://www.python.org/downloads/release/python-379/"
+  },
+  {
+    "version": "3.7.8",
+    "release_date": "2020-06-27",
+    "url": "https://www.python.org/downloads/release/python-378/"
+  },
+  {
+    "version": "3.7.7",
+    "release_date": "2020-03-10",
+    "url": "https://www.python.org/downloads/release/python-377/"
+  },
+  {
+    "version": "3.7.6",
+    "release_date": "2019-12-18",
+    "url": "https://www.python.org/downloads/release/python-376/"
+  },
+  {
+    "version": "3.7.5",
+    "release_date": "2019-10-15",
+    "url": "https://www.python.org/downloads/release/python-375/"
+  },
+  {
+    "version": "3.7.4",
+    "release_date": "2019-07-08",
+    "url": "https://www.python.org/downloads/release/python-374/"
+  },
+  {
+    "version": "3.7.3",
+    "release_date": "2019-03-25",
+    "url": "https://www.python.org/downloads/release/python-373/"
+  },
+  {
+    "version": "3.7.2",
+    "release_date": "2018-12-24",
+    "url": "https://www.python.org/downloads/release/python-372/"
+  },
+  {
+    "version": "3.7.1",
+    "release_date": "2018-10-20",
+    "url": "https://www.python.org/downloads/release/python-371/"
+  },
+  {
+    "version": "3.7.0",
+    "release_date": "2018-06-27",
+    "url": "https://www.python.org/downloads/release/python-370/"
+  },
+  {
+    "version": "3.6.15",
+    "release_date": "2021-09-04",
+    "url": "https://www.python.org/downloads/release/python-3615/"
+  },
+  {
+    "version": "3.6.14",
+    "release_date": "2021-06-28",
+    "url": "https://www.python.org/downloads/release/python-3614/"
+  },
+  {
+    "version": "3.6.13",
+    "release_date": "2021-02-15",
+    "url": "https://www.python.org/downloads/release/python-3613/"
+  },
+  {
+    "version": "3.6.12",
+    "release_date": "2020-08-17",
+    "url": "https://www.python.org/downloads/release/python-3612/"
+  },
+  {
+    "version": "3.6.11",
+    "release_date": "2020-06-27",
+    "url": "https://www.python.org/downloads/release/python-3611/"
+  },
+  {
+    "version": "3.6.10",
+    "release_date": "2019-12-18",
+    "url": "https://www.python.org/downloads/release/python-3610/"
+  },
+  {
+    "version": "3.6.9",
+    "release_date": "2019-07-02",
+    "url": "https://www.python.org/downloads/release/python-369/"
+  },
+  {
+    "version": "3.6.8",
+    "release_date": "2018-12-24",
+    "url": "https://www.python.org/downloads/release/python-368/"
+  },
+  {
+    "version": "3.6.7",
+    "release_date": "2018-10-20",
+    "url": "https://www.python.org/downloads/release/python-367/"
+  },
+  {
+    "version": "3.6.6",
+    "release_date": "2018-06-27",
+    "url": "https://www.python.org/downloads/release/python-366/"
+  },
+  {
+    "version": "3.6.5",
+    "release_date": "2018-03-28",
+    "url": "https://www.python.org/downloads/release/python-365/"
+  },
+  {
+    "version": "3.6.4",
+    "release_date": "2017-12-19",
+    "url": "https://www.python.org/downloads/release/python-364/"
+  },
+  {
+    "version": "3.6.3",
+    "release_date": "2017-10-03",
+    "url": "https://www.python.org/downloads/release/python-363/"
+  },
+  {
+    "version": "3.6.2",
+    "release_date": "2017-07-17",
+    "url": "https://www.python.org/downloads/release/python-362/"
+  },
+  {
+    "version": "3.6.1",
+    "release_date": "2017-03-21",
+    "url": "https://www.python.org/downloads/release/python-361/"
+  },
+  {
+    "version": "3.6.0",
+    "release_date": "2016-12-23",
+    "url": "https://www.python.org/downloads/release/python-360/"
+  },
+  {
+    "version": "3.5.10",
+    "release_date": "2020-09-05",
+    "url": "https://www.python.org/downloads/release/python-3510/"
+  },
+  {
+    "version": "3.5.9",
+    "release_date": "2019-11-02",
+    "url": "https://www.python.org/downloads/release/python-359/"
+  },
+  {
+    "version": "3.5.8",
+    "release_date": "2019-10-29",
+    "url": "https://www.python.org/downloads/release/python-358/"
+  },
+  {
+    "version": "3.5.7",
+    "release_date": "2019-03-18",
+    "url": "https://www.python.org/downloads/release/python-357/"
+  },
+  {
+    "version": "3.5.6",
+    "release_date": "2018-08-02",
+    "url": "https://www.python.org/downloads/release/python-356/"
+  },
+  {
+    "version": "3.5.5",
+    "release_date": "2018-02-05",
+    "url": "https://www.python.org/downloads/release/python-355/"
+  },
+  {
+    "version": "3.5.4",
+    "release_date": "2017-08-08",
+    "url": "https://www.python.org/downloads/release/python-354/"
+  },
+  {
+    "version": "3.5.3",
+    "release_date": "2017-01-17",
+    "url": "https://www.python.org/downloads/release/python-353/"
+  },
+  {
+    "version": "3.5.2",
+    "release_date": "2016-06-27",
+    "url": "https://www.python.org/downloads/release/python-352/"
+  },
+  {
+    "version": "3.5.1",
+    "release_date": "2015-12-07",
+    "url": "https://www.python.org/downloads/release/python-351/"
+  },
+  {
+    "version": "3.5.0",
+    "release_date": "2015-09-13",
+    "url": "https://www.python.org/downloads/release/python-350/"
+  },
+  {
+    "version": "3.4.10",
+    "release_date": "2019-03-18",
+    "url": "https://www.python.org/downloads/release/python-3410/"
+  },
+  {
+    "version": "3.4.9",
+    "release_date": "2018-08-02",
+    "url": "https://www.python.org/downloads/release/python-349/"
+  },
+  {
+    "version": "3.4.8",
+    "release_date": "2018-02-05",
+    "url": "https://www.python.org/downloads/release/python-348/"
+  },
+  {
+    "version": "3.4.7",
+    "release_date": "2017-08-09",
+    "url": "https://www.python.org/downloads/release/python-347/"
+  },
+  {
+    "version": "3.4.6",
+    "release_date": "2017-01-17",
+    "url": "https://www.python.org/downloads/release/python-346/"
+  },
+  {
+    "version": "3.4.5",
+    "release_date": "2016-06-27",
+    "url": "https://www.python.org/downloads/release/python-345/"
+  },
+  {
+    "version": "3.4.4",
+    "release_date": "2015-12-21",
+    "url": "https://www.python.org/downloads/release/python-344/"
+  },
+  {
+    "version": "3.4.3",
+    "release_date": "2015-02-25",
+    "url": "https://www.python.org/downloads/release/python-343/"
+  },
+  {
+    "version": "3.4.2",
+    "release_date": "2014-10-13",
+    "url": "https://www.python.org/downloads/release/python-342/"
+  },
+  {
+    "version": "3.4.1",
+    "release_date": "2014-05-19",
+    "url": "https://www.python.org/downloads/release/python-341/"
+  },
+  {
+    "version": "3.4.0",
+    "release_date": "2014-03-17",
+    "url": "https://www.python.org/downloads/release/python-340/"
+  },
+  {
+    "version": "3.3.7",
+    "release_date": "2017-09-19",
+    "url": "https://www.python.org/downloads/release/python-337/"
+  },
+  {
+    "version": "3.3.6",
+    "release_date": "2014-10-12",
+    "url": "https://www.python.org/downloads/release/python-336/"
+  },
+  {
+    "version": "3.3.5",
+    "release_date": "2014-03-09",
+    "url": "https://www.python.org/downloads/release/python-335/"
+  },
+  {
+    "version": "3.3.4",
+    "release_date": "2014-02-09",
+    "url": "https://www.python.org/downloads/release/python-334/"
+  },
+  {
+    "version": "3.3.3",
+    "release_date": "2013-11-17",
+    "url": "https://www.python.org/downloads/release/python-333/"
+  },
+  {
+    "version": "3.3.2",
+    "release_date": "2013-05-15",
+    "url": "https://www.python.org/downloads/release/python-332/"
+  },
+  {
+    "version": "3.3.1",
+    "release_date": "2013-04-06",
+    "url": "https://www.python.org/downloads/release/python-331/"
+  },
+  {
+    "version": "3.3.0",
+    "release_date": "2012-09-29",
+    "url": "https://www.python.org/downloads/release/python-330/"
+  },
+  {
+    "version": "3.2.6",
+    "release_date": "2014-10-12",
+    "url": "https://www.python.org/downloads/release/python-326/"
+  },
+  {
+    "version": "3.2.5",
+    "release_date": "2013-05-15",
+    "url": "https://www.python.org/downloads/release/python-325/"
+  },
+  {
+    "version": "3.2.4",
+    "release_date": "2013-04-06",
+    "url": "https://www.python.org/downloads/release/python-324/"
+  },
+  {
+    "version": "3.2.3",
+    "release_date": "2012-04-10",
+    "url": "https://www.python.org/downloads/release/python-323/"
+  },
+  {
+    "version": "3.2.2",
+    "release_date": "2011-09-03",
+    "url": "https://www.python.org/downloads/release/python-322/"
+  },
+  {
+    "version": "3.2.1",
+    "release_date": "2011-07-09",
+    "url": "https://www.python.org/downloads/release/python-321/"
+  },
+  {
+    "version": "3.2.0",
+    "release_date": "2011-02-20",
+    "url": "https://www.python.org/downloads/release/python-320/"
+  },
+  {
+    "version": "3.1.5",
+    "release_date": "2012-04-09",
+    "url": "https://www.python.org/downloads/release/python-315/"
+  },
+  {
+    "version": "3.1.4",
+    "release_date": "2011-06-11",
+    "url": "https://www.python.org/downloads/release/python-314/"
+  },
+  {
+    "version": "3.1.3",
+    "release_date": "2010-11-27",
+    "url": "https://www.python.org/downloads/release/python-313/"
+  },
+  {
+    "version": "3.1.2",
+    "release_date": "2010-03-20",
+    "url": "https://www.python.org/downloads/release/python-312/"
+  },
+  {
+    "version": "3.1.1",
+    "release_date": "2009-08-17",
+    "url": "https://www.python.org/downloads/release/python-311/"
+  },
+  {
+    "version": "3.1.0",
+    "release_date": "2009-06-26",
+    "url": "https://www.python.org/downloads/release/python-310/"
+  },
+  {
+    "version": "3.0.1",
+    "release_date": "2009-02-13",
+    "url": "https://www.python.org/downloads/release/python-301/"
+  },
+  {
+    "version": "3.0.0",
+    "release_date": "2008-12-03",
+    "url": "https://www.python.org/downloads/release/python-300/"
+  },
+  {
+    "version": "2.7.18",
+    "release_date": "2020-04-20",
+    "url": "https://www.python.org/downloads/release/python-2718/"
+  },
+  {
+    "version": "2.7.17",
+    "release_date": "2019-10-19",
+    "url": "https://www.python.org/downloads/release/python-2717/"
+  },
+  {
+    "version": "2.7.16",
+    "release_date": "2019-03-04",
+    "url": "https://www.python.org/downloads/release/python-2716/"
+  },
+  {
+    "version": "2.7.15",
+    "release_date": "2018-05-01",
+    "url": "https://www.python.org/downloads/release/python-2715/"
+  },
+  {
+    "version": "2.7.14",
+    "release_date": "2017-09-16",
+    "url": "https://www.python.org/downloads/release/python-2714/"
+  },
+  {
+    "version": "2.7.13",
+    "release_date": "2016-12-17",
+    "url": "https://www.python.org/downloads/release/python-2713/"
+  },
+  {
+    "version": "2.7.12",
+    "release_date": "2016-06-25",
+    "url": "https://www.python.org/downloads/release/python-2712/"
+  },
+  {
+    "version": "2.7.11",
+    "release_date": "2015-12-05",
+    "url": "https://www.python.org/downloads/release/python-2711/"
+  },
+  {
+    "version": "2.7.10",
+    "release_date": "2015-05-23",
+    "url": "https://www.python.org/downloads/release/python-2710/"
+  },
+  {
+    "version": "2.7.9",
+    "release_date": "2014-12-10",
+    "url": "https://www.python.org/downloads/release/python-279/"
+  },
+  {
+    "version": "2.7.8",
+    "release_date": "2014-07-02",
+    "url": "https://www.python.org/downloads/release/python-278/"
+  },
+  {
+    "version": "2.7.7",
+    "release_date": "2014-06-01",
+    "url": "https://www.python.org/downloads/release/python-277/"
+  },
+  {
+    "version": "2.7.6",
+    "release_date": "2013-11-10",
+    "url": "https://www.python.org/downloads/release/python-276/"
+  },
+  {
+    "version": "2.7.5",
+    "release_date": "2013-05-12",
+    "url": "https://www.python.org/downloads/release/python-275/"
+  },
+  {
+    "version": "2.7.4",
+    "release_date": "2013-04-06",
+    "url": "https://www.python.org/downloads/release/python-274/"
+  },
+  {
+    "version": "2.7.3",
+    "release_date": "2012-04-09",
+    "url": "https://www.python.org/downloads/release/python-273/"
+  },
+  {
+    "version": "2.7.2",
+    "release_date": "2011-06-11",
+    "url": "https://www.python.org/downloads/release/python-272/"
+  },
+  {
+    "version": "2.7.1",
+    "release_date": "2010-11-27",
+    "url": "https://www.python.org/downloads/release/python-271/"
+  },
+  {
+    "version": "2.7.0",
+    "release_date": "2010-07-03",
+    "url": "https://www.python.org/downloads/release/python-270/"
+  },
+  {
+    "version": "2.6.9",
+    "release_date": "2013-10-29",
+    "url": "https://www.python.org/downloads/release/python-269/"
+  },
+  {
+    "version": "2.6.8",
+    "release_date": "2012-04-10",
+    "url": "https://www.python.org/downloads/release/python-268/"
+  },
+  {
+    "version": "2.6.7",
+    "release_date": "2011-06-03",
+    "url": "https://www.python.org/downloads/release/python-267/"
+  },
+  {
+    "version": "2.6.6",
+    "release_date": "2010-08-24",
+    "url": "https://www.python.org/downloads/release/python-266/"
+  },
+  {
+    "version": "2.6.5",
+    "release_date": "2010-03-18",
+    "url": "https://www.python.org/downloads/release/python-265/"
+  },
+  {
+    "version": "2.6.4",
+    "release_date": "2009-10-26",
+    "url": "https://www.python.org/downloads/release/python-264/"
+  },
+  {
+    "version": "2.6.3",
+    "release_date": "2009-10-02",
+    "url": "https://www.python.org/downloads/release/python-263/"
+  },
+  {
+    "version": "2.6.2",
+    "release_date": "2009-04-14",
+    "url": "https://www.python.org/downloads/release/python-262/"
+  },
+  {
+    "version": "2.6.1",
+    "release_date": "2008-12-04",
+    "url": "https://www.python.org/downloads/release/python-261/"
+  },
+  {
+    "version": "2.6.0",
+    "release_date": "2008-10-02",
+    "url": "https://www.python.org/downloads/release/python-260/"
+  },
+  {
+    "version": "2.5.6",
+    "release_date": "2011-05-26",
+    "url": "https://www.python.org/downloads/release/python-256/"
+  },
+  {
+    "version": "2.5.5",
+    "release_date": "2010-01-31",
+    "url": "https://www.python.org/downloads/release/python-255/"
+  },
+  {
+    "version": "2.5.4",
+    "release_date": "2008-12-23",
+    "url": "https://www.python.org/downloads/release/python-254/"
+  },
+  {
+    "version": "2.5.3",
+    "release_date": "2008-12-19",
+    "url": "https://www.python.org/downloads/release/python-253/"
+  },
+  {
+    "version": "2.5.2",
+    "release_date": "2008-02-21",
+    "url": "https://www.python.org/downloads/release/python-252/"
+  },
+  {
+    "version": "2.5.1",
+    "release_date": "2007-04-19",
+    "url": "https://www.python.org/downloads/release/python-251/"
+  },
+  {
+    "version": "2.5.0",
+    "release_date": "2006-09-19",
+    "url": "https://www.python.org/downloads/release/python-250/"
+  },
+  {
+    "version": "2.4.6",
+    "release_date": "2008-12-19",
+    "url": "https://www.python.org/downloads/release/python-246/"
+  },
+  {
+    "version": "2.4.5",
+    "release_date": "2008-03-11",
+    "url": "https://www.python.org/downloads/release/python-245/"
+  },
+  {
+    "version": "2.4.4",
+    "release_date": "2006-10-18",
+    "url": "https://www.python.org/downloads/release/python-244/"
+  },
+  {
+    "version": "2.4.3",
+    "release_date": "2006-04-15",
+    "url": "https://www.python.org/downloads/release/python-243/"
+  },
+  {
+    "version": "2.4.2",
+    "release_date": "2005-09-27",
+    "url": "https://www.python.org/downloads/release/python-242/"
+  },
+  {
+    "version": "2.4.1",
+    "release_date": "2005-03-30",
+    "url": "https://www.python.org/downloads/release/python-241/"
+  },
+  {
+    "version": "2.4.0",
+    "release_date": "2004-11-30",
+    "url": "https://www.python.org/downloads/release/python-240/"
+  },
+  {
+    "version": "2.3.7",
+    "release_date": "2008-03-11",
+    "url": "https://www.python.org/downloads/release/python-237/"
+  },
+  {
+    "version": "2.3.6",
+    "release_date": "2006-11-01",
+    "url": "https://www.python.org/downloads/release/python-236/"
+  },
+  {
+    "version": "2.3.5",
+    "release_date": "2005-02-08",
+    "url": "https://www.python.org/downloads/release/python-235/"
+  },
+  {
+    "version": "2.3.4",
+    "release_date": "2004-05-27",
+    "url": "https://www.python.org/downloads/release/python-234/"
+  },
+  {
+    "version": "2.3.3",
+    "release_date": "2003-12-19",
+    "url": "https://www.python.org/downloads/release/python-233/"
+  },
+  {
+    "version": "2.3.2",
+    "release_date": "2003-10-03",
+    "url": "https://www.python.org/downloads/release/python-232/"
+  },
+  {
+    "version": "2.3.1",
+    "release_date": "2003-09-23",
+    "url": "https://www.python.org/downloads/release/python-231/"
+  },
+  {
+    "version": "2.3.0",
+    "release_date": "2003-07-29",
+    "url": "https://www.python.org/downloads/release/python-230/"
+  },
+  {
+    "version": "2.2.3",
+    "release_date": "2003-05-30",
+    "url": "https://www.python.org/downloads/release/python-223/"
+  },
+  {
+    "version": "2.2.2",
+    "release_date": "2002-10-14",
+    "url": "https://www.python.org/downloads/release/python-222/"
+  },
+  {
+    "version": "2.2.1",
+    "release_date": "2002-04-10",
+    "url": "https://www.python.org/downloads/release/python-221/"
+  },
+  {
+    "version": "2.2.0",
+    "release_date": "2001-12-21",
+    "url": "https://www.python.org/downloads/release/python-220/"
+  },
+  {
+    "version": "2.1.3",
+    "release_date": "2002-04-09",
+    "url": "https://www.python.org/downloads/release/python-213/"
+  },
+  {
+    "version": "2.0.1",
+    "release_date": "2001-06-22",
+    "url": "https://www.python.org/downloads/release/python-201/"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "id": "arxiv-dl-id",
+  "target": "arxiv",
+  "mutation": "attribute moved",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/arxiv/20261216-cs-ai.html",
+  "baseline_breaks": "invariant"
+}

@@ -6,12 +6,15 @@ correction can become a new eval case.
 
 - **Runs unattended:** GitHub Actions cron, every 6 hours as written; GitHub actually
   fires it about once a day ([canary.yml](.github/workflows/canary.yml), see LOOP_CARD 1).
-- **Notices failure:** live canaries on Hacker News, GitHub Trending and PyPI, with invariants.
+- **Notices failure:** live canaries on six sites (Hacker News, GitHub Trending, PyPI,
+  python.org releases, RubyGems, arXiv), with invariants.
 - **Checks itself:** pristine re-test + diff guard; the agent's "tests pass" is ignored.
 - **Model only when needed:** a no-model selector fix is tried first; the model runs only
   if that fails (9 of 19 eval cases needed no model call).
 - **Hands off:** a PR if verified, an issue if not. `main` needs a human review.
-- **Has evals:** 19 breakage cases (3 prompt injections) with hidden exact-match oracles.
+- **Has evals:** 50 breakage cases with hidden exact-match oracles: 38 synthetic (10 of
+  them compound, 3 prompt injections) and 12 **real** ones, archived pages from the six
+  sites' own past redesigns. `--repeat` gives 95% intervals and names flaky cases.
 - **Tracks cost:** every run goes to a ledger with tokens, actual cost and the
   equivalent paid cost. Per-run and monthly caps; both are $0 today.
 

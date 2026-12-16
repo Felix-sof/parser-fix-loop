@@ -1,0 +1,375 @@
+[
+  {
+    "rank": 1,
+    "arxiv_id": "2612.25135",
+    "title": "The Case for Machine Cognition",
+    "authors": [
+      "Adrian de Wynter",
+      "Mervat Abassy",
+      "Dominika Agnieszka Długosz",
+      "Xiangjue Dong",
+      "Karolina Drożdż",
+      "Anubhav Jangra",
+      "Jiseon Kim",
+      "Wei Li",
+      "Afra Mashhadi",
+      "Trung V. Phan",
+      "Kunal Samanta",
+      "Sunayana Samavedam",
+      "Tangming Yuan"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 2,
+    "arxiv_id": "2612.25108",
+    "title": "Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking",
+    "authors": [
+      "Yuxin Wu",
+      "Hongteng Xu"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 3,
+    "arxiv_id": "2612.25099",
+    "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
+    "authors": [
+      "Xuan Zhong Feng",
+      "Keying Lyu",
+      "Anas H. Alzahrani"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 4,
+    "arxiv_id": "2612.25088",
+    "title": "Computing, or Even Approximating, Planning Width Is Hard, Really",
+    "authors": [
+      "Andrzej Kaczmarczyk",
+      "Šimon Schierreich"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 5,
+    "arxiv_id": "2612.25069",
+    "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+    "authors": [
+      "Wei Sun",
+      "Tenzin Gyaltsen",
+      "Ruofeng Liu",
+      "Linh Tran"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 6,
+    "arxiv_id": "2612.25066",
+    "title": "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics",
+    "authors": [
+      "Max Rizzuto",
+      "Dinah Rabe",
+      "Khoa Lam",
+      "Benjamin Lange",
+      "Shea Brown"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 7,
+    "arxiv_id": "2612.25063",
+    "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+    "authors": [
+      "Neev Parikh",
+      "Bruce W. Lee",
+      "Thomas Broadley",
+      "Kei Nishimura-Gasparian",
+      "Reilly Haskins",
+      "Thomas Kwa",
+      "Megan Kinniment",
+      "Seraphina Nix",
+      "Hjalmar Wijk",
+      "Lawrence Chan",
+      "Rif A. Saurous",
+      "Elizabeth Barnes"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 8,
+    "arxiv_id": "2612.25026",
+    "title": "Sentience Engineering: How to Stop Worrying About AI Consciousness",
+    "authors": [
+      "Long Phan",
+      "Jaehyuk J. Lim",
+      "Mantas Mazeika",
+      "Wenyu Zhang",
+      "Kaijian Zou",
+      "Zheyuan Liu",
+      "Zhengyang Shan",
+      "Weiliang Zhao",
+      "Yaoteng Tan",
+      "Dan Hendrycks"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 9,
+    "arxiv_id": "2612.24958",
+    "title": "BoRSI: Brain-Oriented Recursive Self-Improvement for Agents",
+    "authors": [
+      "Yanjing Yang",
+      "Lyuye Zhang",
+      "Shi Yan",
+      "Wenbo Guo",
+      "Bohan Liu",
+      "Chenxing Zhong",
+      "Yang Liu",
+      "He Zhang"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 10,
+    "arxiv_id": "2612.24873",
+    "title": "Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science",
+    "authors": [
+      "Chen Jin",
+      "Kexin Xu",
+      "Hossein A. Rahmani",
+      "Mozhgan Saeidi",
+      "Colleen McGregor",
+      "Chloe Hyun-Jung Lee",
+      "David Fawkner-Corbett",
+      "Chaeeun Lee",
+      "Meng Zhou",
+      "Liqun Zhao",
+      "Jamie Albert Park",
+      "Yishu Malhotra",
+      "Amrutha Saseendran",
+      "Emine Yilmaz",
+      "Dino Oglic",
+      "Tom Diethe",
+      "Chris Rands",
+      "Sergio Arredondo",
+      "Greet De Baets",
+      "Daniel Muthas",
+      "Daniel J. B. Marks",
+      "Daniel C. Alexander",
+      "Mihaela van der Schaar",
+      "Agne Antanaviciute",
+      "Ryutaro Tanno",
+      "Philip Teare"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 11,
+    "arxiv_id": "2612.24822",
+    "title": "Hidden Confidence: Certified LLM Judgment via Adaptive Representation Search",
+    "authors": [
+      "Yanji He",
+      "Tao Zhong",
+      "Wei Wang"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 12,
+    "arxiv_id": "2612.24815",
+    "title": "Don't Restart the Loop: Carrying State in Looped Diffusion Language Models",
+    "authors": [
+      "Emmanouil Angelis",
+      "Tobias Höppe",
+      "Vincent Pauline",
+      "Kalyan Varma Nadimpalli",
+      "Stefan Bauer"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 13,
+    "arxiv_id": "2612.24800",
+    "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+    "authors": [
+      "Guangran Cheng",
+      "Youqing Fang",
+      "Xincong Hu",
+      "Lingkai Kong",
+      "Xintian Shen",
+      "Hanyu Sun",
+      "Yanan Sun",
+      "Yinhao Tang",
+      "Yue Wu",
+      "Yicheng Xu",
+      "Lin Yang",
+      "Zhuo Zhang",
+      "Qi Zhang"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 14,
+    "arxiv_id": "2612.24796",
+    "title": "Dissecting Selective Control of Factual Attributes in Vision Language Models",
+    "authors": [
+      "Shaveen Silva",
+      "Ilampoornan Raguparan",
+      "Ovindu Atukorala",
+      "Birunthaban Rajendram",
+      "Sandareka Wickramanayake"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 15,
+    "arxiv_id": "2612.24740",
+    "title": "VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images",
+    "authors": [
+      "Ashkan Mirzaei",
+      "Ximing Lu",
+      "Muhammad Khalifa",
+      "Aviral Kumar",
+      "Karan Sapra",
+      "Atefeh Sohrabizadeh",
+      "Yejin Choi",
+      "Jan Kautz",
+      "David Acuna"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 16,
+    "arxiv_id": "2612.24736",
+    "title": "Leveraging Lifelong Learning for Automated Vehicles with Biological Intelligence: Paradigm and Validation in Motion Forecasting",
+    "authors": [
+      "Zirui Li",
+      "Yunlong Lin",
+      "Haohan Yang",
+      "Xiaocong Zhao",
+      "Lei Yang",
+      "Chen Lv"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 17,
+    "arxiv_id": "2612.24730",
+    "title": "T$^2$-Cache: Selective Procedural Memory Intervention for Search Agents",
+    "authors": [
+      "Yuming Zhuang",
+      "Chuyu Fang",
+      "Yiqi Tong",
+      "Yiming Zhu",
+      "Wei Guo",
+      "Fuzhen Zhuang"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 18,
+    "arxiv_id": "2612.24695",
+    "title": "NL2KS: Generating Kripke Structures from Natural Language",
+    "authors": [
+      "Andrea Capone",
+      "Angelo Ciaramella",
+      "Francesco Noviello",
+      "Vadim Malvone",
+      "Aniello Murano"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 19,
+    "arxiv_id": "2612.24662",
+    "title": "DataAmbigBench: Benchmarking Ambiguity-Aware Reasoning in Data Analytics",
+    "authors": [
+      "Ruyu Li",
+      "Qiuyuan Huang",
+      "Yifan Wang"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 20,
+    "arxiv_id": "2612.24641",
+    "title": "SEA: Stateful Execution Environment for Conversational Big Data Analytics",
+    "authors": [
+      "Rohit Kumar",
+      "Ajay Anil Kumar"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 21,
+    "arxiv_id": "2612.24635",
+    "title": "Testable knowledge from past evaluations guides anomaly detector selection across processes",
+    "authors": [
+      "Ziyang Wang",
+      "Gengyuan Xu",
+      "Haotian Yang",
+      "Chongyang Pan",
+      "Tianchi Yuan",
+      "Chunhui Zhao"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 22,
+    "arxiv_id": "2612.24627",
+    "title": "SCILINEAGE, a Structural Framework for Survey Timing Audit, White Space Prediction, and Living Domain Genealogies",
+    "authors": [
+      "Haoyang Su"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 23,
+    "arxiv_id": "2612.24625",
+    "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+    "authors": [
+      "Enhao Huang",
+      "Kaichun Hu",
+      "Yiming Li",
+      "Mengze Hong",
+      "Di Jiang",
+      "Wangze Ni",
+      "Zhan Qin",
+      "Kui Ren"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 24,
+    "arxiv_id": "2612.24607",
+    "title": "Done or Gone Wrong, at a Glance: An Online Judge for Closed-Loop Embodied Agents",
+    "authors": [
+      "Xudong Li",
+      "Wenqi Guo",
+      "Yingxiang Xu",
+      "Xueyuan Wei",
+      "Kaiwen Song",
+      "Xijie Yang",
+      "Junting Dong",
+      "Haoyu Guo",
+      "Chunhua Shen",
+      "Mulin Yu",
+      "Tao Lu"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 25,
+    "arxiv_id": "2612.24603",
+    "title": "EvoDRL: Evolve, Distill, and Reinforce -- From Self-Evolving LLM Portfolios to Compact Students under Sparse Feedback",
+    "authors": [
+      "Junyi Bian",
+      "Chenghao Yang",
+      "Haipang Wu",
+      "Qiang Wang",
+      "Jitao Sang"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  }
+]

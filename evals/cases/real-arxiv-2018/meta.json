@@ -1,0 +1,9 @@
+{
+  "id": "real-arxiv-2018",
+  "target": "arxiv",
+  "mutation": "2018 layout: two day lists, <dl> without id, ids in span.list-identifier",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20180603012318id_/https://arxiv.org/list/cs.AI/recent",
+  "baseline_breaks": "invariant"
+}

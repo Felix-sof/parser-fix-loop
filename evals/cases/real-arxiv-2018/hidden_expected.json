@@ -1,0 +1,292 @@
+[
+  {
+    "rank": 1,
+    "arxiv_id": "1805.12565",
+    "title": "Approximate Knowledge Compilation by Online Collapsed Importance Sampling",
+    "authors": [
+      "Tal Friedman",
+      "Guy Van den Broeck"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 2,
+    "arxiv_id": "1805.12495",
+    "title": "Structural Isomprphism in Mathematical Expressions: A Simple Coding Scheme",
+    "authors": [
+      "Reza Shahbazi"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 3,
+    "arxiv_id": "1805.12402",
+    "title": "Breaking-down the Ontology Alignment Task with a Lexical Index and Neural Embeddings",
+    "authors": [
+      "Ernesto Jimenez-Ruiz",
+      "Asan Agibetov",
+      "Matthias Samwald",
+      "Valerie Cross"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 4,
+    "arxiv_id": "1805.12183",
+    "title": "Context Exploitation using Hierarchical Bayesian Models",
+    "authors": [
+      "Christopher A. George",
+      "Pranab Banerjee",
+      "Kendra E. Moore"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 5,
+    "arxiv_id": "1805.12559",
+    "title": "The Complexity of Splitting Necklaces and Bisecting Ham Sandwiches",
+    "authors": [
+      "Aris Filos-Ratsikas",
+      "Paul W. Goldberg"
+    ],
+    "primary_subject": "Computational Complexity (cs.CC)"
+  },
+  {
+    "rank": 6,
+    "arxiv_id": "1805.12514",
+    "title": "Scaling provable adversarial defenses",
+    "authors": [
+      "Eric Wong",
+      "Frank Schmidt",
+      "Jan Hendrik Metzen",
+      "J. Zico Kolter"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 7,
+    "arxiv_id": "1805.12487",
+    "title": "Sequential Attacks on Agents for Long-Term Adversarial Goals",
+    "authors": [
+      "Edgar Tretschk",
+      "Seong Joon Oh",
+      "Mario Fritz"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 8,
+    "arxiv_id": "1805.12475",
+    "title": "Data-driven Design: A Case for Maximalist Game Design",
+    "authors": [
+      "Gabriella A. B. Barros",
+      "Michael Cerny Green",
+      "Antonios Liapis",
+      "Julian Togelius"
+    ],
+    "primary_subject": "Human-Computer Interaction (cs.HC)"
+  },
+  {
+    "rank": 9,
+    "arxiv_id": "1805.12393",
+    "title": "KG^2: Learning to Reason Science Exam Questions with Contextual Knowledge Graph Embeddings",
+    "authors": [
+      "Yuyu Zhang",
+      "Hanjun Dai",
+      "Kamil Toraman",
+      "Le Song"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 10,
+    "arxiv_id": "1805.12387",
+    "title": "Agents and Devices: A Relative Definition of Agency",
+    "authors": [
+      "Laurent Orseau",
+      "Simon McGregor McGill",
+      "Shane Legg"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 11,
+    "arxiv_id": "1805.12352",
+    "title": "DialogWAE: Multimodal Response Generation with Conditional Wasserstein Auto-Encoder",
+    "authors": [
+      "Xiaodong Gu",
+      "Kyunghyun Cho",
+      "Jungwoo Ha",
+      "Sunghun Kim"
+    ],
+    "primary_subject": "Computation and Language (cs.CL)"
+  },
+  {
+    "rank": 12,
+    "arxiv_id": "1805.12346",
+    "title": "Crowdsourcing for Reminiscence Chatbot Design",
+    "authors": [
+      "Svetlana Nikitina",
+      "Florian Daniel",
+      "Marcos Baez",
+      "Fabio Casati"
+    ],
+    "primary_subject": "Human-Computer Interaction (cs.HC)"
+  },
+  {
+    "rank": 13,
+    "arxiv_id": "1805.12316",
+    "title": "Greedy Attack and Gumbel Attack: Generating Adversarial Examples for Discrete Data",
+    "authors": [
+      "Puyudi Yang",
+      "Jianbo Chen",
+      "Cho-Jui Hsieh",
+      "Jane-Ling Wang",
+      "Michael I. Jordan"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 14,
+    "arxiv_id": "1805.12279",
+    "title": "Bayesian Pose Graph Optimization via Bingham Distributions and Tempered Geodesic MCMC",
+    "authors": [
+      "Tolga Birdal",
+      "Umut Şimşekli",
+      "M. Onur Eken",
+      "Slobodan Ilic"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 15,
+    "arxiv_id": "1706.02257",
+    "title": "Driver Action Prediction Using Deep (Bidirectional) Recurrent Neural Network",
+    "authors": [
+      "Oluwatobi Olabiyi",
+      "Eric Martinson",
+      "Vijay Chintalapudi",
+      "Rui Guo"
+    ],
+    "primary_subject": "Machine Learning (stat.ML)"
+  },
+  {
+    "rank": 16,
+    "arxiv_id": "1805.12090",
+    "title": "Model-Driven Artificial Intelligence for Online Network Optimization",
+    "authors": [
+      "Luigi Vigneri",
+      "Nikolaos Liakopoulos",
+      "Georgios S. Paschos",
+      "Spyridon Vassilaras",
+      "Apostolos Destounis",
+      "Thrasyvoulos Spyropoulos",
+      "Merouane Debbah"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 17,
+    "arxiv_id": "1805.12069",
+    "title": "Omega: An Architecture for AI Unification",
+    "authors": [
+      "Eray Özkural"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 18,
+    "arxiv_id": "1805.11984",
+    "title": "Automatic generation of object shapes with desired functionalities",
+    "authors": [
+      "Mihai Andries",
+      "Atabak Dehban",
+      "José Santos-Victor"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 19,
+    "arxiv_id": "1805.11820",
+    "title": "Generic CP-Supported CMSA for Binary Integer Linear Programs",
+    "authors": [
+      "Christian Blum",
+      "Haroldo Gambini Santos"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 20,
+    "arxiv_id": "1805.11799",
+    "title": "Automated proof synthesis for propositional logic with deep neural networks",
+    "authors": [
+      "Taro Sekiyama",
+      "Kohei Suenaga"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 21,
+    "arxiv_id": "1805.11768",
+    "title": "\"Press Space to Fire\": Automatic Video Game Tutorial Generation",
+    "authors": [
+      "Michael Cerny Green",
+      "Ahmed Khalifa",
+      "Gabriella A. B. Barros",
+      "Julian Togelius"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 22,
+    "arxiv_id": "1805.11648",
+    "title": "Teaching Meaningful Explanations",
+    "authors": [
+      "Noel C. F. Codella",
+      "Michael Hind",
+      "Karthikeyan Natesan Ramamurthy",
+      "Murray Campbell",
+      "Amit Dhurandhar",
+      "Kush R. Varshney",
+      "Dennis Wei",
+      "Aleksandra Mojsilovic"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 23,
+    "arxiv_id": "1805.12115",
+    "title": "Amnestic Forgery: an Ontology of Conceptual Metaphors",
+    "authors": [
+      "Aldo Gangemi",
+      "Mehwish Alam",
+      "Valentina Presutti"
+    ],
+    "primary_subject": "Computation and Language (cs.CL)"
+  },
+  {
+    "rank": 24,
+    "arxiv_id": "1805.12114",
+    "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+    "authors": [
+      "Kurtland Chua",
+      "Roberto Calandra",
+      "Rowan McAllister",
+      "Sergey Levine"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 25,
+    "arxiv_id": "1805.12085",
+    "title": "MPDCompress - Matrix Permutation Decomposition Algorithm for Deep Neural Network Compression",
+    "authors": [
+      "Lazar Supic",
+      "Rawan Naous",
+      "Ranko Sredojevic",
+      "Aleksandra Faust",
+      "Vladimir Stojanovic"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  }
+]

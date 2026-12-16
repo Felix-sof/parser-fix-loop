@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
       force_break_target:
-        description: "Demo: break these targets' pages on purpose (comma-separated: hn,gh_trending,pypi)"
+        description: "Demo: break these targets' pages on purpose (comma-separated: hn,gh_trending,pypi,python_releases,rubygems,arxiv)"
         type: string
         default: ""
       variant:

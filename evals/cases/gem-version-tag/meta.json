@@ -1,0 +1,9 @@
+{
+  "id": "gem-version-tag",
+  "target": "rubygems",
+  "mutation": "tag changed",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/rubygems/20261216-rails.html",
+  "baseline_breaks": "crash"
+}

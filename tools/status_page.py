@@ -19,7 +19,7 @@ from pathlib import Path
 REPO_URL = "https://github.com/Felix-sof/parser-fix-loop"
 STRIP_RUNS = 40
 TABLE_RUNS = 15
-TARGETS = ("hn", "gh_trending", "pypi")
+TARGETS = ("hn", "gh_trending", "pypi", "python_releases", "rubygems", "arxiv")
 # Status -> (css class, icon, label). Color never carries the meaning alone.
 STATUS = {
     "healthy": ("good", "✓", "healthy"),

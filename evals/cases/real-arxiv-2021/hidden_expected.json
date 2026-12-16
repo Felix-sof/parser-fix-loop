@@ -1,0 +1,302 @@
+[
+  {
+    "rank": 1,
+    "arxiv_id": "2106.02003",
+    "title": "Individual vs. Joint Perception: a Pragmatic Model of Pointing as Communicative Smithian Helping",
+    "authors": [
+      "Kaiwen Jiang",
+      "Stephanie Stacy",
+      "Chuyu Wei",
+      "Adelpha Chan",
+      "Federico Rossano",
+      "Yixin Zhu",
+      "Tao Gao"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 2,
+    "arxiv_id": "2106.01977",
+    "title": "Safe RAN control: A Symbolic Reinforcement Learning Approach",
+    "authors": [
+      "Alexandros Nikou",
+      "Anusha Mujumdar",
+      "Marin Orlic",
+      "Aneta Vulgarakis Feljan"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 3,
+    "arxiv_id": "2106.01871",
+    "title": "Short-term Maintenance Planning of Autonomous Trucks for Minimizing Economic Risk",
+    "authors": [
+      "Xin Tao",
+      "Jonas Mårtensson",
+      "Håkan Warnquist",
+      "Anna Pernestål"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 4,
+    "arxiv_id": "2106.01826",
+    "title": "Towards a Mathematical Theory of Abstraction",
+    "authors": [
+      "Beren Millidge"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 5,
+    "arxiv_id": "2106.01786",
+    "title": "What Happened Next? Using Deep Learning to Value Defensive Actions in Football Event-Data",
+    "authors": [
+      "Charbel Merhej",
+      "Ryan Beal",
+      "Sarvapali Ramchurn",
+      "Tim Matthews"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 6,
+    "arxiv_id": "2106.01750",
+    "title": "Modeling Influencer Marketing Campaigns In Social Networks",
+    "authors": [
+      "Ronak Doshi",
+      "Ajay Ramesh Ranganathan",
+      "Shrisha Rao"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 7,
+    "arxiv_id": "2106.01686",
+    "title": "AliCG: Fine-grained and Evolvable Conceptual Graph Construction for Semantic Search at Alibaba",
+    "authors": [
+      "Ningyu Zhang",
+      "Qianghuai Jia",
+      "Shumin Deng",
+      "Xiang Chen",
+      "Hongbin Ye",
+      "Hui Chen",
+      "Huaixiao Tou",
+      "Gang Huang",
+      "Zhao Wang",
+      "Nengwei Hua",
+      "Huajun Chen"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 8,
+    "arxiv_id": "2106.01639",
+    "title": "Deceptive Level Generation for Angry Birds",
+    "authors": [
+      "Chathura Gamage",
+      "Matthew Stephenson",
+      "Vimukthini Pinto",
+      "Jochen Renz"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 9,
+    "arxiv_id": "2106.01592",
+    "title": "Data-Driven Design-by-Analogy: State of the Art and Future Directions",
+    "authors": [
+      "Shuo Jiang",
+      "Jie Hu",
+      "Kristin L. Wood",
+      "Jianxi Luo"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 10,
+    "arxiv_id": "2106.01503",
+    "title": "Towards an Explanation Space to Align Humans and Explainable-AI Teamwork",
+    "authors": [
+      "Garrick Cabour",
+      "Andrés Morales",
+      "Élise Ledoux",
+      "Samuel Bassetto"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 11,
+    "arxiv_id": "2106.01416",
+    "title": "Ebola Optimization Search Algorithm (EOSA): A new metaheuristic algorithm based on the propagation model of Ebola virus disease",
+    "authors": [
+      "Olaide N. Oyelade",
+      "Absalom E. Ezugwu"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 12,
+    "arxiv_id": "2106.01410",
+    "title": "Uncertainty Quantification 360: A Holistic Toolkit for Quantifying and Communicating the Uncertainty of AI",
+    "authors": [
+      "Soumya Ghosh",
+      "Q. Vera Liao",
+      "Karthikeyan Natesan Ramamurthy",
+      "Jiri Navratil",
+      "Prasanna Sattigeri",
+      "Kush R. Varshney",
+      "Yunfeng Zhang"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 13,
+    "arxiv_id": "2106.02040",
+    "title": "Towards Learning to Play Piano with Dexterous Hands and Touch",
+    "authors": [
+      "Huazhe Xu",
+      "Yuping Luo",
+      "Shaoxiong Wang",
+      "Trevor Darrell",
+      "Roberto Calandra"
+    ],
+    "primary_subject": "Robotics (cs.RO)"
+  },
+  {
+    "rank": 14,
+    "arxiv_id": "2106.02039",
+    "title": "Reinforcement Learning as One Big Sequence Modeling Problem",
+    "authors": [
+      "Michael Janner",
+      "Qiyang Li",
+      "Sergey Levine"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 15,
+    "arxiv_id": "2106.02036",
+    "title": "Anticipative Video Transformer",
+    "authors": [
+      "Rohit Girdhar",
+      "Kristen Grauman"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 16,
+    "arxiv_id": "2106.02034",
+    "title": "DynamicViT: Efficient Vision Transformers with Dynamic Token Sparsification",
+    "authors": [
+      "Yongming Rao",
+      "Wenliang Zhao",
+      "Benlin Liu",
+      "Jiwen Lu",
+      "Jie Zhou",
+      "Cho-Jui Hsieh"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 17,
+    "arxiv_id": "2106.02012",
+    "title": "Attack Prediction using Hidden Markov Model",
+    "authors": [
+      "Shuvalaxmi Dass",
+      "Prerit Datta",
+      "Akbar Siami Namin"
+    ],
+    "primary_subject": "Cryptography and Security (cs.CR)"
+  },
+  {
+    "rank": 18,
+    "arxiv_id": "2106.01998",
+    "title": "Toward Explainable Users: Using NLP to Enable AI to Understand Users' Perceptions of Cyber Attacks",
+    "authors": [
+      "Faranak Abri",
+      "Luis Felipe Gutierrez",
+      "Chaitra T. Kulkarni",
+      "Akbar Siami Namin",
+      "Keith S. Jones"
+    ],
+    "primary_subject": "Human-Computer Interaction (cs.HC)"
+  },
+  {
+    "rank": 19,
+    "arxiv_id": "2106.01978",
+    "title": "DialogueCRN: Contextual Reasoning Networks for Emotion Recognition in Conversations",
+    "authors": [
+      "Dou Hu",
+      "Lingwei Wei",
+      "Xiaoyong Huai"
+    ],
+    "primary_subject": "Computation and Language (cs.CL)"
+  },
+  {
+    "rank": 20,
+    "arxiv_id": "2106.01960",
+    "title": "LyricJam: A system for generating lyrics for live instrumental music",
+    "authors": [
+      "Olga Vechtomova",
+      "Gaurav Sahu",
+      "Dhruv Kumar"
+    ],
+    "primary_subject": "Sound (cs.SD)"
+  },
+  {
+    "rank": 21,
+    "arxiv_id": "2106.01950",
+    "title": "The Case for Translation-Invariant Self-Attention in Transformer-Based Language Models",
+    "authors": [
+      "Ulme Wennberg",
+      "Gustav Eje Henter"
+    ],
+    "primary_subject": "Computation and Language (cs.CL)"
+  },
+  {
+    "rank": 22,
+    "arxiv_id": "2106.01947",
+    "title": "The Smoothed Satisfaction of Voting Axioms",
+    "authors": [
+      "Lirong Xia"
+    ],
+    "primary_subject": "Theoretical Economics (econ.TH)"
+  },
+  {
+    "rank": 23,
+    "arxiv_id": "2106.01920",
+    "title": "Convolutional Neural Network(CNN/ConvNet) in Stock Price Movement Prediction",
+    "authors": [
+      "Kunal Bhardwaj"
+    ],
+    "primary_subject": "Neural and Evolutionary Computing (cs.NE)"
+  },
+  {
+    "rank": 24,
+    "arxiv_id": "2106.01883",
+    "title": "Learning High-Precision Bounding Box for Rotated Object Detection via Kullback-Leibler Divergence",
+    "authors": [
+      "Xue Yang",
+      "Xiaojiang Yang",
+      "Jirui Yang",
+      "Qi Ming",
+      "Wentao Wang",
+      "Qi Tian",
+      "Junchi Yan"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 25,
+    "arxiv_id": "2106.01865",
+    "title": "Heart Sound Classification Considering Additive Noise and Convolutional Distortion",
+    "authors": [
+      "Farhat Binte Azam",
+      "Md. Istiaq Ansari",
+      "Ian Mclane",
+      "Taufiq Hasan"
+    ],
+    "primary_subject": "Sound (cs.SD)"
+  }
+]

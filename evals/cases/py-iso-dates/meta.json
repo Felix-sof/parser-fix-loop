@@ -1,0 +1,9 @@
+{
+  "id": "py-iso-dates",
+  "target": "python_releases",
+  "mutation": "text format",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/python_releases/20261216-downloads.html",
+  "baseline_breaks": "crash"
+}

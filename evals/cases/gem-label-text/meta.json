@@ -1,0 +1,9 @@
+{
+  "id": "gem-label-text",
+  "target": "rubygems",
+  "mutation": "text format",
+  "difficulty": "medium",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/rubygems/20261216-rails.html",
+  "baseline_breaks": "crash"
+}

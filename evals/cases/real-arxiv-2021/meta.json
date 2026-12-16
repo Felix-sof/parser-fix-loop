@@ -1,0 +1,9 @@
+{
+  "id": "real-arxiv-2021",
+  "target": "arxiv",
+  "mutation": "2021 layout: <dl> without id, ids in span.list-identifier, 'Authors:' label",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20210606231621id_/https://arxiv.org/list/cs.AI/recent",
+  "baseline_breaks": "invariant"
+}

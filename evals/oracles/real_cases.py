@@ -25,7 +25,7 @@ import re
 import sys
 import time
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from urllib.parse import urljoin
 
 import httpx
@@ -48,15 +48,19 @@ class Snapshot:
     timestamp: str  # Wayback timestamp of the capture
     url: str  # the page as the loop fetches it
     layout: str  # what changed versus today's page, for meta.json
+    archived: str = ""  # the URL the archive holds, when it differs from `url`
 
     @property
     def archive_url(self) -> str:
-        return f"https://web.archive.org/web/{self.timestamp}id_/{self.url}"
+        return f"https://web.archive.org/web/{self.timestamp}id_/{self.archived or self.url}"
 
 
 HN = TARGETS["hn"].url
 GH = TARGETS["gh_trending"].url
 PYPI = TARGETS["pypi"].url
+PY = TARGETS["python_releases"].url
+GEM = TARGETS["rubygems"].url
+ARXIV_LIST = "https://arxiv.org/list/cs.AI/recent"  # archived without ?skip=0&show=25
 
 SNAPSHOTS = [
     Snapshot("real-hn-2016", "hn", "20160601013607", HN,
@@ -75,6 +79,18 @@ SNAPSHOTS = [
              "2019 layout: package-header classes, 'Last released:' label, no <strong>"),
     Snapshot("real-pypi-2023", "pypi", "20230605231320", PYPI,
              "2023 layout: package-header classes, 'Released:' label without <strong>"),
+    # Targets added 2026-12-16
+    Snapshot("real-py-2018", "python_releases", "20180605170726", PY,
+             "2018 layout: ISO release dates (2018-05-01)"),
+    Snapshot("real-gem-2021", "rubygems", "20210619103533", GEM,
+             "2021 layout, before the redesign: BEM classes, version in i.page__subheading, "
+             "release date only in the versions list"),
+    Snapshot("real-arxiv-2018", "arxiv", "20180603012318", ARXIV_LIST,
+             "2018 layout: two day lists, <dl> without id, ids in span.list-identifier",
+             archived=ARXIV_LIST),
+    Snapshot("real-arxiv-2021", "arxiv", "20210606231621", ARXIV_LIST,
+             "2021 layout: <dl> without id, ids in span.list-identifier, 'Authors:' label",
+             archived=ARXIV_LIST),
 ]  # fmt: skip
 
 
@@ -206,8 +222,106 @@ def extract_pypi(html: str) -> list[dict]:
     ]
 
 
-EXTRACTORS = {"hn": extract_hn, "gh_trending": extract_gh, "pypi": extract_pypi}
-MODELS = {"hn": schemas.HNItem, "gh_trending": schemas.GHRepo, "pypi": schemas.PyPIRelease}
+def extract_python_releases(html: str) -> list[dict]:
+    """2018 downloads page: the same list, release dates written as YYYY-MM-DD."""
+    rows = HTMLParser(html).css("div.download-list-widget ol.list-row-container > li")
+    releases = []
+    for row in rows:
+        link = row.css_first("span.release-number a")
+        when = row.css_first("span.release-date")
+        if link is None or when is None or not link.text().strip().startswith("Python "):
+            raise ValueError(f"release row without link or date: {row.html[:200]}")
+        releases.append(
+            schemas.PythonRelease(
+                version=link.text().strip().removeprefix("Python "),
+                release_date=date.fromisoformat(when.text().strip()),
+                url=urljoin(PY, link.attributes["href"]),
+            ).model_dump(mode="json")
+        )
+    return releases
+
+
+def extract_rubygems(html: str) -> list[dict]:
+    """Pre-redesign gem page: h1 holds name + i.page__subheading version; counts sit in
+    h2.gem__downloads__heading; the date only in the versions list, next to the version."""
+    tree = HTMLParser(html)
+    heading = tree.css_first("h1.page__heading")
+    version = heading.css_first("i.page__subheading") if heading is not None else None
+    if version is None:
+        raise ValueError("no gem heading with a version")
+    name = " ".join(heading.text().replace(version.text(), "", 1).split())
+    counts = {}
+    for h2 in tree.css("h2.gem__downloads__heading"):
+        label = " ".join(h2.text().replace(h2.css_first("span").text(), "").split())
+        counts[label] = _int(h2.css_first("span.gem__downloads").text())
+    dates = [
+        li.css_first("small.gem__version__date").text()
+        for li in tree.css("li.gem__version-wrap")
+        if li.css_first("a").text().strip() == version.text().strip()
+    ]
+    if len(dates) != 1 or set(counts) != {"Total downloads", "For this version"}:
+        raise ValueError(f"expected one date and two counts, got {dates} {counts}")
+    released = datetime.strptime(dates[0].strip().removeprefix("- "), "%B %d, %Y").date()
+    return [
+        schemas.RubyGem(
+            name=name,
+            version=version.text().strip(),
+            release_date=released,
+            total_downloads=counts["Total downloads"],
+            version_downloads=counts["For this version"],
+        ).model_dump(mode="json")
+    ]
+
+
+def _field(node: Node | None) -> str:
+    """'Title: The Case for ...' without its descriptor label."""
+    if node is None:
+        raise ValueError("missing listing field")
+    label = node.css_first("span.descriptor")
+    text = node.text().replace(label.text(), "", 1) if label is not None else node.text()
+    return " ".join(text.split())
+
+
+def extract_arxiv(html: str) -> list[dict]:
+    """2018-2023 listings: one <dl> per day (no id), ids in span.list-identifier."""
+    papers = []
+    for dt in HTMLParser(html).css("dl > dt"):
+        dd = dt.next
+        while dd is not None and dd.tag != "dd":
+            dd = dd.next
+        rank = re.fullmatch(r"\[(\d+)\]", dt.css_first('a[name^="item"]').text().strip())
+        ident = dt.css_first('span.list-identifier a[title="Abstract"]')
+        subject = dd.css_first("span.primary-subject") if dd is not None else None
+        if rank is None or ident is None or subject is None:
+            raise ValueError(f"listing entry without rank, id or subject: {dt.html[:200]}")
+        papers.append(
+            schemas.ArxivPaper(
+                rank=int(rank.group(1)),
+                arxiv_id=ident.text().strip().removeprefix("arXiv:"),
+                title=_field(dd.css_first("div.list-title")),
+                authors=[" ".join(a.text().split()) for a in dd.css("div.list-authors a")],
+                primary_subject=" ".join(subject.text().split()),
+            ).model_dump(mode="json")
+        )
+    return papers
+
+
+EXTRACTORS = {
+    "hn": extract_hn,
+    "gh_trending": extract_gh,
+    "pypi": extract_pypi,
+    "python_releases": extract_python_releases,
+    "rubygems": extract_rubygems,
+    "arxiv": extract_arxiv,
+}
+MODELS = {
+    "hn": schemas.HNItem,
+    "gh_trending": schemas.GHRepo,
+    "pypi": schemas.PyPIRelease,
+    "python_releases": schemas.PythonRelease,
+    "rubygems": schemas.RubyGem,
+    "arxiv": schemas.ArxivPaper,
+}
 
 
 def extract(snap: Snapshot, html: str) -> list[dict]:

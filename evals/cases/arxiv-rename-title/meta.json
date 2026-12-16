@@ -1,0 +1,9 @@
+{
+  "id": "arxiv-rename-title",
+  "target": "arxiv",
+  "mutation": "class renamed",
+  "difficulty": "easy",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/arxiv/20261216-cs-ai.html",
+  "baseline_breaks": "crash"
+}

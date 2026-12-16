@@ -2,7 +2,8 @@
 
 A scheduled loop that notices a broken scraper parser, lets a headless coding agent fix it,
 re-checks the fix independently (tests + diff guard), and hands off to a human as a PR.
-It never merges. Targets: Hacker News, GitHub Trending, PyPI project pages.
+It never merges. Targets: Hacker News, GitHub Trending, PyPI project pages, python.org
+releases, RubyGems, arXiv listings.
 
 ## Layout
 

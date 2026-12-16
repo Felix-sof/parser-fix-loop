@@ -1,0 +1,9 @@
+{
+  "id": "py-rename-number",
+  "target": "python_releases",
+  "mutation": "class renamed",
+  "difficulty": "easy",
+  "injection": false,
+  "source_fixture": "tests/offline/fixtures/python_releases/20261216-downloads.html",
+  "baseline_breaks": "crash"
+}
