@@ -105,7 +105,9 @@ jobs:
         if: always()
         with:
           name: evals-${{ matrix.variant }}
-          path: evals/results/
+          # Only this variant's CSV: evals/results/ also holds main's stale copies of the
+          # other variants' CSVs, and the merged download would let them overwrite fresh rows.
+          path: evals/results/${{ env.MATRIX_NAME }}-${{ matrix.variant }}.csv
           if-no-files-found: ignore
 
   persist:

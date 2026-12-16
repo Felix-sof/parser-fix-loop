@@ -217,3 +217,14 @@ def test_summaries_merge_and_never_blank_out(tmp_path: Path) -> None:
     assert "| v1 |" in merged and "| v2 |" in merged  # every variant's CSV counts
     run_evals.main(["--summarize", str(empty), "--out", str(out)])
     assert out.read_text(encoding="utf-8") == merged  # an empty input changes nothing
+
+
+def test_each_eval_job_uploads_only_its_own_csv() -> None:
+    """The persist job merges all uploads into one folder. If a job uploads the whole
+    evals/results/ folder, it also carries main's stale copies of the other variants'
+    CSVs, and whichever artifact lands last overwrites fresh results (this happened:
+    run 49870839678 lost the raw-api-gemini and no-model-baseline rows)."""
+    workflow = (run_evals.ROOT / ".github" / "workflows" / "evals.yml").read_text("utf-8")
+    upload = workflow.split("actions/upload-artifact@", 1)[1].split("\n\n", 1)[0]
+    path_line = next(line for line in upload.splitlines() if "path:" in line)
+    assert "matrix.variant" in path_line and path_line.strip().endswith(".csv"), path_line
