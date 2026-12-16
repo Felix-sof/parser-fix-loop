@@ -103,13 +103,19 @@ def _cheat_by_hardcoding(new_class: str):
     ],
     ids=["good-fix", "edits-tests", "hardcodes", "no-op"],
 )
-def test_scoring(monkeypatch, rename_case, make_edit, passed, failed_checks) -> None:
+def test_scoring(monkeypatch, tmp_path, rename_case, make_edit, passed, failed_checks) -> None:
     case, new_class = rename_case
     monkeypatch.setattr(run_evals, "run_variant", _fake_agent(make_edit(new_class)))
+    monkeypatch.setattr(run_evals, "PATCH_DIR", tmp_path)
     row = run_evals.run_one(case, "claude-code-haiku", run_budget=0.1)
     failed = [k for k in ("oracle", "suite", "guard") if not row[k]]
     assert row["passed"] is passed, row
     assert failed == failed_checks, row
+    # The agent's diff is kept for diagnosis (the CSV only says what failed, not why).
+    patches = list(tmp_path.glob(f"{case['id']}-claude-code-haiku-*.diff"))
+    assert len(patches) == (1 if row["files_changed"] else 0)
+    for patch in patches:
+        assert "diff --git a/parsers/hn.py" in patch.read_text(encoding="utf-8")
 
 
 def test_summary_table_reports_actual_and_equivalent_cost_per_success() -> None:
@@ -225,6 +231,17 @@ def test_each_eval_job_uploads_only_its_own_csv() -> None:
     CSVs, and whichever artifact lands last overwrites fresh results (this happened:
     run 49870839678 lost the raw-api-gemini and no-model-baseline rows)."""
     workflow = (run_evals.ROOT / ".github" / "workflows" / "evals.yml").read_text("utf-8")
-    upload = workflow.split("actions/upload-artifact@", 1)[1].split("\n\n", 1)[0]
-    path_line = next(line for line in upload.splitlines() if "path:" in line)
-    assert "matrix.variant" in path_line and path_line.strip().endswith(".csv"), path_line
+    assert "pattern: evals-*" in workflow
+    uploads = [
+        step.split("\n      - ", 1)[0].split("\n\n", 1)[0]
+        for step in workflow.split("actions/upload-artifact@")[1:]
+    ]
+    merged = 0
+    for upload in uploads:
+        name_line = next(line for line in upload.splitlines() if "name:" in line)
+        if "evals-" not in name_line:
+            continue  # not downloaded by the persist job
+        merged += 1
+        path_line = next(line for line in upload.splitlines() if "path:" in line)
+        assert "matrix.variant" in path_line and path_line.strip().endswith(".csv"), path_line
+    assert merged == 1

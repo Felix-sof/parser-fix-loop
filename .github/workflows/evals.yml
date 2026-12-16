@@ -100,6 +100,7 @@ jobs:
           --max-usd "${{ needs.plan.outputs.per_variant_usd }}"
           --run-budget-usd "${{ inputs.run_budget_usd || '0' }}"
           --repeat "${{ inputs.repeat || '1' }}"
+          --patch-dir "$RUNNER_TEMP/patches"
           --csv "$CSV" --resume
       - uses: actions/upload-artifact@v7
         if: always()
@@ -109,6 +110,15 @@ jobs:
           # other variants' CSVs, and the merged download would let them overwrite fresh rows.
           path: evals/results/${{ env.MATRIX_NAME }}-${{ matrix.variant }}.csv
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          # Each run's diff, for diagnosing failures (e.g. a fix that passes the tests but
+          # returns wrong data). Not named evals-*: the persist job must not pick it up.
+          name: patches-${{ matrix.variant }}
+          path: ${{ runner.temp }}/patches
+          if-no-files-found: ignore
+          retention-days: 30
 
   persist:
     needs: run

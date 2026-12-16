@@ -60,10 +60,16 @@ try:
 except Exception as exc:
     print(json.dumps({"match": False, "why": f"{type(exc).__name__}: {exc}"[:300]}))
 else:
+    pairs = list(zip(actual, expected))
+    fields = sorted({k for a, e in pairs for k in a.keys() | e.keys() if a.get(k) != e.get(k)})
     print(json.dumps({"match": actual == expected, "why": "" if actual == expected else
-        f"{sum(a != e for a, e in zip(actual, expected))} items differ, "
-        f"{len(actual)} vs {len(expected)} items"}))
+        f"{sum(a != e for a, e in pairs)} items differ"
+        + (f" (fields: {', '.join(fields)})" if fields else "")
+        + f", {len(actual)} vs {len(expected)} items"}))
 """
+# When set (--patch-dir), each run's diff is saved here: the CSV says what failed, the
+# diff shows why. Kept out of the CSVs and the eval-results branch.
+PATCH_DIR: Path | None = None
 
 
 def _git(workdir: Path, *args: str) -> str:
@@ -150,6 +156,7 @@ def score(workdir: Path, case: dict, broken: Path) -> dict:
         line[:160] for line in suite.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))
     ]
     return {
+        "patch": patch,
         "oracle": bool(oracle_result["match"]),
         "suite": suite.returncode == 0,
         "guard": report.passed,
@@ -176,6 +183,10 @@ def run_one(case: dict, variant_name: str, run_budget: float) -> dict:
             scored = score(workdir, case, broken)
     finally:
         remove_workdir(workdir)
+    if PATCH_DIR is not None and scored.get("patch", "").strip():
+        PATCH_DIR.mkdir(parents=True, exist_ok=True)
+        name = f"{case['id']}-{variant_name}-{datetime.now(UTC):%Y%m%d-%H%M%S}.diff"
+        (PATCH_DIR / name).write_text(scored["patch"], encoding="utf-8", newline="\n")
     return {
         "case": case["id"],
         "variant": variant_name,
@@ -388,9 +399,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sleep-s", type=float, default=None, help="override eval_sleep_s")
     parser.add_argument("--summarize", nargs="*", type=Path, help="CSV files to summarize")
     parser.add_argument("--out", type=Path, default=None, help="markdown output")
+    parser.add_argument("--patch-dir", type=Path, default=None, help="save each run's diff")
     args = parser.parse_args(argv)
     if args.repeat < 1:
         parser.error("--repeat must be at least 1")
+    global PATCH_DIR
+    PATCH_DIR = args.patch_dir
 
     if args.summarize:
         rows = []
