@@ -1,6 +1,6 @@
 # Scaling: from 3 scrapers to hundreds
 
-This repo watches 3 pages. This page projects what the same loop would need at 100 and
+This repo watches 6 pages. This page projects what the same loop would need at 100 and
 1,000 scrapers, using the numbers this repo measured. **Nothing here ran at that scale.**
 Measured inputs are marked as such; everything else is an assumption, stated.
 
@@ -11,7 +11,7 @@ Measured inputs are marked as such; everything else is an assumption, stated.
 | Model calls per breakage | 7.4 (mean) | **measured**: `cascade-gemini`, 19-case eval matrix, 2026-12-07 |
 | Equivalent paid cost per breakage | $0.0335 (mean; actual $0 on the free tier) | **measured**: same run |
 | Breakages the no-model step fixes alone | 9 of 19 | **measured**: same run |
-| Verified-fix rate | 95% | eval matrix: 18/19 (`raw-api-gemini`) and 19/19 (`cascade-gemini`), on synthetic breakages. Real ones are likely harder |
+| Verified-fix rate | 95% | eval matrix: 18/19 (`raw-api-gemini`) and 19/19 (`cascade-gemini`), on synthetic breakages. **Real redesigns are harder: 5/8 and 7/8** on archived real pages (LOOP_CARD.md, section 2); at 70%, hours saved shrink by about a quarter (100 scrapers: 9.4 h a week, not 12.8 h) |
 | Wall time, detection to verified PR | 7 min for one target; 12 min for two in one run | **measured** on demos (PR #2; PRs #5 and #6) |
 | Breakages per scraper | 1 a month | **assumption** |
 | Manual fix | 45 min | **assumption** (LOOP_CARD.md, section 5) |

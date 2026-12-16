@@ -70,6 +70,18 @@ Every number here was measured by this repo. Where there is no data yet, it says
 | [issue #4](https://github.com/Felix-sof/parser-fix-loop/issues/4) | raw-api-gemini-flash / gemini-3.8-flash | `rate_limited` → issue | The free tier answered with 500s, 429s and 180 s timeouts; 1 call got through in 16 min. The cap stopped the run cleanly |
 | [PR #5](https://github.com/Felix-sof/parser-fix-loop/pull/5) + [PR #6](https://github.com/Felix-sof/parser-fix-loop/pull/6), one run | cascade-gemini | **2 verified PRs** | `hn` and `pypi` broken at once. Each got its own fix job and PR, and each PR names the other target. The no-model step fixed both with a one-selector change: **0 model calls, $0 actual and equivalent**. Detection → PRs 12 min (the handoffs wait for every fix job of the run) |
 
+### Incident: eval results overwritten by stale copies (real, 2026-12-16)
+
+- **What:** run 49870839678 scored the 8 new real-world cases on three variants, but
+  the `eval-results` branch kept only the cascade's new rows; a cancelled run
+  (49879144412) then dropped those too. Found the same hour, by reading the results.
+- **Root cause:** each eval job uploaded the whole `evals/results/` folder, which also
+  holds main's stale copies of the *other* variants' CSVs. The persist job merges all
+  artifacts into one folder, so the last one to land overwrote fresh rows.
+- **Fix:** each job uploads only its own CSV, and a test pins that (`d661cd4`). The lost
+  rows were restored from the run's artifacts after checking that each artifact CSV is
+  the pre-run CSV plus exactly the new rows (`9e34788` on `eval-results`).
+
 ## 1. What triggers it?
 
 - `canary.yml` on a schedule, **every 6 hours** (`17 */6 * * *`), plus manual dispatch.
@@ -105,8 +117,9 @@ Four independent layers, none of which trust the agent's own report:
    JUnit report, not the exit code (a parser calling `os._exit(0)` would look green).
 2. **Diff guard.** Only `parsers/*.py` may change, at most 150 lines. No OS, network or
    process imports, no `open`/`eval`/`exec`, no text copied from the page (hardcoding).
-3. **Hidden-oracle evals.** 19 breakage cases in which the page's data stays the same,
-   so a reviewed `.expected.json` is an exact-match oracle the agent never sees.
+3. **Hidden-oracle evals.** 50 breakage cases with exact-match oracles the agent never
+   sees: 38 synthetic mutations that keep the page's data the same (so a reviewed
+   `.expected.json` is the oracle), and 12 real ones (below).
 4. **Human review.** `main` is protected and needs 1 approving review plus green CI.
    The loop opens PRs and issues; it has no way to merge.
 
@@ -123,6 +136,36 @@ it is right:
 - **GitHub Trending:** 12 repos, none without description or language. There is no API
   to compare with; three independent selectors agree that the page holds 12 repos (as
   did the reviewed 2026-12-06 fixture), so none were dropped.
+
+**Real-world cases (added 2026-12-16).** Synthetic mutations guess how a site changes.
+These are how the sites did change: Wayback Machine copies of each target page from an
+older redesign (HN 2016/2021/2022, GitHub Trending 2017/2019/2020, PyPI 2019/2023,
+python.org 2018, RubyGems 2021, arXiv 2018/2021), each failing today's parser. Their
+oracles come from per-layout reference extractors in `evals/oracles/` (hidden from the
+agent like the cases), checked against values read by hand. The direction is reversed
+from a live breakage (an old page meets today's parser), but the task is the same: a
+layout the parser has never seen, without breaking the current fixtures.
+
+First scores on the 8 original-target cases (run 49870839678; the other 4 are queued),
+with 95% Wilson intervals:
+
+| Variant | Synthetic (19) | Real-world (8) |
+|---|---|---|
+| `cascade-gemini` (default) | 19/19, 83-100% | 5/8 (62%), 31-86% |
+| `raw-api-gemini` | 18/19, 75-99% | 7/8 (88%), 53-98% |
+| `no-model-baseline` | 9/19, 27-68% | 0/8, 0-32% |
+
+- **Real redesigns are harder** than the synthetic set, as expected: the no-model step
+  fixes none, and the default variant drops from 19/19 to 5/8.
+- **Raw-api ahead of cascade on real cases is not significant** at n=8 (the intervals
+  overlap widely). `--repeat 3` exists to settle it; the cascade stays the default until
+  repeated runs say otherwise.
+- **The oracle earned its place:** on `real-gh-2020` the cascade's fix passed the suite
+  and the guard, and all 25 repos still differed from the oracle. Wrong data that every
+  check the loop runs on its own would have shipped in a PR (a human review was left).
+- **The synthetic mutations were realistic:** PyPI really renamed `package-header` to
+  `project-header` (our `pypi-rename-header` case, in reverse), and python.org really
+  wrote dates as `2018-05-01` (our `py-iso-dates` case).
 
 What the evals found in this repo's own checks (measured):
 
