@@ -24,6 +24,17 @@ Numbers and decisions: **[LOOP_CARD.md](LOOP_CARD.md)**. From 3 scrapers to 1,00
 **[SCALING.md](SCALING.md)**. Live ledger: the
 [`ledger` branch](../../tree/ledger/runs/ledger.jsonl).
 
+## Demo
+
+Video (Turkish): VIDEO_LINK_BURAYA
+
+Run the same demo locally on Windows. It uses a recorded page: no live site, no model call,
+nothing written to GitHub (about 2 minutes):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File demo\run_demo.ps1
+```
+
 ## How it works
 
 ```mermaid
