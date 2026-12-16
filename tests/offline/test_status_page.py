@@ -5,6 +5,8 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
+
 from tools import status_page
 
 NOW = datetime(2026, 12, 16, 12, 0, tzinfo=UTC)
@@ -60,6 +62,12 @@ def test_bad_ledger_lines_are_skipped(tmp_path) -> None:
     assert status_page.read_jsonl(tmp_path / "missing.jsonl") == []
 
 
+# Eval workdirs hide evals/results/ (see evals/run_evals.py HIDDEN), and the eval runner
+# runs this suite there: without the skip, one hidden file fails every eval (CI, 2026-12-16).
+@pytest.mark.skipif(
+    not (ROOT / "evals/results/matrix-cascade-gemini.csv").exists(),
+    reason="eval results are hidden inside eval workdirs",
+)
 def test_eval_table_reads_the_committed_results() -> None:
     html = _render([], results_dir=ROOT / "evals" / "results")
     with (ROOT / "evals/results/matrix-cascade-gemini.csv").open(encoding="utf-8") as handle:
