@@ -1,0 +1,9 @@
+{
+  "id": "real-pypi-2023",
+  "target": "pypi",
+  "mutation": "2023 layout: package-header classes, 'Released:' label without <strong>",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20230605231320id_/https://pypi.org/project/httpx/",
+  "baseline_breaks": "crash"
+}

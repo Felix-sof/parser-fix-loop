@@ -1,0 +1,227 @@
+[
+  {
+    "rank": 1,
+    "full_name": "kailashahirwar/cheatsheets-ai",
+    "description": "Essential Cheat Sheets for deep learning and machine learning researchers",
+    "language": null,
+    "stars": 1015,
+    "forks": 181,
+    "stars_gained": 640
+  },
+  {
+    "rank": 2,
+    "full_name": "colebemis/feather",
+    "description": "Simply beautiful open source icons",
+    "language": "HTML",
+    "stars": 648,
+    "forks": 21,
+    "stars_gained": 455
+  },
+  {
+    "rank": 3,
+    "full_name": "hilongjw/vue-recyclerview",
+    "description": "Mastering Large Lists with the vue-recyclerview",
+    "language": "JavaScript",
+    "stars": 362,
+    "forks": 18,
+    "stars_gained": 307
+  },
+  {
+    "rank": 4,
+    "full_name": "Azure/draft",
+    "description": "A tool for developers to create cloud-native applications on Kubernetes.",
+    "language": "Go",
+    "stars": 454,
+    "forks": 31,
+    "stars_gained": 299
+  },
+  {
+    "rank": 5,
+    "full_name": "antonycourtney/tad",
+    "description": "A desktop application for viewing and analyzing tabular data",
+    "language": "JavaScript",
+    "stars": 1053,
+    "forks": 29,
+    "stars_gained": 302
+  },
+  {
+    "rank": 6,
+    "full_name": "tonybeltramelli/pix2code",
+    "description": "pix2code: Generating Code from a Graphical User Interface Screenshot",
+    "language": null,
+    "stars": 4667,
+    "forks": 233,
+    "stars_gained": 282
+  },
+  {
+    "rank": 7,
+    "full_name": "harjot-oberai/MaterialShadows",
+    "description": "A library for supporting convex material shadows",
+    "language": "Java",
+    "stars": 619,
+    "forks": 35,
+    "stars_gained": 237
+  },
+  {
+    "rank": 8,
+    "full_name": "QingWei-Li/docsify",
+    "description": "🃏 A magical documentation site generator.",
+    "language": "JavaScript",
+    "stars": 2656,
+    "forks": 187,
+    "stars_gained": 192
+  },
+  {
+    "rank": 9,
+    "full_name": "tectonic-typesetting/tectonic",
+    "description": "A modernized, complete, self-contained TeX/LaTeX engine, powered by XeTeX and TeXLive.",
+    "language": "C",
+    "stars": 834,
+    "forks": 13,
+    "stars_gained": 193
+  },
+  {
+    "rank": 10,
+    "full_name": "nsqio/nsq",
+    "description": "A realtime distributed messaging platform",
+    "language": "Go",
+    "stars": 9294,
+    "forks": 1202,
+    "stars_gained": 188
+  },
+  {
+    "rank": 11,
+    "full_name": "AriaLyy/Aria",
+    "description": "下载可以很简单",
+    "language": "Java",
+    "stars": 399,
+    "forks": 52,
+    "stars_gained": 173
+  },
+  {
+    "rank": 12,
+    "full_name": "tensorflow/tensorflow",
+    "description": "Computation using data flow graphs for scalable machine learning",
+    "language": "C++",
+    "stars": 59249,
+    "forks": 28353,
+    "stars_gained": 137
+  },
+  {
+    "rank": 13,
+    "full_name": "rgbkrk/covfefe",
+    "description": "covfefe",
+    "language": "JavaScript",
+    "stars": 332,
+    "forks": 23,
+    "stars_gained": 168
+  },
+  {
+    "rank": 14,
+    "full_name": "brentsimmons/Evergreen",
+    "description": null,
+    "language": "Objective-C",
+    "stars": 155,
+    "forks": 18,
+    "stars_gained": 150
+  },
+  {
+    "rank": 15,
+    "full_name": "getify/You-Dont-Know-JS",
+    "description": "A book series on JavaScript. @YDKJS on twitter.",
+    "language": "JavaScript",
+    "stars": 60181,
+    "forks": 9871,
+    "stars_gained": 145
+  },
+  {
+    "rank": 16,
+    "full_name": "gitsummore/nile.js",
+    "description": "Scalable peer to peer live video streaming built on torrents and webRTC",
+    "language": "JavaScript",
+    "stars": 1073,
+    "forks": 45,
+    "stars_gained": 138
+  },
+  {
+    "rank": 17,
+    "full_name": "toish/chromatism",
+    "description": "🌈 A simple set of utility functions for colours.",
+    "language": "JavaScript",
+    "stars": 1336,
+    "forks": 19,
+    "stars_gained": 135
+  },
+  {
+    "rank": 18,
+    "full_name": "vuejs/vue",
+    "description": "A progressive, incrementally-adoptable JavaScript framework for building UI on the web.",
+    "language": "JavaScript",
+    "stars": 55291,
+    "forks": 7538,
+    "stars_gained": 125
+  },
+  {
+    "rank": 19,
+    "full_name": "saadq/latexresu.me",
+    "description": "LaTeX Resume Generator webapp.",
+    "language": "TeX",
+    "stars": 166,
+    "forks": 7,
+    "stars_gained": 122
+  },
+  {
+    "rank": 20,
+    "full_name": "mdipierro/nlib",
+    "description": "The book \"Annotated Algorithms in Python\" and the nlib.py library",
+    "language": "Python",
+    "stars": 1095,
+    "forks": 94,
+    "stars_gained": 120
+  },
+  {
+    "rank": 21,
+    "full_name": "metrofun/machine-learning-surveys",
+    "description": "A curated list of Machine Learning Surveys, Tutorials and Books.",
+    "language": "JavaScript",
+    "stars": 303,
+    "forks": 28,
+    "stars_gained": 113
+  },
+  {
+    "rank": 22,
+    "full_name": "kamranahmedse/developer-roadmap",
+    "description": "Roadmap to becoming a web developer in 2017",
+    "language": null,
+    "stars": 22507,
+    "forks": 2801,
+    "stars_gained": 107
+  },
+  {
+    "rank": 23,
+    "full_name": "ncase/fireflies",
+    "description": "Fireflies: an example of emergence",
+    "language": "JavaScript",
+    "stars": 140,
+    "forks": 12,
+    "stars_gained": 108
+  },
+  {
+    "rank": 24,
+    "full_name": "saulpw/visidata",
+    "description": "A console spreadsheet tool for discovering and arranging data",
+    "language": "Python",
+    "stars": 299,
+    "forks": 12,
+    "stars_gained": 109
+  },
+  {
+    "rank": 25,
+    "full_name": "JetBrains/kotlin",
+    "description": "The Kotlin Programming Language",
+    "language": "Java",
+    "stars": 14299,
+    "forks": 1339,
+    "stars_gained": 104
+  }
+]

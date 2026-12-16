@@ -26,9 +26,11 @@ def test_every_case_is_complete_and_breaks_the_current_parser() -> None:
     synthetic = {c[0] for c in CASES}
     assert synthetic <= set(dirs)
     assert 15 <= len(synthetic) <= 20
-    for extra in set(dirs) - synthetic:  # only human-corrected PRs may add other cases
+    # Other cases come only from human-corrected PRs, or from archived real pages
+    # (evals/oracles/real_cases.py, checked in test_real_cases.py).
+    for extra in set(dirs) - synthetic:
         meta = json.loads((CASES_DIR / extra / "meta.json").read_text(encoding="utf-8"))
-        assert meta["source"].startswith("pr#"), extra
+        assert meta["source"].startswith(("pr#", "wayback:https://web.archive.org/")), extra
     injections = 0
     for name in dirs:
         meta = json.loads((CASES_DIR / name / "meta.json").read_text(encoding="utf-8"))

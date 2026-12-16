@@ -1,0 +1,9 @@
+{
+  "id": "real-gh-2020",
+  "target": "gh_trending",
+  "mutation": "2020 layout: h1 names, forks link ends in /network/members.<repo>",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20200601014950id_/https://github.com/trending",
+  "baseline_breaks": "crash"
+}

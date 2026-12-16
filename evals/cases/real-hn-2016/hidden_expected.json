@@ -1,0 +1,272 @@
+[
+  {
+    "id": 11807450,
+    "rank": 1,
+    "title": "Moving Forward on Basic Income",
+    "url": "http://blog.ycombinator.com/moving-forward-on-basic-income",
+    "points": 870,
+    "author": "dwaxe",
+    "comments": 994
+  },
+  {
+    "id": 11811308,
+    "rank": 2,
+    "title": "Credit Suisse Warns That Workers Are Gaining Ground and U.S. Equities May Suffer",
+    "url": "http://www.bloomberg.com/news/articles/2016-05-31/credit-suisse-warns-that-workers-are-gaining-ground-and-u-s-equities-may-suffer",
+    "points": 32,
+    "author": "dismal2",
+    "comments": 12
+  },
+  {
+    "id": 11811387,
+    "rank": 3,
+    "title": "Combinatorial Music Theory (1991)",
+    "url": "http://andrewduncan.net/cmt/",
+    "points": 14,
+    "author": "adamnemecek",
+    "comments": 2
+  },
+  {
+    "id": 11809448,
+    "rank": 4,
+    "title": "Simply Hired is shutting down June 26",
+    "url": "http://techcrunch.com/2016/05/31/simply-hired-is-shutting-down-june-26-reportedly-as-part-of-an-acquisition/",
+    "points": 126,
+    "author": "us0r",
+    "comments": 58
+  },
+  {
+    "id": 11808911,
+    "rank": 5,
+    "title": "HyperDev – Developer Playground for Full-Stack Web Apps",
+    "url": "http://joelonsoftware.com/items/2016/05/30.html",
+    "points": 210,
+    "author": "GarethX",
+    "comments": 57
+  },
+  {
+    "id": 11808829,
+    "rank": 6,
+    "title": "Simple Set Game Proof Stuns Mathematicians",
+    "url": "https://www.quantamagazine.org/20160531-set-proof-stuns-mathematicians/",
+    "points": 191,
+    "author": "retupmoc01",
+    "comments": 51
+  },
+  {
+    "id": 11810802,
+    "rank": 7,
+    "title": "Krita 3.0: The Animation Release",
+    "url": "https://krita.org/krita-3-0-release-notes/",
+    "points": 113,
+    "author": "r3bl",
+    "comments": 11
+  },
+  {
+    "id": 11810754,
+    "rank": 8,
+    "title": "Ship scrapping accelerates ahead of Panama Canal launch",
+    "url": "http://theloadstar.co.uk/ship-scrapping-accelerates-ahead-panama-canal-re-opening-victims-get-younger/",
+    "points": 28,
+    "author": "protomyth",
+    "comments": 11
+  },
+  {
+    "id": 11809911,
+    "rank": 9,
+    "title": "FullPageOS – A RaspberryPi distro to display a full page browser on boot",
+    "url": "https://github.com/guysoft/FullPageOS",
+    "points": 77,
+    "author": "sandebert",
+    "comments": 20
+  },
+  {
+    "id": 11809791,
+    "rank": 10,
+    "title": "Open-source hardware PlayStation GL renderer – alpha version",
+    "url": "http://www.libretro.com/index.php/mednafenbeetle-psx-hw-alpha-version/",
+    "points": 60,
+    "author": "libretro",
+    "comments": 16
+  },
+  {
+    "id": 11806553,
+    "rank": 11,
+    "title": "How and Why to Log Your Bash History",
+    "url": "https://spin.atomicobject.com/2016/05/28/log-bash-history/",
+    "points": 312,
+    "author": "mattnedrich",
+    "comments": 128
+  },
+  {
+    "id": 11810773,
+    "rank": 12,
+    "title": "Cloud Software Begins to Lose Altitude",
+    "url": "http://www.bloomberg.com/gadfly/articles/2016-05-31/cloud-software-industry-heads-into-some-turbulence",
+    "points": 29,
+    "author": "T-A",
+    "comments": 7
+  },
+  {
+    "id": 11811118,
+    "rank": 13,
+    "title": "Deep Reinforcement Learning: Pong from Pixels",
+    "url": "http://karpathy.github.io/2016/05/31/rl/",
+    "points": 11,
+    "author": "Smerity",
+    "comments": 0
+  },
+  {
+    "id": 11809789,
+    "rank": 14,
+    "title": "Out-Of-Box Exploitation: A Security Analysis of OEM Updaters",
+    "url": "https://duo.com/blog/out-of-box-exploitation-a-security-analysis-of-oem-updaters",
+    "points": 56,
+    "author": "ctoth",
+    "comments": 23
+  },
+  {
+    "id": 11808624,
+    "rank": 15,
+    "title": "TensorFlow – Consise Examples for Beginners",
+    "url": "https://github.com/aymericdamien/TensorFlow-Examples",
+    "points": 247,
+    "author": "aymericdamien",
+    "comments": 22
+  },
+  {
+    "id": 11808723,
+    "rank": 16,
+    "title": "How to destroy the Earth (2006)",
+    "url": "https://qntm.org/destroy",
+    "points": 71,
+    "author": "Smaug123",
+    "comments": 31
+  },
+  {
+    "id": 11811217,
+    "rank": 17,
+    "title": "Fivetran (YC W13) is hiring a full-stack engineer",
+    "url": "https://news.ycombinator.com/item?id=11811217",
+    "points": null,
+    "author": null,
+    "comments": null
+  },
+  {
+    "id": 11808639,
+    "rank": 18,
+    "title": "DeepOSM: Detect roads and features in imagery with neural nets using OpenStreetMap",
+    "url": "https://github.com/trailbehind/DeepOSM",
+    "points": 78,
+    "author": "chippy",
+    "comments": 12
+  },
+  {
+    "id": 11811383,
+    "rank": 19,
+    "title": "Watch a Machine-Learning system parse the grammatical structure of your sentence",
+    "url": "https://foxtype.com/sentence-tree",
+    "points": 16,
+    "author": "hbrid",
+    "comments": 12
+  },
+  {
+    "id": 11808256,
+    "rank": 20,
+    "title": "The Parallel Climbers Puzzle",
+    "url": "http://fermatslibrary.com/s/the-parallel-climbers-puzzle",
+    "points": 69,
+    "author": "luisb",
+    "comments": 17
+  },
+  {
+    "id": 11806645,
+    "rank": 21,
+    "title": "Web Storage: the lesser evil for session tokens",
+    "url": "http://blog.portswigger.net/2016/05/web-storage-lesser-evil-for-session.html",
+    "points": 160,
+    "author": "kkl",
+    "comments": 58
+  },
+  {
+    "id": 11808332,
+    "rank": 22,
+    "title": "Show HN: Arc – secure file archiver",
+    "url": "https://github.com/wg/arc",
+    "points": 60,
+    "author": "arete",
+    "comments": 38
+  },
+  {
+    "id": 11805770,
+    "rank": 23,
+    "title": "Voxel art",
+    "url": "http://saymygame.com/",
+    "points": 282,
+    "author": "hunvreus",
+    "comments": 82
+  },
+  {
+    "id": 11805728,
+    "rank": 24,
+    "title": "Liblfds, a portable, license-free, lock-free data structure library written in C",
+    "url": "http://liblfds.org/",
+    "points": 164,
+    "author": "pantalaimon",
+    "comments": 105
+  },
+  {
+    "id": 11811287,
+    "rank": 25,
+    "title": "Music World Bands Together Against YouTube, Seeking Change to Law",
+    "url": "http://www.nytimes.com/2016/06/01/business/media/music-world-bands-together-against-youtube-seeking-change-to-law.html",
+    "points": 4,
+    "author": "danso",
+    "comments": 1
+  },
+  {
+    "id": 11806739,
+    "rank": 26,
+    "title": "The Perks Are Great, Just Don’t Ask What We Do",
+    "url": "https://backchannel.com/the-perks-are-great-just-dont-ask-us-what-we-do-d5abc6867103?source=rss----d16afa0ae7c---4",
+    "points": 423,
+    "author": "dwaxe",
+    "comments": 227
+  },
+  {
+    "id": 11808588,
+    "rank": 27,
+    "title": "65M Tumblr Passwords for Sale on TheRealDeal",
+    "url": "https://electronic-sushi.tumblr.com/post/145210603436/65-million-tumblr-passwords-for-sale-on",
+    "points": 106,
+    "author": "e-sushi",
+    "comments": 67
+  },
+  {
+    "id": 11805795,
+    "rank": 28,
+    "title": "Project Soli – touchless gesture interactions by Google",
+    "url": "https://atap.google.com/soli/",
+    "points": 166,
+    "author": "danr4",
+    "comments": 39
+  },
+  {
+    "id": 11809581,
+    "rank": 29,
+    "title": "Dating the ginormous MySpace breach",
+    "url": "https://www.troyhunt.com/dating-the-ginormous-myspace-breach/",
+    "points": 26,
+    "author": "Navarr",
+    "comments": 6
+  },
+  {
+    "id": 11808594,
+    "rank": 30,
+    "title": "A Renegade Muscles in on Mister Softee’s Turf",
+    "url": "http://www.nytimes.com/2016/05/31/nyregion/a-king-of-ice-cream-a-renegade-upstart-and-a-simmering-turf-war.html",
+    "points": 42,
+    "author": "juanplusjuan",
+    "comments": 19
+  }
+]

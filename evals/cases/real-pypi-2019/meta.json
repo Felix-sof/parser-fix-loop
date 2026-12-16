@@ -1,0 +1,9 @@
+{
+  "id": "real-pypi-2019",
+  "target": "pypi",
+  "mutation": "2019 layout: package-header classes, 'Last released:' label, no <strong>",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20191219153139id_/https://pypi.org/project/httpx/",
+  "baseline_breaks": "crash"
+}

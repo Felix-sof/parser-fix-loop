@@ -1,0 +1,2130 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="defaultLanguage" content="en">
+    <meta name="availableLanguages" content="en">
+
+    
+
+    <title>httpx · PyPI</title>
+    <meta name="description" content="The next generation HTTP client.">
+
+    <link rel="stylesheet" href="/static/css/warehouse.c69b8aef.css">
+    <link rel="stylesheet" href="/static/css/fontawesome.91df071f.css">
+    <link rel="stylesheet" href="/static/css/regular.8819f1a9.css">
+    <link rel="stylesheet" href="/static/css/solid.002489ee.css">
+    <link rel="stylesheet" href="/static/css/brands.0c9eb08b.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400italic,600,600italic,700,700italic%7CSource+Code+Pro:500">
+    <noscript>
+      <link rel="stylesheet" href="/static/css/noscript.69d08c82.css">
+    </noscript>
+
+    
+
+    <link rel="icon" href="/static/images/favicon.6a76275d.ico" type="image/x-icon">
+
+    <link rel="alternate" type="application/rss+xml" title="RSS: 40 latest updates" href="/rss/updates.xml">
+    <link rel="alternate" type="application/rss+xml" title="RSS: 40 newest packages" href="/rss/packages.xml">
+    
+    <link rel="canonical" href="https://pypi.org/project/httpx/">
+    
+
+    <meta property="og:url" content="https://pypi.org/project/httpx/">
+    <meta property="og:site_name" content="PyPI">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://pypi.org/static/images/twitter.c0030826.jpg">
+    <meta property="og:title" content="httpx">
+    <meta property="og:description" content="The next generation HTTP client.">
+
+    <link rel="search" type="application/opensearchdescription+xml" title="PyPI" href="/opensearch.xml">
+
+    
+    <script
+      src="https://cdn.ravenjs.com/3.26.2/raven.min.js"
+      integrity="sha384-D6LXy67EIC102DTuqypxwQsTHgiatlbvg7q/1YAWFb6lRyZ1lIZ6bGDsX7jxHNKA"
+      crossorigin="anonymous">
+    </script>
+    
+    <script async
+            data-ga-id="UA-55961911-1"
+            data-sentry-frontend-dsn="https://3a67b35c9dc248a191d761410b095861@sentry.io/1231155"
+            src="/static/js/warehouse.6affec30.js">
+    </script>
+    
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-55961911-1"></script>
+    <script defer src="https://www.fastly-insights.com/insights.js?k=6a52360a-f306-421e-8ed5-7417d0d4a4e9&dnt=true"></script>
+  </head>
+
+  <body data-controller="viewport-toggle">
+    
+
+    <!-- Accessibility: this link should always be the first piece of content inside the body-->
+    <a href="#content" class="skip-to-content">Skip to main content</a>
+
+    <button type="button" class="button button--primary button--switch-to-mobile hidden" data-target="viewport-toggle.switchToMobile" data-action="viewport-toggle#switchToMobile">
+      Switch to mobile version
+    </button>
+
+    <div id="sticky-notifications" class="stick-to-top js-stick-to-top">
+      <!-- Add browser warning. Will show for ie9 and below -->
+      <!--[if IE]>
+      <div class="notification-bar notification-bar--warning" role="status">
+        <span class="notification-bar__icon">
+          <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+          <span class="sr-only">Warning</span>
+        </span>
+        <span class="notification-bar__message">You are using an unsupported browser, upgrade to a newer version.</span>
+      </div>
+      <![endif]-->
+      
+      <noscript>
+      <div class="notification-bar notification-bar--warning" role="status">
+        
+        <span class="notification-bar__icon">
+          <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+          <span class="sr-only">Warning</span>
+        </span>
+        <span class="notification-bar__message">Some features may not work without JavaScript. Please try enabling it if you encounter problems.</span>
+      </div>
+      </noscript>
+    </div>
+
+    
+      <div data-html-include="/_includes/flash-messages/">
+      </div>
+    
+
+    
+
+    
+      <div data-html-include="/_includes/session-notifications/">
+      </div>
+    
+
+    <header class="site-header ">
+      <div class="site-container">
+        <div class="split-layout">
+          
+          <div class="split-layout">
+            <div>
+              <a class="site-header__logo" href="/">
+                <img alt="PyPI" src="/static/images/logo-small.6eef541e.svg">
+              </a>
+            </div>
+
+            <form class="search-form search-form--primary" action="/search/" role="search">
+              <label for="search" class="sr-only">Search PyPI</label>
+              <input id="search" class="search-form__search" type="text" name="q" placeholder="Search projects" value="" autocomplete="off" autocapitalize="off" spellcheck="false">
+              
+              <button type="submit" class="search-form__button">
+                <i class="fa fa-search" aria-hidden="true"></i>
+                <span class="sr-only">Search</span>
+              </button>
+            </form>
+          </div>
+          
+
+          <div data-html-include="/_includes/current-user-indicator/">
+            <div id="user-indicator" class="horizontal-menu horizontal-menu--light horizontal-menu--tall">
+  <nav class="horizontal-menu horizontal-menu--light horizontal-menu--tall hide-on-tablet" aria-label="Main navigation">
+    <ul>
+      <li class="horizontal-menu__item"><a href="/help/" class="horizontal-menu__link">Help</a></li>
+      <li class="horizontal-menu__item"><a href="https://donate.pypi.org" class="horizontal-menu__link">Donate</a></li>
+      <li class="horizontal-menu__item"><a href="/account/login/" class="horizontal-menu__link">Log in</a></li>
+      <li class="horizontal-menu__item"><a href="/account/register/" class="horizontal-menu__link">Register</a></li>
+    </ul>
+  </nav>
+  <nav class="dropdown dropdown--on-menu hidden show-on-tablet" aria-label="Main navigation">
+    <button type="button" class="horizontal-menu__link dropdown__trigger" aria-haspopup="true" aria-expanded="false" aria-label="View menu">
+      Menu
+      <span class="dropdown__trigger-caret">
+        <i class="fa fa-caret-down" aria-hidden="true"></i>
+      </span>
+    </button>
+    <ul class="dropdown__content" aria-hidden="true" aria-label="Main menu">
+      <li><a class="dropdown__link" href="/help/">Help</a></li>
+      <li><a class="dropdown__link" href="https://donate.pypi.org">Donate</a></li>
+      <li><a class="dropdown__link" href="/account/login/">Log in</a></li>
+      <li><a class="dropdown__link" href="/account/register/">Register</a></li>
+    </ul>
+  </nav>
+</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    
+    <div class="mobile-search">
+      <form class="search-form search-form--fullwidth" action="/search/" role="search">
+        <label for="mobile-search" class="sr-only">Search PyPI</label>
+        <input id="mobile-search" class="search-form__search" type="text" name="q" placeholder="Search projects" value="" autocomplete="off" autocapitalize="off" spellcheck="false">
+        
+        <button type="submit" class="search-form__button">
+          <i class="fa fa-search" aria-hidden="true"></i>
+          <span class="sr-only">Search</span>
+        </button>
+      </form>
+    </div>
+    
+
+    <main id="content">
+      
+<div class="banner">
+  <div class="package-header">
+    <div class="package-header__left">
+      <h1 class="package-header__name">
+        httpx 0.9.4
+      </h1>
+
+      
+      <p class="package-header__pip-instructions">
+        <span id="pip-command">pip install httpx</span>
+        <button type="button" class="copy-tooltip copy-tooltip-s" data-clipboard-target="#pip-command" data-tooltip-label="Copy to clipboard">
+          <i class="fa fa-copy" aria-hidden="true"></i>
+          <span class="sr-only">Copy PIP instructions</span>
+        </button>
+      </p>
+      
+    </div>
+
+    <div class="package-header__right">
+      
+      <a class="status-badge status-badge--good" href="/project/httpx/">
+        <span>Latest version</span>
+      </a>
+      
+      <p class="package-header__date">
+        Last released: <time datetime="2019-12-13T10:45:04+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Dec 13, 2019
+</time>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="horizontal-section horizontal-section--grey horizontal-section--thin">
+  <div class="site-container">
+    <div class="split-layout split-layout--middle package-description">
+    
+      <p class="package-description__summary">The next generation HTTP client.</p>
+    
+    <div data-html-include="/_includes/edit-project-button/httpx">
+    </div>
+    </div>
+  </div>
+</div>
+
+<div data-controller="project-tabs">
+  <div class="tabs-container">
+    <div class="vertical-tabs">
+      <div class="vertical-tabs__tabs">
+        <div class="sidebar-section">
+          <h3 class="sidebar-section__title">Navigation</h3>
+          <nav aria-label="Navigation for httpx">
+            <ul class="vertical-tabs__list" role="tablist">
+              <li role="tab">
+                <a id="description-tab" href="#description" data-target="project-tabs.tab" data-action="project-tabs#onTabClick" class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--is-active" aria-selected="true" aria-label="Project description. Focus will be moved to the description.">
+                  <i class="fa fa-align-left" aria-hidden="true"></i>
+                  Project description
+                </a>
+              </li>
+              <li role="tab">
+                <a id="history-tab" href="#history" data-target="project-tabs.tab" data-action="project-tabs#onTabClick" class="vertical-tabs__tab vertical-tabs__tab--with-icon" aria-label="Release history. Focus will be moved to the history panel.">
+                  <i class="fa fa-history" aria-hidden="true"></i>
+                  Release history
+                </a>
+              </li>
+              
+              <li role="tab">
+                <a id="files-tab" href="#files" data-target="project-tabs.tab" data-action="project-tabs#onTabClick" class="vertical-tabs__tab vertical-tabs__tab--with-icon" aria-label="Download files. Focus will be moved to the project files.">
+                  <i class="fa fa-download" aria-hidden="true"></i>
+                  Download files
+                </a>
+              </li>
+              
+            </ul>
+          </nav>
+        </div>
+        
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Project links</h3>
+  <ul class="vertical-tabs__list">
+    
+    
+    <li>
+      <a class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--condensed" href="https://github.com/encode/httpx" rel="nofollow">
+        
+
+
+  
+
+
+<i class="fas fa-home" aria-hidden="true"></i>Homepage
+      </a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Statistics</h3>
+  
+  <div class="github-repo-info hidden" data-url="https://api.github.com/repos/encode/httpx">
+    GitHub statistics:
+    <ul class="vertical-tabs__list">
+      <li>
+        <a class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--condensed github-repo-info__item"
+           data-key="html_url" data-attr="href" data-supplement="/stargazers" rel="noopener"
+           target="_blank">
+          <i class="fa fa-star" aria-hidden="true"></i>
+          <strong>Stars:</strong>
+          <span class="github-repo-info__item" data-key="stargazers_count"></span>
+        </a>
+      </li>
+      <li>
+        <a class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--condensed github-repo-info__item"
+           data-key="html_url" data-attr="href" data-supplement="/network" rel="noopener"
+           target="_blank">
+          <i class="fa fa-code-branch" aria-hidden="true"></i>
+          <strong>Forks:</strong>
+          <span class="github-repo-info__item" data-key="forks_count"></span>
+        </a>
+      </li>
+      <li>
+        <a class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--condensed github-repo-info__item"
+           data-key="html_url" data-attr="href" data-supplement="/issues" rel="noopener"
+           target="_blank">
+          <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+          <strong>Open issues/PRs:</strong>
+          <span class="github-repo-info__item" data-key="open_issues_count"></span>
+        </a>
+      <li>
+    </ul>
+  </div>
+  
+  <p>
+    View statistics for this project via <a href="https://libraries.io/pypi/httpx" title="External link" target="_blank" rel="noopener">Libraries.io</a>, or by using <a href="https://packaging.python.org/guides/analyzing-pypi-package-downloads/" target="_blank" rel="noopener">our public dataset on Google BigQuery</a>
+  </p>
+</div>
+
+
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Meta</h3>
+  
+  <p><strong>License:</strong> BSD License (BSD)</p>
+  
+  
+    <p><strong>Author:</strong> <a href="mailto:tom@tomchristie.com">Tom Christie</a></p>
+  
+  
+  
+  
+  <p>
+    <strong>Requires:</strong> Python &gt;=3.6
+  </p>
+  
+</div>
+
+
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Maintainers</h3>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/florimondmanca/" aria-label="florimondmanca">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/b596e6add5de131d09844530c0f1e92051c11998/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64316431326438323538363262656462663965316662353865306531333265363f73697a653d3530" height="50" width="50" alt="Avatar for florimondmanca from gravatar.com" title="Avatar for florimondmanca from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          florimondmanca
+        </span>
+      </a>
+    </span>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/kislyuk/" aria-label="kislyuk">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/e48e7c196fce1bc819483c2ab6891ee7cb01e220/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64333864353063313339383565633161363137346630393639396466643430303f73697a653d3530" height="50" width="50" alt="Avatar for kislyuk from gravatar.com" title="Avatar for kislyuk from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          kislyuk
+        </span>
+      </a>
+    </span>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/SethMichaelLarson/" aria-label="SethMichaelLarson">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/dc43981f5757286ff5897ed16e684114c04e5ebe/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f36363338616366646239633539373964313162343331323938343239326335353f73697a653d3530" height="50" width="50" alt="Avatar for SethMichaelLarson from gravatar.com" title="Avatar for SethMichaelLarson from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          SethMichaelLarson
+        </span>
+      </a>
+    </span>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/tomchristie/" aria-label="tomchristie">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/a8f78a761d2c5c6b35a809d1157c205ff23df710/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f63343938323134626332386632386236313231323136396463633337326662663f73697a653d3530" height="50" width="50" alt="Avatar for tomchristie from gravatar.com" title="Avatar for tomchristie from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          tomchristie
+        </span>
+      </a>
+    </span>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/yeraydiazdiaz/" aria-label="yeraydiazdiaz">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/e437afd3848dfbfd007211361b0ef53c67d19256/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f36356230363735646164306165336132343634346639613930326533386261303f73697a653d3530" height="50" width="50" alt="Avatar for yeraydiazdiaz from gravatar.com" title="Avatar for yeraydiazdiaz from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          yeraydiazdiaz
+        </span>
+      </a>
+    </span>
+  
+</div>
+
+
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Classifiers</h3>
+  <ul class="sidebar-section__classifiers">
+    
+    <li>
+      <strong>Development Status</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Development+Status+%3A%3A+3+-+Alpha">
+            3 - Alpha
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Environment</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Environment+%3A%3A+Web+Environment">
+            Web Environment
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Framework</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Framework+%3A%3A+AsyncIO">
+            AsyncIO
+          </a>
+        </li>
+        
+        <li>
+          <a href="/search/?c=Framework+%3A%3A+Trio">
+            Trio
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Intended Audience</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Intended+Audience+%3A%3A+Developers">
+            Developers
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>License</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=License+%3A%3A+OSI+Approved+%3A%3A+BSD+License">
+            OSI Approved :: BSD License
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Operating System</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Operating+System+%3A%3A+OS+Independent">
+            OS Independent
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Programming Language</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3">
+            Python :: 3
+          </a>
+        </li>
+        
+        <li>
+          <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.6">
+            Python :: 3.6
+          </a>
+        </li>
+        
+        <li>
+          <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.7">
+            Python :: 3.7
+          </a>
+        </li>
+        
+        <li>
+          <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.8">
+            Python :: 3.8
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Topic</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Topic+%3A%3A+Internet+%3A%3A+WWW%2FHTTP">
+            Internet :: WWW/HTTP
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+  </ul>
+</div>
+
+
+      </div>
+      <div class="vertical-tabs__panel">
+        <!-- mobile menu -->
+        <nav aria-label="Navigation for httpx">
+          <ul class="vertical-tabs__list" role="tablist">
+            <li role="tab">
+              <a id="mobile-description-tab" href="#description" data-target="project-tabs.mobileTab" data-action="project-tabs#onTabClick" class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--mobile vertical-tabs__tab--no-top-border vertical-tabs__tab--is-active" aria-selected="true" aria-label="Project description. Focus will be moved to the description.">
+                <i class="fa fa-align-left" aria-hidden="true"></i>
+                Project description
+              </a>
+            </li>
+            <li role="tab">
+              <a id="mobile-data-tab" href="#data" data-target="project-tabs.mobileTab" data-action="project-tabs#onTabClick" class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--mobile" aria-label="Project details. Focus will be moved to the project details.">
+                <i class="fa fa-info-circle" aria-hidden="true"></i>
+                Project details
+              </a>
+            </li>
+            <li role="tab">
+              <a id="mobile-history-tab" href="#history" data-target="project-tabs.mobileTab" data-action="project-tabs#onTabClick" class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--mobile" aria-label="Release history. Focus will be moved to the history panel.">
+              <i class="fa fa-history" aria-hidden="true"></i>
+              Release history
+            </a>
+            </li>
+            
+            <li role="tab">
+              <a id="mobile-files-tab" href="#files" data-target="project-tabs.mobileTab" data-action="project-tabs#onTabClick" class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--mobile" aria-label="Download files. Focus will be moved to the project files.">
+                <i class="fa fa-download" aria-hidden="true"></i>
+                Download files
+              </a>
+            </li>
+            
+          </ul>
+        </nav>
+
+        
+        <div id="description" data-target="project-tabs.content" class="vertical-tabs__content" role="tabpanel" aria-labelledby="description-tab mobile-description-tab" tabindex="-1">
+          <h2 class="page-title">Project description</h2>
+          
+          <div class="project-description">
+            <p align=center>
+  <a href="https://www.encode.io/httpx/" rel=nofollow><img alt=HTTPX height=208 src="https://warehouse-camo.cmh1.psfhosted.org/6d96f8efafba5f636b31ae6c7e3b12c38d42292e/68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f656e636f64652f68747470782f6d61737465722f646f63732f696d672f6c6f676f2e6a7067" width=350></a>
+</p>
+<p align=center><strong>HTTPX</strong> <em>- A next-generation HTTP client for Python.</em></p>
+<p align=center>
+<a href="https://travis-ci.org/encode/httpx" rel=nofollow>
+    <img alt="Build Status" src="https://warehouse-camo.cmh1.psfhosted.org/8dc57c815d6209e52691009c0bc7b25446203dbd/68747470733a2f2f7472617669732d63692e6f72672f656e636f64652f68747470782e7376673f6272616e63683d6d6173746572">
+</a>
+<a href="https://codecov.io/gh/encode/httpx" rel=nofollow>
+    <img alt=Coverage src="https://warehouse-camo.cmh1.psfhosted.org/b42f6fcf77d2553283fa3bb14ef5c94e532196b1/68747470733a2f2f636f6465636f762e696f2f67682f656e636f64652f68747470782f6272616e63682f6d61737465722f67726170682f62616467652e737667">
+</a>
+<a href="https://pypi.org/project/httpx/" rel=nofollow>
+    <img alt="Package version" src="https://warehouse-camo.cmh1.psfhosted.org/68ab4c697e9690d9244fa10156d1fc86f2212304/68747470733a2f2f62616467652e667572792e696f2f70792f68747470782e737667">
+</a>
+</p>
+<p>HTTPX is an asynchronous HTTP client, that supports HTTP/2 and HTTP/1.1.</p>
+<p>It can be used in high-performance async web frameworks, using either asyncio
+or trio, and is able to support making large numbers of requests concurrently.</p>
+<p><strong>Note</strong>: <em>HTTPX should still be considered in alpha. We'd love early users and feedback,
+but would strongly recommend pinning your dependencies to the latest median
+release, so that you're able to properly review API changes between package
+updates. Currently you should be using <code>httpx==0.9.*</code>.</em></p>
+<p><em>In particular, the 0.8 release switched HTTPX into focusing exclusively on
+providing an async client, in order to move the project forward, and help
+us <a href="https://github.com/encode/httpx/issues/572" rel=nofollow>change our approach to providing sync+async support</a>. If
+you have been using the sync client, you may want to pin to <code>httpx==0.7.*</code>,
+and wait until our sync client is reintroduced.</em></p>
+<hr>
+<p>Let's get started...</p>
+<p><em>The standard Python REPL does not allow top-level async statements.</em></p>
+<p><em>To run async examples directly you'll probably want to either use <code>ipython</code>,
+or use Python 3.8 with <code>python -m asyncio</code>.</em></p>
+<pre><span class=o>&gt;&gt;&gt;</span> <span class=kn>import</span> <span class=nn>httpx</span>
+<span class=o>&gt;&gt;&gt;</span> <span class=n>r</span> <span class=o>=</span> <span class=k>await</span> <span class=n>httpx</span><span class=o>.</span><span class=n>get</span><span class=p>(</span><span class=s1>'https://www.example.org/'</span><span class=p>)</span>
+<span class=o>&gt;&gt;&gt;</span> <span class=n>r</span>
+<span class=o>&lt;</span><span class=n>Response</span> <span class=p>[</span><span class=mi>200</span> <span class=n>OK</span><span class=p>]</span><span class=o>&gt;</span>
+<span class=o>&gt;&gt;&gt;</span> <span class=n>r</span><span class=o>.</span><span class=n>status_code</span>
+<span class=mi>200</span>
+<span class=o>&gt;&gt;&gt;</span> <span class=n>r</span><span class=o>.</span><span class=n>http_version</span>
+<span class=s1>'HTTP/1.1'</span>
+<span class=o>&gt;&gt;&gt;</span> <span class=n>r</span><span class=o>.</span><span class=n>headers</span><span class=p>[</span><span class=s1>'content-type'</span><span class=p>]</span>
+<span class=s1>'text/html; charset=UTF-8'</span>
+<span class=o>&gt;&gt;&gt;</span> <span class=n>r</span><span class=o>.</span><span class=n>text</span>
+<span class=s1>'&lt;!doctype html&gt;</span><span class=se>\n</span><span class=s1>&lt;html&gt;</span><span class=se>\n</span><span class=s1>&lt;head&gt;</span><span class=se>\n</span><span class=s1>&lt;title&gt;Example Domain&lt;/title&gt;...'</span>
+</pre>
+<h2>Features</h2>
+<p>HTTPX builds on the well-established usability of <code>requests</code>, and gives you:</p>
+<ul>
+<li>A requests-compatible API wherever possible.</li>
+<li>HTTP/2 and HTTP/1.1 support.</li>
+<li>Ability to <a href="https://www.encode.io/httpx/advanced/#calling-into-python-web-apps" rel=nofollow>make requests directly to ASGI applications</a>.</li>
+<li>Strict timeouts everywhere.</li>
+<li>Fully type annotated.</li>
+<li>100% test coverage.</li>
+</ul>
+<p>Plus all the standard features of <code>requests</code>...</p>
+<ul>
+<li>International Domains and URLs</li>
+<li>Keep-Alive &amp; Connection Pooling</li>
+<li>Sessions with Cookie Persistence</li>
+<li>Browser-style SSL Verification</li>
+<li>Basic/Digest Authentication</li>
+<li>Elegant Key/Value Cookies</li>
+<li>Automatic Decompression</li>
+<li>Automatic Content Decoding</li>
+<li>Unicode Response Bodies</li>
+<li>Multipart File Uploads</li>
+<li>HTTP(S) Proxy Support</li>
+<li>Connection Timeouts</li>
+<li>Streaming Downloads</li>
+<li>.netrc Support</li>
+<li>Chunked Requests</li>
+</ul>
+<h2>Installation</h2>
+<p>Install with pip:</p>
+<pre>$ pip install httpx
+</pre>
+<p>httpx requires Python 3.6+</p>
+<h2>Documentation</h2>
+<p>Project documentation is available at <a href="https://www.encode.io/httpx/" rel=nofollow>www.encode.io/httpx/</a>.</p>
+<p>For a run-through of all the basics, head over to the <a href="https://www.encode.io/httpx/quickstart/" rel=nofollow>QuickStart</a>.</p>
+<p>For more advanced topics, see the <a href="https://www.encode.io/httpx/advanced/" rel=nofollow>Advanced Usage</a> section.</p>
+<p>The <a href="https://www.encode.io/httpx/api/" rel=nofollow>Developer Interface</a> provides a comprehensive API reference.</p>
+<h2>Contribute</h2>
+<p>If you want to contribute with HTTPX check out the <a href="https://www.encode.io/httpx/contributing/" rel=nofollow>Contributing Guide</a> to learn how to start.</p>
+<h2>Dependencies</h2>
+<p>The httpx project relies on these excellent libraries:</p>
+<ul>
+<li><code>h2</code> - HTTP/2 support.</li>
+<li><code>h11</code> - HTTP/1.1 support.</li>
+<li><code>certifi</code> - SSL certificates.</li>
+<li><code>chardet</code> - Fallback auto-detection for response encoding.</li>
+<li><code>hstspreload</code> - determines whether IDNA-encoded host should be only accessed via HTTPS.</li>
+<li><code>idna</code> - Internationalized domain name support.</li>
+<li><code>rfc3986</code> - URL parsing &amp; normalization.</li>
+<li><code>sniffio</code> - Async library autodetection.</li>
+<li><code>brotlipy</code> - Decoding for "brotli" compressed responses. <em>(Optional)</em></li>
+</ul>
+<p>A huge amount of credit is due to <code>requests</code> for the API layout that
+much of this work follows, as well as to <code>urllib3</code> for plenty of design
+inspiration around the lower-level networking details.</p>
+<p align=center>— ⭐️ —</p>
+<p align=center><i>HTTPX is <a href="https://github.com/encode/httpx/blob/master/LICENSE.md" rel=nofollow>BSD licensed</a> code. Designed &amp; built in Brighton, England.</i></p>
+<h1>Changelog</h1>
+<p>All notable changes to this project will be documented in this file.</p>
+<p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/" rel=nofollow>Keep a Changelog</a>.</p>
+<h2>0.9.4 (December 12th, 2019)</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Added expiry to Keep-Alive connections, resolving issues with acquiring connections. (Pull #627)</li>
+<li>Increased flow control windows on HTTP/2, resolving download speed issues. (Pull #629)</li>
+</ul>
+<h2>0.9.3 (December 7th, 2019)</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed HTTP/2 with autodetection backend. (Pull #614)</li>
+</ul>
+<h2>0.9.2 (December 7th, 2019)</h2>
+<ul>
+<li>Released due to packaging build artifact.</li>
+</ul>
+<h2>0.9.1 (December 6th, 2019)</h2>
+<ul>
+<li>Released due to packaging build artifact.</li>
+</ul>
+<h2>0.9.0 (December 6th, 2019)</h2>
+<p>The 0.9 releases brings some major new features, including:</p>
+<ul>
+<li>A new streaming API.</li>
+<li>Autodetection of either asyncio or trio.</li>
+<li>Nicer timeout configuration.</li>
+<li>HTTP/2 support off by default, but can be enabled.</li>
+</ul>
+<p>We've also removed all private types from the top-level package export.</p>
+<p>In order to ensure you are only ever working with public API you should make
+sure to only import the top-level package eg. <code>import httpx</code>, rather than
+importing modules within the package.</p>
+<h3>Added</h3>
+<ul>
+<li>Added concurrency backend autodetection. (Pull #585)</li>
+<li>Added <code>Client(backend='trio')</code> and <code>Client(backend='asyncio')</code> API. (Pull #585)</li>
+<li>Added <code>response.stream_lines()</code> API. (Pull #575)</li>
+<li>Added <code>response.is_error</code> API. (Pull #574)</li>
+<li>Added support for <code>timeout=Timeout(5.0, connect_timeout=60.0)</code> styles. (Pull #593)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Requests or Clients with <code>timeout=None</code> now correctly always disable timeouts. (Pull #592)</li>
+<li>Request 'Authorization' headers now have priority over <code>.netrc</code> authentication info. (Commit 095b691)</li>
+<li>Files without a filename no longer set a Content-Type in multipart data. (Commit ed94950)</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Added <code>httpx.stream()</code> API. Using <code>stream=True</code> now results in a warning. (Pull #600, #610)</li>
+<li>HTTP/2 support is switched to "off by default", but can be enabled explicitly. (Pull #584)</li>
+<li>Switched to <code>Client(http2=True)</code> API from <code>Client(http_versions=["HTTP/1.1", "HTTP/2"])</code>. (Pull #586)</li>
+<li>Removed all private types from the top-level package export. (Pull #608)</li>
+<li>The SSL configuration settings of <code>verify</code>, <code>cert</code>, and <code>trust_env</code> now raise warnings if used per-request when using a Client instance. They should always be set on the Client instance itself. (Pull #597)</li>
+<li>Use plain strings "TUNNEL_ONLY" or "FORWARD_ONLY" on the HTTPProxy <code>proxy_mode</code> argument. The <code>HTTPProxyMode</code> enum still exists, but its usage will raise warnings. (#610)</li>
+<li>Pool timeouts are now on the timeout configuration, not the pool limits configuration. (Pull #563)</li>
+<li>The timeout configuration is now named <code>httpx.Timeout(...)</code>, not <code>httpx.TimeoutConfig(...)</code>. The old version currently remains as a synonym for backwards compatability.  (Pull #591)</li>
+</ul>
+<h2>0.8.0 (November 27, 2019)</h2>
+<h3>Removed</h3>
+<ul>
+<li>The synchronous API has been removed, in order to allow us to fundamentally change how we approach supporting both sync and async variants. (See #588 for more details.)</li>
+</ul>
+<h2>0.7.8 (November 17, 2019)</h2>
+<h3>Added</h3>
+<ul>
+<li>Add support for proxy tunnels for Python 3.6 + asyncio. (Pull #521)</li>
+</ul>
+<h2>0.7.7 (November 15, 2019)</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Resolve an issue with cookies behavior on redirect requests. (Pull #529)</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li>Add request/response DEBUG logs. (Pull #502)</li>
+<li>Use TRACE log level for low level info. (Pull #500)</li>
+</ul>
+<h2>0.7.6 (November 2, 2019)</h2>
+<h3>Removed</h3>
+<ul>
+<li>Drop <code>proxies</code> parameter from the high-level API. (Pull #485)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Tweak multipart files: omit null filenames, add support for <code>str</code> file contents. (Pull #482)</li>
+<li>Cache NETRC authentication per-client. (Pull #400)</li>
+<li>Rely on <code>getproxies</code> for all proxy environment variables. (Pull #470)</li>
+<li>Wait for the <code>asyncio</code> stream to close when closing a connection. (Pull #494)</li>
+</ul>
+<h2>0.7.5 (October 10, 2019)</h2>
+<h3>Added</h3>
+<ul>
+<li>Allow lists of values to be passed to <code>params</code>. (Pull #386)</li>
+<li><code>ASGIDispatch</code>, <code>WSGIDispatch</code> are now available in the <code>httpx.dispatch</code> namespace. (Pull #407)</li>
+<li><code>HTTPError</code> is now available in the <code>httpx</code> namespace.  (Pull #421)</li>
+<li>Add support for <code>start_tls()</code> to the Trio concurrency backend. (Pull #467)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Username and password are no longer included in the <code>Host</code> header when basic authentication
+credentials are supplied via the URL. (Pull #417)</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li>The <code>.delete()</code> function no longer has <code>json</code>, <code>data</code>, or <code>files</code> parameters
+to match the expected semantics of the <code>DELETE</code> method. (Pull #408)</li>
+<li>Removed the <code>trio</code> extra. Trio support is detected automatically. (Pull #390)</li>
+</ul>
+<h2>0.7.4 (September 25, 2019)</h2>
+<h3>Added</h3>
+<ul>
+<li>Add Trio concurrency backend. (Pull #276)</li>
+<li>Add <code>params</code> parameter to <code>Client</code> for setting default query parameters. (Pull #372)</li>
+<li>Add support for <code>SSL_CERT_FILE</code> and <code>SSL_CERT_DIR</code> environment variables. (Pull #307)</li>
+<li>Add debug logging to calls into ASGI apps. (Pull #371)</li>
+<li>Add debug logging to SSL configuration. (Pull #378)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fix a bug when using <code>Client</code> without timeouts in Python 3.6. (Pull #383)</li>
+<li>Propagate <code>Client</code> configuration to HTTP proxies. (Pull #377)</li>
+</ul>
+<h2>0.7.3 (September 20, 2019)</h2>
+<h3>Added</h3>
+<ul>
+<li>HTTP Proxy support. (Pulls #259, #353)</li>
+<li>Add Digest authentication. (Pull #332)</li>
+<li>Add <code>.build_request()</code> method to <code>Client</code> and <code>AsyncClient</code>. (Pull #319)</li>
+<li>Add <code>.elapsed</code> property on responses. (Pull #351)</li>
+<li>Add support for <code>SSLKEYLOGFILE</code> in Python 3.8b4+. (Pull #301)</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li>Drop NPN support for HTTP version negotiation. (Pull #314)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fix distribution of type annotations for mypy (Pull #361).</li>
+<li>Set <code>Host</code> header when redirecting cross-origin. (Pull #321)</li>
+<li>Drop <code>Content-Length</code> headers on <code>GET</code> redirects. (Pull #310)</li>
+<li>Raise <code>KeyError</code> if header isn't found in <code>Headers</code>. (Pull #324)</li>
+<li>Raise <code>NotRedirectResponse</code> in <code>response.next()</code> if there is no redirection to perform. (Pull #297)</li>
+<li>Fix bug in calculating the HTTP/2 maximum frame size. (Pull #153)</li>
+</ul>
+<h2>0.7.2 (August 28, 2019)</h2>
+<ul>
+<li>Enforce using <code>httpx.AsyncioBackend</code> for the synchronous client. (Pull #232)</li>
+<li><code>httpx.ConnectionPool</code> will properly release a dropped connection. (Pull #230)</li>
+<li>Remove the <code>raise_app_exceptions</code> argument from <code>Client</code>. (Pull #238)</li>
+<li><code>DecodeError</code> will no longer be raised for an empty body encoded with Brotli. (Pull #237)</li>
+<li>Added <code>http_versions</code> parameter to <code>Client</code>. (Pull #250)</li>
+<li>Only use HTTP/1.1 on short-lived connections like <code>httpx.get()</code>. (Pull #284)</li>
+<li>Convert <code>Client.cookies</code> and <code>Client.headers</code> when set as a property. (Pull #274)</li>
+<li>Setting <code>HTTPX_DEBUG=1</code> enables debug logging on all requests. (Pull #277)</li>
+</ul>
+<h2>0.7.1 (August 18, 2019)</h2>
+<ul>
+<li>Include files with source distribution to be installable. (Pull #233)</li>
+</ul>
+<h2>0.7.0 (August 17, 2019)</h2>
+<ul>
+<li>Add the <code>trust_env</code> property to <code>BaseClient</code>. (Pull #187)</li>
+<li>Add the <code>links</code> property to <code>BaseResponse</code>. (Pull #211)</li>
+<li>Accept <code>ssl.SSLContext</code> instances into <code>SSLConfig(verify=...)</code>. (Pull #215)</li>
+<li>Add <code>Response.stream_text()</code> with incremental encoding detection. (Pull #183)</li>
+<li>Properly updated the <code>Host</code> header when a redirect changes the origin. (Pull #199)</li>
+<li>Ignore invalid <code>Content-Encoding</code> headers. (Pull #196)</li>
+<li>Use <code>~/.netrc</code> and <code>~/_netrc</code> files by default when <code>trust_env=True</code>. (Pull #189)</li>
+<li>Create exception base class <code>HTTPError</code> with <code>request</code> and <code>response</code> properties. (Pull #162)</li>
+<li>Add HSTS preload list checking within <code>BaseClient</code> to upgrade HTTP URLs to HTTPS. (Pull #184)</li>
+<li>Switch IDNA encoding from IDNA 2003 to IDNA 2008. (Pull #161)</li>
+<li>Expose base classes for alternate concurrency backends. (Pull #178)</li>
+<li>Improve Multipart parameter encoding. (Pull #167)</li>
+<li>Add the <code>headers</code> proeprty to <code>BaseClient</code>. (Pull #159)</li>
+<li>Add support for Google's <code>brotli</code> library. (Pull #156)</li>
+<li>Remove deprecated TLS versions (TLSv1 and TLSv1.1) from default <code>SSLConfig</code>. (Pull #155)</li>
+<li>Fix <code>URL.join(...)</code> to work similarly to RFC 3986 URL joining. (Pull #144)</li>
+</ul>
+<h2>0.6.8 (July 25, 2019)</h2>
+<ul>
+<li>Check for disconnections when searching for an available
+connection in <code>ConnectionPool.keepalive_connections</code> (Pull #145)</li>
+<li>Allow string comparison for <code>URL</code> objects (Pull #139)</li>
+<li>Add HTTP status codes 418 and 451 (Pull #135)</li>
+<li>Add support for client certificate passwords (Pull #118)</li>
+<li>Enable post-handshake client cert authentication for TLSv1.3 (Pull #118)</li>
+<li>Disable using <code>commonName</code> for hostname checking for OpenSSL 1.1.0+ (Pull #118)</li>
+<li>Detect encoding for <code>Response.json()</code> (Pull #116)</li>
+</ul>
+<h2>0.6.7 (July 8, 2019)</h2>
+<ul>
+<li>Check for connection aliveness on re-acquiry (Pull #111)</li>
+</ul>
+<h2>0.6.6 (July 3, 2019)</h2>
+<ul>
+<li>Improve <code>USER_AGENT</code> (Pull #110)</li>
+<li>Add <code>Connection: keep-alive</code> by default to HTTP/1.1 connections. (Pull #110)</li>
+</ul>
+<h2>0.6.5 (June 27, 2019)</h2>
+<ul>
+<li>Include <code>Host</code> header by default. (Pull #109)</li>
+<li>Improve HTTP protocol detection. (Pull #107)</li>
+</ul>
+<h2>0.6.4 (June 25, 2019)</h2>
+<ul>
+<li>Implement read and write timeouts (Pull #104)</li>
+</ul>
+<h2>0.6.3 (June 24, 2019)</h2>
+<ul>
+<li>Handle early connection closes (Pull #103)</li>
+</ul>
+<h2>0.6.2 (June 23, 2019)</h2>
+<ul>
+<li>Use urllib3's <code>DEFAULT_CIPHERS</code> for the <code>SSLConfig</code> object. (Pull #100)</li>
+</ul>
+<h2>0.6.1 (June 21, 2019)</h2>
+<ul>
+<li>Add support for setting a <code>base_url</code> on the <code>Client</code>.</li>
+</ul>
+<h2>0.6.0 (June 21, 2019)</h2>
+<ul>
+<li>Honor <code>local_flow_control_window</code> for HTTP/2 connections (Pull #98)</li>
+</ul>
+
+          </div>
+          
+        </div>
+
+        
+        <div id="data" data-target="project-tabs.content" class="vertical-tabs__content" role="tabpanel" aria-labelledby="mobile-data-tab" tabindex="-1">
+          <h2 class="page-title">Project details</h2>
+          
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Project links</h3>
+  <ul class="vertical-tabs__list">
+    
+    
+    <li>
+      <a class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--condensed" href="https://github.com/encode/httpx" rel="nofollow">
+        
+
+
+  
+
+
+<i class="fas fa-home" aria-hidden="true"></i>Homepage
+      </a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Statistics</h3>
+  
+  <div class="github-repo-info hidden" data-url="https://api.github.com/repos/encode/httpx">
+    GitHub statistics:
+    <ul class="vertical-tabs__list">
+      <li>
+        <a class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--condensed github-repo-info__item"
+           data-key="html_url" data-attr="href" data-supplement="/stargazers" rel="noopener"
+           target="_blank">
+          <i class="fa fa-star" aria-hidden="true"></i>
+          <strong>Stars:</strong>
+          <span class="github-repo-info__item" data-key="stargazers_count"></span>
+        </a>
+      </li>
+      <li>
+        <a class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--condensed github-repo-info__item"
+           data-key="html_url" data-attr="href" data-supplement="/network" rel="noopener"
+           target="_blank">
+          <i class="fa fa-code-branch" aria-hidden="true"></i>
+          <strong>Forks:</strong>
+          <span class="github-repo-info__item" data-key="forks_count"></span>
+        </a>
+      </li>
+      <li>
+        <a class="vertical-tabs__tab vertical-tabs__tab--with-icon vertical-tabs__tab--condensed github-repo-info__item"
+           data-key="html_url" data-attr="href" data-supplement="/issues" rel="noopener"
+           target="_blank">
+          <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+          <strong>Open issues/PRs:</strong>
+          <span class="github-repo-info__item" data-key="open_issues_count"></span>
+        </a>
+      <li>
+    </ul>
+  </div>
+  
+  <p>
+    View statistics for this project via <a href="https://libraries.io/pypi/httpx" title="External link" target="_blank" rel="noopener">Libraries.io</a>, or by using <a href="https://packaging.python.org/guides/analyzing-pypi-package-downloads/" target="_blank" rel="noopener">our public dataset on Google BigQuery</a>
+  </p>
+</div>
+
+
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Meta</h3>
+  
+  <p><strong>License:</strong> BSD License (BSD)</p>
+  
+  
+    <p><strong>Author:</strong> <a href="mailto:tom@tomchristie.com">Tom Christie</a></p>
+  
+  
+  
+  
+  <p>
+    <strong>Requires:</strong> Python &gt;=3.6
+  </p>
+  
+</div>
+
+
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Maintainers</h3>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/florimondmanca/" aria-label="florimondmanca">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/b596e6add5de131d09844530c0f1e92051c11998/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64316431326438323538363262656462663965316662353865306531333265363f73697a653d3530" height="50" width="50" alt="Avatar for florimondmanca from gravatar.com" title="Avatar for florimondmanca from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          florimondmanca
+        </span>
+      </a>
+    </span>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/kislyuk/" aria-label="kislyuk">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/e48e7c196fce1bc819483c2ab6891ee7cb01e220/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64333864353063313339383565633161363137346630393639396466643430303f73697a653d3530" height="50" width="50" alt="Avatar for kislyuk from gravatar.com" title="Avatar for kislyuk from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          kislyuk
+        </span>
+      </a>
+    </span>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/SethMichaelLarson/" aria-label="SethMichaelLarson">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/dc43981f5757286ff5897ed16e684114c04e5ebe/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f36363338616366646239633539373964313162343331323938343239326335353f73697a653d3530" height="50" width="50" alt="Avatar for SethMichaelLarson from gravatar.com" title="Avatar for SethMichaelLarson from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          SethMichaelLarson
+        </span>
+      </a>
+    </span>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/tomchristie/" aria-label="tomchristie">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/a8f78a761d2c5c6b35a809d1157c205ff23df710/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f63343938323134626332386632386236313231323136396463633337326662663f73697a653d3530" height="50" width="50" alt="Avatar for tomchristie from gravatar.com" title="Avatar for tomchristie from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          tomchristie
+        </span>
+      </a>
+    </span>
+  
+    
+    <span class="sidebar-section__maintainer">
+      <a href="/user/yeraydiazdiaz/" aria-label="yeraydiazdiaz">
+        <span class="sidebar-section__user-gravatar">
+          <img src="https://warehouse-camo.cmh1.psfhosted.org/e437afd3848dfbfd007211361b0ef53c67d19256/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f36356230363735646164306165336132343634346639613930326533386261303f73697a653d3530" height="50" width="50" alt="Avatar for yeraydiazdiaz from gravatar.com" title="Avatar for yeraydiazdiaz from gravatar.com">
+        </span>
+        <span class="sidebar-section__user-gravatar-text">
+          yeraydiazdiaz
+        </span>
+      </a>
+    </span>
+  
+</div>
+
+
+<div class="sidebar-section">
+  <h3 class="sidebar-section__title">Classifiers</h3>
+  <ul class="sidebar-section__classifiers">
+    
+    <li>
+      <strong>Development Status</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Development+Status+%3A%3A+3+-+Alpha">
+            3 - Alpha
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Environment</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Environment+%3A%3A+Web+Environment">
+            Web Environment
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Framework</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Framework+%3A%3A+AsyncIO">
+            AsyncIO
+          </a>
+        </li>
+        
+        <li>
+          <a href="/search/?c=Framework+%3A%3A+Trio">
+            Trio
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Intended Audience</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Intended+Audience+%3A%3A+Developers">
+            Developers
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>License</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=License+%3A%3A+OSI+Approved+%3A%3A+BSD+License">
+            OSI Approved :: BSD License
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Operating System</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Operating+System+%3A%3A+OS+Independent">
+            OS Independent
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Programming Language</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3">
+            Python :: 3
+          </a>
+        </li>
+        
+        <li>
+          <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.6">
+            Python :: 3.6
+          </a>
+        </li>
+        
+        <li>
+          <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.7">
+            Python :: 3.7
+          </a>
+        </li>
+        
+        <li>
+          <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.8">
+            Python :: 3.8
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li>
+      <strong>Topic</strong>
+      <ul>
+        
+        <li>
+          <a href="/search/?c=Topic+%3A%3A+Internet+%3A%3A+WWW%2FHTTP">
+            Internet :: WWW/HTTP
+          </a>
+        </li>
+        
+      </ul>
+    </li>
+    
+  </ul>
+</div>
+
+          <br>
+        </div>
+
+        
+        <div id="history" data-target="project-tabs.content" class="vertical-tabs__content" role="tabpanel" aria-labelledby="history-tab mobile-history-tab" tabindex="-1">
+          <h2 class="page-title split-layout">
+            <span>Release history</span>
+            <a class="reset-text margin-top" href="/help/#project-release-notifications">Release notifications</a>
+          </h2>
+
+          <div class="release-timeline">
+            
+            
+            
+            
+            <div class="release release--latest release--current">
+              <div class="release__meta">
+                
+                <span class="badge">This version</span>
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/blue-cube.e6165d35.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.9.4/">
+                <p class="release__version">
+                  0.9.4 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-12-13T10:45:04+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Dec 13, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.9.3/">
+                <p class="release__version">
+                  0.9.3 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-12-07T09:08:24+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Dec 7, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.9.2/">
+                <p class="release__version">
+                  0.9.2 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-12-07T08:50:00+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Dec 7, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.9.1/">
+                <p class="release__version">
+                  0.9.1 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-12-06T17:46:40+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Dec 6, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.9.0/">
+                <p class="release__version">
+                  0.9.0 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-12-06T15:33:30+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Dec 6, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.8.0/">
+                <p class="release__version">
+                  0.8.0 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-11-27T13:35:12+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Nov 27, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.8/">
+                <p class="release__version">
+                  0.7.8 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-11-19T21:06:50+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Nov 19, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.7/">
+                <p class="release__version">
+                  0.7.7 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-11-15T21:56:58+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Nov 15, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.6/">
+                <p class="release__version">
+                  0.7.6 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-11-02T11:10:24+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Nov 2, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.5/">
+                <p class="release__version">
+                  0.7.5 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-10-10T14:20:49+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Oct 10, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.4/">
+                <p class="release__version">
+                  0.7.4 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-09-26T11:51:08+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Sep 26, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.3/">
+                <p class="release__version">
+                  0.7.3 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-09-20T19:06:58+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Sep 20, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.2/">
+                <p class="release__version">
+                  0.7.2 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-08-29T12:21:48+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Aug 29, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.1/">
+                <p class="release__version">
+                  0.7.1 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-08-18T10:21:32+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Aug 18, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.7.0/">
+                <p class="release__version">
+                  0.7.0 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-08-17T20:15:27+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Aug 17, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.6.8/">
+                <p class="release__version">
+                  0.6.8 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-07-25T21:53:58+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Jul 25, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.6.7/">
+                <p class="release__version">
+                  0.6.7 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2019-07-19T14:23:35+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Jul 19, 2019
+</time>
+                </p>
+              </a>
+            </div>
+            
+            
+            <div class="release release--oldest">
+              <div class="release__meta">
+                
+              </div>
+
+              <div class="release__graphic">
+                
+                <div class="release__line"></div>
+                
+                
+                <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.8c3a6fe9.svg">
+                
+              </div>
+
+              <a class="card release__card" href="/project/httpx/0.0.1/">
+                <p class="release__version">
+                  0.0.1 
+                </p>
+                <p class="release__version-date">
+                  <time datetime="2015-03-18T02:22:26+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Mar 18, 2015
+</time>
+                </p>
+              </a>
+            </div>
+            
+          </div>
+        </div>
+
+        
+          
+          <div id="files" data-target="project-tabs.content" class="vertical-tabs__content" role="tabpanel" aria-labelledby="files-tab mobile-files-tab" tabindex="-1">
+            <h2 class="page-title">Download files</h2>
+            <p>Download the file for your platform. If you're not sure which to choose, learn more about <a href="https://packaging.python.org/installing/" title="External link" target="_blank" rel="noopener">installing packages</a>.</p>
+
+            <table class="table table--downloads">
+              <caption class="sr-only">Files for httpx, version 0.9.4</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Filename, size</th>
+                  <th scope="col">File type</th>
+                  <th scope="col">Python version</th>
+                  <th scope="col">Upload date</th>
+                  <th scope="col" class="table__align-right">Hashes</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                <tr>
+                  <th scope="row">
+                    <span class="table__mobile-label">Filename, size</span>
+                    <a href="https://files.pythonhosted.org/packages/53/2c/6a974f56d778d658fe166ba7cccaa52cdb2287f72c4132baff82d4eae786/httpx-0.9.4-py2.py3-none-any.whl">
+                      httpx-0.9.4-py2.py3-none-any.whl
+                    </a>
+                     (63.4 kB)
+                  </th>
+                  <td>
+                    <span class="table__mobile-label">File type</span>
+                    Wheel
+                  </td>
+                  <td>
+                    <span class="table__mobile-label">Python version</span>
+                    
+                      py2.py3
+                    
+                  </td>
+                  <td>
+                    <span class="table__mobile-label">Upload date</span>
+                    <time datetime="2019-12-13T10:45:04+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Dec 13, 2019
+</time>
+                  </td>
+                  <td class="table__align-right">
+                    <span class="table__mobile-label table__mobile-label--hashes">Hashes</span>
+                    <a href="#copy-hash-modal-1b1b23cd-f781-443d-bf35-cd0a8edb0134" class="button button--small button--primary">
+                      View <span>hashes</span>
+                    </a>
+                  </td>
+                </tr>
+                
+                <tr>
+                  <th scope="row">
+                    <span class="table__mobile-label">Filename, size</span>
+                    <a href="https://files.pythonhosted.org/packages/cd/af/02501eca4a2c84a6f86766448057e4673829b282ca2d60eea140ea0c5d48/httpx-0.9.4.tar.gz">
+                      httpx-0.9.4.tar.gz
+                    </a>
+                     (55.0 kB)
+                  </th>
+                  <td>
+                    <span class="table__mobile-label">File type</span>
+                    Source
+                  </td>
+                  <td>
+                    <span class="table__mobile-label">Python version</span>
+                    
+                      None
+                    
+                  </td>
+                  <td>
+                    <span class="table__mobile-label">Upload date</span>
+                    <time datetime="2019-12-13T10:45:06+0000" data-controller="localized-time" data-localized-time-relative="true" data-localized-time-show-time="false">
+  Dec 13, 2019
+</time>
+                  </td>
+                  <td class="table__align-right">
+                    <span class="table__mobile-label table__mobile-label--hashes">Hashes</span>
+                    <a href="#copy-hash-modal-b4d1995b-edf4-4a73-8bbf-9add485ec659" class="button button--small button--primary">
+                      View <span>hashes</span>
+                    </a>
+                  </td>
+                </tr>
+                
+              </tbody>
+            </table>
+          </div>
+
+          
+          <div id="copy-hash-modal-1b1b23cd-f781-443d-bf35-cd0a8edb0134" class="modal modal--wide">
+  <div class="modal__content" role="dialog">
+    <a href="#modal-close" title="Close" class="modal__close">
+      <i class="fa fa-times" aria-hidden="true"></i>
+      <span class="sr-only">Close</span>
+    </a>
+    <div class="modal__body">
+      <h3 class="modal__title">
+        <a href="https://pip.pypa.io/en/stable/reference/pip_install/#hash-checking-mode" title="External link" target="_blank" rel="noopener">Hashes</a> for httpx-0.9.4-py2.py3-none-any.whl
+      </h3>
+      <table class="table table--hashes">
+        <caption class="sr-only">Hashes for httpx-0.9.4-py2.py3-none-any.whl</caption>
+        <thead>
+          <tr>
+            <th scope="col">Algorithm</th>
+            <th scope="col">Hash digest</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">SHA256</th>
+            <td><code>29925af1ce59a24feded35f37fbfdc77e9cfb90afa2aeef93967ebcc282f9aaf</code></td>
+            <td class="table__align-right">
+              <button type="button" class="button button--small copy-tooltip copy-tooltip-w" data-tooltip-label="Copy to clipboard" data-clipboard-text="29925af1ce59a24feded35f37fbfdc77e9cfb90afa2aeef93967ebcc282f9aaf">
+                Copy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">MD5</th>
+            <td><code>597ca346379701a6655ec7d4aa6b9ae3</code></td>
+            <td class="table__align-right">
+              <button type="button" class="button button--small copy-tooltip copy-tooltip-w" data-tooltip-label="Copy to clipboard" data-clipboard-text="597ca346379701a6655ec7d4aa6b9ae3">
+                Copy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">BLAKE2-256</th>
+            <td><code>532c6a974f56d778d658fe166ba7cccaa52cdb2287f72c4132baff82d4eae786</code></td>
+            <td class="table__align-right">
+              <button type="button" class="button button--small copy-tooltip copy-tooltip-w" data-tooltip-label="Copy to clipboard" data-clipboard-text="532c6a974f56d778d658fe166ba7cccaa52cdb2287f72c4132baff82d4eae786">
+                Copy
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="modal__footer">
+      <a href="#modal-close" class="button button--primary modal__action">Close</a>
+    </div>
+  </div>
+</div>
+          
+          <div id="copy-hash-modal-b4d1995b-edf4-4a73-8bbf-9add485ec659" class="modal modal--wide">
+  <div class="modal__content" role="dialog">
+    <a href="#modal-close" title="Close" class="modal__close">
+      <i class="fa fa-times" aria-hidden="true"></i>
+      <span class="sr-only">Close</span>
+    </a>
+    <div class="modal__body">
+      <h3 class="modal__title">
+        <a href="https://pip.pypa.io/en/stable/reference/pip_install/#hash-checking-mode" title="External link" target="_blank" rel="noopener">Hashes</a> for httpx-0.9.4.tar.gz
+      </h3>
+      <table class="table table--hashes">
+        <caption class="sr-only">Hashes for httpx-0.9.4.tar.gz</caption>
+        <thead>
+          <tr>
+            <th scope="col">Algorithm</th>
+            <th scope="col">Hash digest</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">SHA256</th>
+            <td><code>5b924ac314f1a80ea98dda975d26aac6cf9c3e7cc48cb5c0ba2ca8bb4fca543d</code></td>
+            <td class="table__align-right">
+              <button type="button" class="button button--small copy-tooltip copy-tooltip-w" data-tooltip-label="Copy to clipboard" data-clipboard-text="5b924ac314f1a80ea98dda975d26aac6cf9c3e7cc48cb5c0ba2ca8bb4fca543d">
+                Copy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">MD5</th>
+            <td><code>d3ac8f0ea4b3e76ca58cc36d7e0a357a</code></td>
+            <td class="table__align-right">
+              <button type="button" class="button button--small copy-tooltip copy-tooltip-w" data-tooltip-label="Copy to clipboard" data-clipboard-text="d3ac8f0ea4b3e76ca58cc36d7e0a357a">
+                Copy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">BLAKE2-256</th>
+            <td><code>cdaf02501eca4a2c84a6f86766448057e4673829b282ca2d60eea140ea0c5d48</code></td>
+            <td class="table__align-right">
+              <button type="button" class="button button--small copy-tooltip copy-tooltip-w" data-tooltip-label="Copy to clipboard" data-clipboard-text="cdaf02501eca4a2c84a6f86766448057e4673829b282ca2d60eea140ea0c5d48">
+                Copy
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="modal__footer">
+      <a href="#modal-close" class="button button--primary modal__action">Close</a>
+    </div>
+  </div>
+</div>
+          
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer__logo">
+        <img src="/static/images/white-cube.8c3a6fe9.svg" alt="" class="-js-white-cube">
+      </div>
+
+      <div class="footer__menus">
+        <div class="footer__menu">
+          <h2>Help</h2>
+          <nav aria-label="Help navigation">
+            <ul>
+              <li><a href="https://packaging.python.org/installing/" title="External link" target="_blank" rel="noopener">Installing packages</a></li>
+              <li><a href="https://packaging.python.org/tutorials/packaging-projects/" title="External link" target="_blank" rel="noopener">Uploading packages</a></li>
+              <li><a href="https://packaging.python.org/" title="External link" target="_blank" rel="noopener">User guide</a></li>
+              <li><a href="/help/">FAQs</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="footer__menu">
+          <h2>About PyPI</h2>
+          <nav aria-label="About PyPI navigation">
+            <ul>
+              <li><a href="https://twitter.com/PyPI" title="External link" target="_blank" rel="noopener">PyPI on Twitter</a></li>
+              <li><a href="https://dtdg.co/pypi" title="External link" target="_blank" rel="noopener">Infrastructure dashboard</a></li>
+              <li><a href="https://www.python.org/dev/peps/pep-0541/" title="External link" target="_blank" rel="noopener">Package index name retention</a></li>
+              <li><a href="/sponsors/">Our sponsors</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="footer__menu">
+          <h2>Contributing to PyPI</h2>
+          <nav aria-label="How to contribute navigation">
+            <ul>
+              <li><a href="/help/#feedback">Bugs and feedback</a></li>
+              <li><a href="https://github.com/pypa/warehouse" title="External link" target="_blank" rel="noopener">Contribute on GitHub</a></li>
+              <li><a href="https://hosted.weblate.org/projects/pypa/warehouse/" title="External link" target="_blank" rel="noopener">Translate PyPI</a></li>
+              <li><a href="https://github.com/pypa/warehouse/graphs/contributors" title="External link" target="_blank" rel="noopener">Development credits</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="footer__menu">
+          <h2>Using PyPI</h2>
+          <nav aria-label="Using PyPI navigation">
+            <ul>
+              <li><a href="https://www.pypa.io/en/latest/code-of-conduct/" title="External link" target="_blank" rel="noopener">Code of conduct</a></li>
+              <li><a href="/security/">Report security issue</a></li>
+              <li><a href="https://www.python.org/privacy/" title="External link" target="_blank" rel="noopener">Privacy policy</a></li>
+              <li><a href="/policy/terms-of-use/">Terms of use</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <hr class="footer__divider">
+
+      <div class="footer__text">
+        
+        <p>Status: <a href="https://status.python.org/" title="External link" target="_blank" rel="noopener">
+          <span data-statuspage-domain="https://2p66nmmycsj3.statuspage.io">all systems operational</span></a>
+        </p>
+        
+        <p>
+          Developed and maintained by the Python community, for the Python community.
+          <br>
+          <a href="https://donate.pypi.org">Donate today!</a>
+        </p>
+        <p>© 2019 <a href="https://www.python.org/psf/" title="External link" target="_blank" rel="noopener">Python Software Foundation</a><br>
+          <a href="/sitemap/">Site map</a>
+        </p>
+      </div>
+
+      <div class="centered hide-on-desktop">
+        <button type="button" class="button button--switch-to-desktop hidden" data-target="viewport-toggle.switchToDesktop" data-action="viewport-toggle#switchToDesktop">
+          Switch to desktop version
+        </button>
+      </div>
+    </footer>
+
+
+    <div class="language-switcher">
+      <form action="/locale/">
+        <ul>
+          
+          <li>
+            <button class="language-switcher__selected" name="locale_id" value="en" type="submit">English</button>
+          </li>
+          
+          <li>
+            <button class="" name="locale_id" value="es" type="submit">español</button>
+          </li>
+          
+          <li>
+            <button class="" name="locale_id" value="fr" type="submit">français</button>
+          </li>
+          
+          <li>
+            <button class="" name="locale_id" value="ja" type="submit">日本語</button>
+          </li>
+          
+          <li>
+            <button class="" name="locale_id" value="pt_BR" type="submit">Português Brasileiro</button>
+          </li>
+          
+          <li>
+            <button class="" name="locale_id" value="uk" type="submit">Українська</button>
+          </li>
+          
+          <li>
+            <button class="" name="locale_id" value="el" type="submit">Ελληνικά</button>
+          </li>
+          
+          <li>
+            <button class="" name="locale_id" value="de" type="submit">Deutsch</button>
+          </li>
+          
+        </ul>
+      </form>
+    </div>
+
+
+    
+
+<div class="sponsors">
+  <p class="sponsors__title">Supported by</p>
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://www.elastic.co/">
+        <img class="sponsors__image" alt="Elastic" src="/static/images/sponsors/white/elastic.a912fb87.png">
+        <span class="sponsors__name">Elastic</span>
+        <span class="sponsors__service">Search</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://www.pingdom.com/">
+        <img class="sponsors__image" alt="Pingdom" src="/static/images/sponsors/white/pingdom.07446398.png">
+        <span class="sponsors__name">Pingdom</span>
+        <span class="sponsors__service">Monitoring</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://cloud.google.com/">
+        <img class="sponsors__image" alt="Google" src="/static/images/sponsors/white/google.2f72f26f.png">
+        <span class="sponsors__name">Google</span>
+        <span class="sponsors__service">BigQuery</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://getsentry.com/for/python">
+        <img class="sponsors__image" alt="Sentry" src="/static/images/sponsors/white/sentry.5ab437bc.png">
+        <span class="sponsors__name">Sentry</span>
+        <span class="sponsors__service">Error logging</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://aws.amazon.com/">
+        <img class="sponsors__image" alt="AWS" src="/static/images/sponsors/white/aws.5f800271.png">
+        <span class="sponsors__name">AWS</span>
+        <span class="sponsors__service">Cloud computing</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://www.datadoghq.com/">
+        <img class="sponsors__image" alt="DataDog" src="/static/images/sponsors/white/datadog.e569d741.png">
+        <span class="sponsors__name">DataDog</span>
+        <span class="sponsors__service">Monitoring</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://www.fastly.com/">
+        <img class="sponsors__image" alt="Fastly" src="/static/images/sponsors/white/fastly.0563c6f5.png">
+        <span class="sponsors__name">Fastly</span>
+        <span class="sponsors__service">CDN</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://www.signalfx.com/">
+        <img class="sponsors__image" alt="SignalFx" src="/static/images/sponsors/white/signalfx.560cb5c4.png">
+        <span class="sponsors__name">SignalFx</span>
+        <span class="sponsors__service">Supporter</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://www.digicert.com/">
+        <img class="sponsors__image" alt="DigiCert" src="/static/images/sponsors/white/digicert.79748718.png">
+        <span class="sponsors__name">DigiCert</span>
+        <span class="sponsors__service">EV certificate</span>
+      </a>
+    
+  
+    
+      <a class="sponsors__sponsor" target="_blank" rel="noopener" href="https://statuspage.io">
+        <img class="sponsors__image" alt="StatusPage" src="/static/images/sponsors/white/statuspage.67af0b3d.png">
+        <span class="sponsors__name">StatusPage</span>
+        <span class="sponsors__service">Status page</span>
+      </a>
+    
+  
+</div>
+
+    
+  </body>
+
+</html>

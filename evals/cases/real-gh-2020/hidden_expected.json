@@ -1,0 +1,227 @@
+[
+  {
+    "rank": 1,
+    "full_name": "dabeaz-course/practical-python",
+    "description": "Practical Python Programming (course by @dabeaz)",
+    "language": "Python",
+    "stars": 1007,
+    "forks": 622,
+    "stars_gained": 737
+  },
+  {
+    "rank": 2,
+    "full_name": "go-vgo/robotgo",
+    "description": "RobotGo, Go Native cross-platform GUI automation @vcaesar",
+    "language": "C",
+    "stars": 5610,
+    "forks": 527,
+    "stars_gained": 338
+  },
+  {
+    "rank": 3,
+    "full_name": "shomali11/go-interview",
+    "description": "Collection of Technical Interview Questions solved with Go",
+    "language": "Go",
+    "stars": 1678,
+    "forks": 179,
+    "stars_gained": 445
+  },
+  {
+    "rank": 4,
+    "full_name": "AobingJava/JavaFamily",
+    "description": "【Java面试+Java学习指南】 一份涵盖大部分Java程序员所需要掌握的核心知识。",
+    "language": null,
+    "stars": 13383,
+    "forks": 2753,
+    "stars_gained": 146
+  },
+  {
+    "rank": 5,
+    "full_name": "yemount/pose-animator",
+    "description": null,
+    "language": "JavaScript",
+    "stars": 5364,
+    "forks": 506,
+    "stars_gained": 350
+  },
+  {
+    "rank": 6,
+    "full_name": "huangruiLearn/flutter_hrlweibo",
+    "description": "Flutter仿微博客户端, 包含首页、视频、发现、消息(仿微博聊界面)及个人中心模块",
+    "language": "Dart",
+    "stars": 583,
+    "forks": 124,
+    "stars_gained": 110
+  },
+  {
+    "rank": 7,
+    "full_name": "Light-City/CPlusPlusThings",
+    "description": "C++那些事",
+    "language": "C++",
+    "stars": 2875,
+    "forks": 478,
+    "stars_gained": 414
+  },
+  {
+    "rank": 8,
+    "full_name": "openai/gpt-3",
+    "description": "GPT-3: Language Models are Few-Shot Learners",
+    "language": null,
+    "stars": 1084,
+    "forks": 50,
+    "stars_gained": 525
+  },
+  {
+    "rank": 9,
+    "full_name": "badtuxx/DescomplicandoKubernetes",
+    "description": null,
+    "language": null,
+    "stars": 688,
+    "forks": 282,
+    "stars_gained": 64
+  },
+  {
+    "rank": 10,
+    "full_name": "tailwindui/vue",
+    "description": null,
+    "language": "JavaScript",
+    "stars": 392,
+    "forks": 18,
+    "stars_gained": 364
+  },
+  {
+    "rank": 11,
+    "full_name": "joshiemoore/snakeware",
+    "description": "A free Linux distro with a fully Python userspace",
+    "language": "Python",
+    "stars": 182,
+    "forks": 22,
+    "stars_gained": 132
+  },
+  {
+    "rank": 12,
+    "full_name": "TeamNewPipe/NewPipe",
+    "description": "A libre lightweight streaming front-end for Android.",
+    "language": "Java",
+    "stars": 8730,
+    "forks": 1290,
+    "stars_gained": 61
+  },
+  {
+    "rank": 13,
+    "full_name": "PrefectHQ/prefect",
+    "description": "A modern data workflow platform",
+    "language": "Python",
+    "stars": 2496,
+    "forks": 218,
+    "stars_gained": 102
+  },
+  {
+    "rank": 14,
+    "full_name": "xi-editor/xi-editor",
+    "description": "A modern editor with a backend written in Rust.",
+    "language": "Rust",
+    "stars": 17876,
+    "forks": 652,
+    "stars_gained": 58
+  },
+  {
+    "rank": 15,
+    "full_name": "LuNiZz/siber-guvenlik-sss",
+    "description": "SSS sorulari burada...",
+    "language": null,
+    "stars": 106,
+    "forks": 30,
+    "stars_gained": 24
+  },
+  {
+    "rank": 16,
+    "full_name": "corona-warn-app/cwa-website",
+    "description": "Corona-Warn-App website",
+    "language": "CSS",
+    "stars": 57,
+    "forks": 9,
+    "stars_gained": 27
+  },
+  {
+    "rank": 17,
+    "full_name": "microsoft/msquic",
+    "description": "Cross platform C implementation of the IETF QUIC protocol.",
+    "language": "C",
+    "stars": 1398,
+    "forks": 117,
+    "stars_gained": 44
+  },
+  {
+    "rank": 18,
+    "full_name": "Hunlongyu/ZY-Player",
+    "description": "▶️ 跨平台桌面端视频资源播放器.简洁无广告.免费高颜值. 🎞",
+    "language": "Vue",
+    "stars": 1012,
+    "forks": 145,
+    "stars_gained": 303
+  },
+  {
+    "rank": 19,
+    "full_name": "swift-server/swift-aws-lambda-runtime",
+    "description": "Swift implementation of AWS Lambda Runtime",
+    "language": "Swift",
+    "stars": 309,
+    "forks": 10,
+    "stars_gained": 289
+  },
+  {
+    "rank": 20,
+    "full_name": "godotengine/godot",
+    "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+    "language": "C++",
+    "stars": 30750,
+    "forks": 5853,
+    "stars_gained": 73
+  },
+  {
+    "rank": 21,
+    "full_name": "vaexio/vaex",
+    "description": "Out-of-Core DataFrames for Python, ML, visualize and explore big tabular data at a billion rows per second 🚀",
+    "language": "Python",
+    "stars": 4008,
+    "forks": 300,
+    "stars_gained": 102
+  },
+  {
+    "rank": 22,
+    "full_name": "derailed/k9s",
+    "description": "🐶 Kubernetes CLI To Manage Your Clusters In Style!",
+    "language": "Go",
+    "stars": 7147,
+    "forks": 372,
+    "stars_gained": 273
+  },
+  {
+    "rank": 23,
+    "full_name": "d2l-ai/d2l-en",
+    "description": "An interactive deep learning book with code, math, and discussions.",
+    "language": "Python",
+    "stars": 5191,
+    "forks": 1272,
+    "stars_gained": 32
+  },
+  {
+    "rank": 24,
+    "full_name": "google/googletest",
+    "description": "Googletest - Google Testing and Mocking Framework",
+    "language": "C++",
+    "stars": 15600,
+    "forks": 6190,
+    "stars_gained": 25
+  },
+  {
+    "rank": 25,
+    "full_name": "ohmyzsh/ohmyzsh",
+    "description": "🙃 A delightful community-driven (with 1500+ contributors) framework for managing your zsh configuration. Includes 200+ optional plugins (rails, git, OSX, hub, capistrano, brew, ant, php, python, etc), over 140 themes to spice up your morning, and an auto-update tool so that makes it easy to keep up with the latest updates from the community.",
+    "language": "Shell",
+    "stars": 111020,
+    "forks": 19838,
+    "stars_gained": 144
+  }
+]

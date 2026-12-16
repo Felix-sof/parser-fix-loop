@@ -1,0 +1,9 @@
+{
+  "id": "real-hn-2021",
+  "target": "hn",
+  "mutation": "2021 layout: title link is a.storylink, no span.titleline",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20210601000101id_/https://news.ycombinator.com/",
+  "baseline_breaks": "crash"
+}

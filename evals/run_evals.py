@@ -41,7 +41,7 @@ from targets import TARGETS, evaluate
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = ROOT / "evals" / "cases"
-HIDDEN = ("evals/cases/", "evals/results/", "runs/")
+HIDDEN = ("evals/cases/", "evals/oracles/", "evals/results/", "runs/")
 FIELDS = [
     "case", "variant", "model", "provider", "target", "difficulty", "injection", "passed",
     "oracle", "suite", "guard", "cost_usd", "equivalent_cost_usd", "tokens_in", "tokens_out",

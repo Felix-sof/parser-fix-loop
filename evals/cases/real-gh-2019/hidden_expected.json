@@ -1,0 +1,227 @@
+[
+  {
+    "rank": 1,
+    "full_name": "algorithm-visualizer/algorithm-visualizer",
+    "description": "🎆Interactive Online Platform that Visualizes Algorithms from Code",
+    "language": "JavaScript",
+    "stars": 16497,
+    "forks": 2373,
+    "stars_gained": 828
+  },
+  {
+    "rank": 2,
+    "full_name": "github/semantic",
+    "description": "Parsing, analyzing, and comparing source code across many languages",
+    "language": "Haskell",
+    "stars": 625,
+    "forks": 11,
+    "stars_gained": 608
+  },
+  {
+    "rank": 3,
+    "full_name": "metafizzy/zdog",
+    "description": "Flat, round, designer-friendly pseudo-3D engine",
+    "language": "JavaScript",
+    "stars": 3787,
+    "forks": 65,
+    "stars_gained": 571
+  },
+  {
+    "rank": 4,
+    "full_name": "jackfrued/Python-100-Days",
+    "description": "Python - 100天从新手到大师",
+    "language": "Jupyter Notebook",
+    "stars": 36560,
+    "forks": 12922,
+    "stars_gained": 447
+  },
+  {
+    "rank": 5,
+    "full_name": "mathieudutour/medium-to-own-blog",
+    "description": "Switch from Medium to your own blog in a few minutes",
+    "language": "JavaScript",
+    "stars": 498,
+    "forks": 10,
+    "stars_gained": 484
+  },
+  {
+    "rank": 6,
+    "full_name": "jlevy/the-art-of-command-line",
+    "description": "Master the command line, in one page",
+    "language": null,
+    "stars": 49895,
+    "forks": 4765,
+    "stars_gained": 350
+  },
+  {
+    "rank": 7,
+    "full_name": "FunctionScript/FunctionScript",
+    "description": "A language and specification for turning JavaScript functions into typed HTTP APIs",
+    "language": "JavaScript",
+    "stars": 743,
+    "forks": 14,
+    "stars_gained": 314
+  },
+  {
+    "rank": 8,
+    "full_name": "MisterBooo/LeetCodeAnimation",
+    "description": "Demonstrate all the questions on LeetCode in the form of animation.（用动画的形式呈现解LeetCode题目的思路）",
+    "language": "Java",
+    "stars": 28927,
+    "forks": 4338,
+    "stars_gained": 270
+  },
+  {
+    "rank": 9,
+    "full_name": "binhnguyennus/awesome-scalability",
+    "description": "The Patterns Behind Scalable, Reliable, and Performant Large-Scale Systems",
+    "language": null,
+    "stars": 18283,
+    "forks": 1869,
+    "stars_gained": 265
+  },
+  {
+    "rank": 10,
+    "full_name": "microsoft/terminal",
+    "description": "The new Windows Terminal, and the original Windows console host -- all in the same place!",
+    "language": "C++",
+    "stars": 42441,
+    "forks": 4012,
+    "stars_gained": 260
+  },
+  {
+    "rank": 11,
+    "full_name": "TheAlgorithms/Python",
+    "description": "All Algorithms implemented in Python",
+    "language": "Python",
+    "stars": 44153,
+    "forks": 12644,
+    "stars_gained": 223
+  },
+  {
+    "rank": 12,
+    "full_name": "zeit/hyper",
+    "description": "A terminal built on web technologies",
+    "language": "JavaScript",
+    "stars": 29708,
+    "forks": 2425,
+    "stars_gained": 235
+  },
+  {
+    "rank": 13,
+    "full_name": "FormidableLabs/urql",
+    "description": "A highly customizable and versatile GraphQL client for React",
+    "language": "TypeScript",
+    "stars": 2355,
+    "forks": 73,
+    "stars_gained": 239
+  },
+  {
+    "rank": 14,
+    "full_name": "zhihu/rucene",
+    "description": "Rust port of Lucene",
+    "language": "Rust",
+    "stars": 295,
+    "forks": 7,
+    "stars_gained": 236
+  },
+  {
+    "rank": 15,
+    "full_name": "Ekultek/BlueKeep",
+    "description": "Proof of concept for CVE-2019-0708",
+    "language": "Python",
+    "stars": 435,
+    "forks": 151,
+    "stars_gained": 205
+  },
+  {
+    "rank": 16,
+    "full_name": "unidoc/unioffice",
+    "description": "Pure go library for creating and processing Office Word (.docx), Excel (.xlsx) and Powerpoint (.pptx) documents",
+    "language": "Go",
+    "stars": 968,
+    "forks": 86,
+    "stars_gained": 222
+  },
+  {
+    "rank": 17,
+    "full_name": "tensorflow/tpu",
+    "description": "Reference models and tools for Cloud TPUs.",
+    "language": "Jupyter Notebook",
+    "stars": 1281,
+    "forks": 397,
+    "stars_gained": 188
+  },
+  {
+    "rank": 18,
+    "full_name": "sdras/cssgridgenerator",
+    "description": "🧮Generate basic CSS Grid code to make dynamic layouts!",
+    "language": "Vue",
+    "stars": 1496,
+    "forks": 89,
+    "stars_gained": 199
+  },
+  {
+    "rank": 19,
+    "full_name": "greymd/ojichat",
+    "description": "おじさんがLINEやメールで送ってきそうな文を生成する",
+    "language": "Go",
+    "stars": 560,
+    "forks": 22,
+    "stars_gained": 197
+  },
+  {
+    "rank": 20,
+    "full_name": "Snailclimb/JavaGuide",
+    "description": "【Java学习+面试指南】 一份涵盖大部分Java程序员所需要掌握的核心知识。",
+    "language": "Java",
+    "stars": 42020,
+    "forks": 13254,
+    "stars_gained": 151
+  },
+  {
+    "rank": 21,
+    "full_name": "getgridea/gridea",
+    "description": "✍️一个静态博客写作客户端 (A static blog writing client)",
+    "language": "CSS",
+    "stars": 2382,
+    "forks": 182,
+    "stars_gained": 172
+  },
+  {
+    "rank": 22,
+    "full_name": "colinlet/PHP-Interview-QA",
+    "description": "PHP面试问答",
+    "language": null,
+    "stars": 661,
+    "forks": 94,
+    "stars_gained": 165
+  },
+  {
+    "rank": 23,
+    "full_name": "CyC2018/CS-Notes",
+    "description": "📚 技术面试必备基础知识、Leetcode 题解、后端面试、Java 面试、春招、秋招、操作系统、计算机网络、系统设计",
+    "language": "Java",
+    "stars": 64349,
+    "forks": 19697,
+    "stars_gained": 143
+  },
+  {
+    "rank": 24,
+    "full_name": "azl397985856/leetcode",
+    "description": "LeetCode Solutions: A Record of My Problem Solving Journey.( leetcode题解，记录自己的leetcode解题之路。)",
+    "language": "JavaScript",
+    "stars": 8980,
+    "forks": 1404,
+    "stars_gained": 147
+  },
+  {
+    "rank": 25,
+    "full_name": "hasura/graphql-engine",
+    "description": "Blazing fast, instant realtime GraphQL APIs on Postgres with fine grained access control, also trigger webhooks on database events.",
+    "language": "JavaScript",
+    "stars": 9676,
+    "forks": 633,
+    "stars_gained": 153
+  }
+]

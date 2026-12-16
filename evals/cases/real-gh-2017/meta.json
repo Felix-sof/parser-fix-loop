@@ -1,0 +1,9 @@
+{
+  "id": "real-gh-2017",
+  "target": "gh_trending",
+  "mutation": "2017 layout: li cards, h3 names, forks link ends in /network",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20170602021452id_/https://github.com/trending",
+  "baseline_breaks": "invariant"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "name": "httpx",
+    "version": "0.24.1",
+    "summary": "The next generation HTTP client.",
+    "release_date": "2023-05-19T00:50:54Z"
+  }
+]
