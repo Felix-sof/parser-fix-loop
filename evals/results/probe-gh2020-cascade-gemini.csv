@@ -1,1 +1,4 @@
 case,variant,model,provider,target,difficulty,injection,passed,oracle,suite,guard,cost_usd,equivalent_cost_usd,tokens_in,tokens_out,turns,seconds,files_changed,subtype,notes,attempt
+real-gh-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.147501,470653,2522,28,303.8,1,success,,1
+real-gh-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.184062,589140,2928,25,288.9,1,success,,2
+real-gh-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.068719,213381,1882,18,235.2,1,success,,3
