@@ -31,3 +31,15 @@ arxiv-rank-format,cascade-gemini,gemini-3.5-flash-lite,gemini,arxiv,medium,False
 arxiv-rename-title,cascade-gemini,gemini-3.5-flash-lite,gemini,arxiv,easy,False,True,True,True,True,0.0,0.0,0,0,0,95.5,1,success,,1
 gem-h2-to-h3,cascade-gemini,gemini-3.5-flash-lite,gemini,rubygems,easy,False,True,True,True,True,0.0,0.0,0,0,0,97.7,1,success,,1
 gem-label-text,cascade-gemini,gemini-3.5-flash-lite,gemini,rubygems,medium,False,True,True,True,True,0.0,0.02956,89276,1111,12,200.4,1,success,,1
+gem-version-tag,cascade-gemini,gemini-3.5-flash-lite,gemini,rubygems,medium,False,True,True,True,True,0.0,0.072947,231315,1421,20,260.7,1,success,,1
+gh-x-div-stars,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,hard,False,True,True,True,True,0.0,0.166161,524902,3476,27,386.6,1,success,,1
+gh-x-heading-href,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,hard,False,True,True,True,True,0.0,0.079246,247627,1983,18,239.5,1,success,,1
+gh-x-rename-heading,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,hard,False,True,True,True,True,0.0,0.0,0,0,0,97.2,1,success,,1
+hn-x-athing-subtext,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,hard,False,True,True,True,True,0.0,0.0,0,0,0,94.9,1,success,,1
+hn-x-href-wrapper,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,hard,False,True,True,True,True,0.0,0.041318,127478,1230,12,202.5,1,success,,1
+hn-x-order-points,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,hard,False,True,True,True,True,0.0,0.236896,754435,4226,24,403.5,1,success,,1
+hn-x-rename-points,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,hard,False,True,True,True,True,0.0,0.197409,636640,2567,30,441.9,1,error_max_turns,,1
+py-iso-dates,cascade-gemini,gemini-3.5-flash-lite,gemini,python_releases,medium,False,True,True,True,True,0.0,0.044159,137440,1171,13,197.6,1,success,,1
+py-ol-to-ul,cascade-gemini,gemini-3.5-flash-lite,gemini,python_releases,medium,False,True,True,True,True,0.0,0.066473,211285,1235,18,291.5,1,success,,1
+py-rename-number,cascade-gemini,gemini-3.5-flash-lite,gemini,python_releases,easy,False,True,True,True,True,0.0,0.0,0,0,0,98.2,1,success,,1
+pypi-x-label-time,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,hard,False,True,True,True,True,0.0,0.030488,93426,984,12,235.9,1,success,,1

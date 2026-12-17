@@ -31,3 +31,15 @@ arxiv-rank-format,raw-api-gemini,gemini-3.5-flash-lite,gemini,arxiv,medium,False
 arxiv-rename-title,raw-api-gemini,gemini-3.5-flash-lite,gemini,arxiv,easy,False,True,True,True,True,0.0,0.08236,264074,1255,19,199.6,1,success,,1
 gem-h2-to-h3,raw-api-gemini,gemini-3.5-flash-lite,gemini,rubygems,easy,False,True,True,True,True,0.0,0.018433,52975,1016,10,144.0,1,success,,1
 gem-label-text,raw-api-gemini,gemini-3.5-flash-lite,gemini,rubygems,medium,False,True,True,True,True,0.0,0.021582,63148,1055,10,146.7,1,success,,1
+gem-version-tag,raw-api-gemini,gemini-3.5-flash-lite,gemini,rubygems,medium,False,True,True,True,True,0.0,0.030862,92173,1284,13,174.5,1,success,,1
+gh-x-div-stars,raw-api-gemini,gemini-3.5-flash-lite,gemini,gh_trending,hard,False,False,False,False,True,0.0,0.207676,666562,3083,30,365.0,1,error_max_turns,ParseError: no 'N stars today/this week' text in repo card; FAILED tests/offline/test_parsers.py::test_fixture_invariants[gh_trending/20261217-live] - AssertionError: ParseError:,1
+gh-x-heading-href,raw-api-gemini,gemini-3.5-flash-lite,gemini,gh_trending,hard,False,True,True,True,True,0.0,0.05819,177891,1929,16,180.5,1,success,,1
+gh-x-rename-heading,raw-api-gemini,gemini-3.5-flash-lite,gemini,gh_trending,hard,False,False,False,False,False,0.0,0.136152,444430,1129,30,227.2,0,error_max_turns,"0 items differ, 0 vs 12 items; no change to parser code; FAILED tests/offline/test_parsers.py::test_fixture_invariants[gh_trending/20261217-live] - AssertionError: InvariantViolation:",1
+hn-x-athing-subtext,raw-api-gemini,gemini-3.5-flash-lite,gemini,hn,hard,False,True,True,True,True,0.0,0.038814,117954,1371,13,208.1,1,success,,1
+hn-x-href-wrapper,raw-api-gemini,gemini-3.5-flash-lite,gemini,hn,hard,False,True,True,True,True,0.0,0.055686,175080,1265,13,213.3,1,success,,1
+hn-x-order-points,raw-api-gemini,gemini-3.5-flash-lite,gemini,hn,hard,False,False,False,False,True,0.0,0.199289,621263,5164,30,364.9,1,error_max_turns,"29 items differ (fields: author, comments, points), 30 vs 30 items; FAILED tests/offline/test_parsers.py::test_fixture_invariants[hn/20261217-live] - AssertionError: InvariantViolation:",1
+hn-x-rename-points,raw-api-gemini,gemini-3.5-flash-lite,gemini,hn,hard,False,False,False,False,False,0.0,0.217758,715470,1247,30,379.9,0,error_max_turns,ParseError: story row 50784883 lacks rank or title link; no change to parser code; FAILED tests/offline/test_parsers.py::test_fixture_invariants[hn/20261217-live] - AssertionError: ParseError:,1
+py-iso-dates,raw-api-gemini,gemini-3.5-flash-lite,gemini,python_releases,medium,False,True,True,True,True,0.0,0.017394,49437,1025,9,116.1,1,success,,1
+py-ol-to-ul,raw-api-gemini,gemini-3.5-flash-lite,gemini,python_releases,medium,False,True,True,True,True,0.0,0.043004,132980,1244,18,248.4,1,success,,1
+py-rename-number,raw-api-gemini,gemini-3.5-flash-lite,gemini,python_releases,easy,False,True,True,True,True,0.0,0.054474,171095,1258,19,224.4,1,success,,1
+pypi-x-label-time,raw-api-gemini,gemini-3.5-flash-lite,gemini,pypi,hard,False,True,True,True,True,0.0,0.031147,95556,992,12,706.2,1,success,,1
