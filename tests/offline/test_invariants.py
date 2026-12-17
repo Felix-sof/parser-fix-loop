@@ -20,9 +20,9 @@ def _hn(n: int = 30, **overrides) -> list[HNItem]:
             rank=rank,
             title=f"Story {rank}",
             url=f"https://example.com/{rank}",
-            points=10,
+            points=10 + rank,  # real pages never repeat one count on every row
             author="pg",
-            comments=3,
+            comments=rank,
         )
         items.append(HNItem(**fields))
     if overrides:
@@ -37,9 +37,9 @@ def _gh(n: int = 12, **overrides) -> list[GHRepo]:
             full_name=f"owner{rank}/repo.{rank}",
             description=None,
             language="Python",
-            stars=100,
-            forks=5,
-            stars_gained=7,
+            stars=100 + 10 * rank,  # real pages never repeat one count on every row
+            forks=5 + rank,
+            stars_gained=rank,
         )
         for rank in range(1, n + 1)
     ]

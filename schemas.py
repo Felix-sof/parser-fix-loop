@@ -70,6 +70,40 @@ def _check_ranks(ranks: list[int]) -> list[str]:
     return [] if ranks == expected else [f"ranks are not 1..{len(ranks)}: {ranks}"]
 
 
+COLUMN_MIN_ROWS = 5  # fewer rows: too few to tell a default from a coincidence
+
+
+def _check_columns(
+    items: Sequence[BaseModel], varying: Sequence[str], counts: Sequence[str] = ()
+) -> list[str]:
+    """Catch a parse that is well-typed but degenerate: the trace a parser leaves when it
+    falls back to a default or reads the wrong element.
+
+    `varying`: fields that differ between items on any real list page.
+    `counts`: number fields that are never equal to each other in every item.
+    Added after eval case real-gh-2020: a fix passed every other check with forks wrong in
+    25 of 25 rows (a default of 0, or a copy of stars, both leave this trace).
+    """
+    if len(items) < COLUMN_MIN_ROWS:
+        return []
+    problems = []
+    for field in varying:
+        values = {repr(getattr(item, field)) for item in items}
+        if len(values) == 1:
+            problems.append(
+                f"{field} is {values.pop()} in every item ({len(items)}): "
+                "a default or the wrong element?"
+            )
+    for i, first in enumerate(counts):
+        for second in counts[i + 1 :]:
+            if all(getattr(item, first) == getattr(item, second) for item in items):
+                problems.append(
+                    f"{second} equals {first} in every item ({len(items)}): "
+                    "read from the same element?"
+                )
+    return problems
+
+
 def check_hn(items: Sequence[HNItem]) -> list[str]:
     if problems := _check_types(items, HNItem):
         return problems
@@ -94,6 +128,7 @@ def check_hn(items: Sequence[HNItem]) -> list[str]:
     missing = sum(1 for item in items if item.author is None)
     if missing > HN_MAX_WITHOUT_AUTHOR:
         problems.append(f"{missing} items without author (job posts are rare)")
+    problems += _check_columns(items, varying=("title", "points"), counts=("points", "comments"))
     return problems
 
 
@@ -114,6 +149,8 @@ def check_gh_trending(items: Sequence[GHRepo]) -> list[str]:
     problems += _check_ranks([repo.rank for repo in items])
     if len({repo.full_name for repo in items}) != len(items):
         problems.append("duplicate repos")
+    counts = ("stars", "forks", "stars_gained")
+    problems += _check_columns(items, varying=counts, counts=counts)
     return problems
 
 
@@ -192,6 +229,7 @@ def check_python_releases(items: Sequence[PythonRelease]) -> list[str]:
             problems.append(f"{release.version}: url is not absolute http(s): {release.url!r}")
     if len({release.version for release in items}) != len(items):
         problems.append("duplicate versions")
+    problems += _check_columns(items, varying=("release_date", "url"))
     return problems
 
 
@@ -231,4 +269,6 @@ def check_arxiv(items: Sequence[ArxivPaper]) -> list[str]:
     problems += _check_ranks([paper.rank for paper in items])
     if len({paper.arxiv_id for paper in items}) != len(items):
         problems.append("duplicate arxiv ids")
+    # Not primary_subject: one subject on every row is normal for a category listing.
+    problems += _check_columns(items, varying=("title", "authors"))
     return problems

@@ -9,7 +9,7 @@ Values below were read by hand off the committed fixtures, so the reviewed
 """
 
 import json
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -80,8 +80,14 @@ def _release(version: str = "3.15.3", day: date = date(2026, 12, 8)) -> schemas.
     )  # fmt: skip
 
 
+def _good_releases() -> list[schemas.PythonRelease]:
+    # One release a week, like the real page: no field repeats on every row.
+    return [_release(f"3.{minor}.0", date(2026, 12, 8) - timedelta(weeks=minor))
+            for minor in range(schemas.PY_MIN_RELEASES)]  # fmt: skip
+
+
 def test_python_release_invariants() -> None:
-    good = [_release(f"3.{minor}.0") for minor in range(schemas.PY_MIN_RELEASES)]
+    good = _good_releases()
     assert schemas.check_python_releases(good) == []
     assert any("expected >=" in p for p in schemas.check_python_releases(good[:5]))
     assert any("not PEP 440" in p for p in schemas.check_python_releases([*good, _release("x")]))
@@ -110,7 +116,7 @@ def _paper(rank: int, **changes) -> schemas.ArxivPaper:
         "rank": rank,
         "arxiv_id": f"2612.{25000 + rank}",
         "title": f"Paper {rank}",
-        "authors": ["A. Author"],
+        "authors": [f"Author {rank}"],  # real listings never repeat one author list
         "primary_subject": "Artificial Intelligence (cs.AI)",
     }
     return schemas.ArxivPaper(**{**fields, **changes})  # fmt: skip
@@ -138,5 +144,5 @@ def test_new_targets_fail_loudly_on_an_unrelated_page(target: str) -> None:
 def test_release_dates_are_never_in_the_future() -> None:
     tomorrow = (datetime.now(UTC).date()).replace(year=datetime.now(UTC).year + 1)
     late = _release("3.99.0", tomorrow)
-    good = [_release(f"3.{minor}.0") for minor in range(schemas.PY_MIN_RELEASES)]
+    good = _good_releases()
     assert any("out of range" in p for p in schemas.check_python_releases([*good, late]))

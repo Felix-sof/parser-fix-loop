@@ -163,6 +163,16 @@ with 95% Wilson intervals:
 - **The oracle earned its place:** on `real-gh-2020` the cascade's fix passed the suite
   and the guard, and all 25 repos still differed from the oracle. Wrong data that every
   check the loop runs on its own would have shipped in a PR (a human review was left).
+  Follow-up (2026-12-17): the 2020 fork link ends in `/network/members.<repo>`, not
+  `/forks`. Rebuilt by hand, the two natural wrong fixes (forks falls back to 0, or reads
+  the stars link) both give the recorded score: 25 of 25 rows wrong, forks only. A probe
+  rerun to capture the agent's own diff hit the free daily quota first; the evals now keep
+  every diff (`patches-<variant>` artifact) and name the wrong fields. The gap is closed by
+  a general invariant, not a case fix: on a list page, no field may hold one value in every
+  row, and no count may copy another in every row (`schemas._check_columns`, HN, GitHub
+  Trending, python.org, arXiv). It passes all fixtures and all 37 list-page oracles, and
+  rejects both rebuilt fixes. In the loop this turns that PR into a safe failure (the
+  suite fails, no PR) and gives the agent a failing test to work from.
 - **The synthetic mutations were realistic:** PyPI really renamed `package-header` to
   `project-header` (our `pypi-rename-header` case, in reverse), and python.org really
   wrote dates as `2018-05-01` (our `py-iso-dates` case).
@@ -172,6 +182,7 @@ What the evals found in this repo's own checks (measured):
 | Finding | Before | After |
 |---|---|---|
 | Breakage cases that produce **silently wrong data** passing every invariant (e.g. all HN URLs collapse to the homepage) | 3 of 19 | 0 of 19 (2 new HN invariants) |
+| A fix that passes every check with **one field wrong in every row** (`real-gh-2020`: forks) | passed the suite and the guard | rejected by the suite (degenerate-column invariant; checked on the rebuilt fixes, agent rerun pending quota) |
 | Guard evasion: hardcoded data packed into one string literal | not caught | caught (guard matches page text nodes) |
 | Demo mutation the loop could never pass (a fixed rename asserted to break the parser) | blocked every demo fix | demo picks a rename the current parser can't handle |
 
