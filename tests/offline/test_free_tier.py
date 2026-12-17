@@ -199,6 +199,25 @@ def test_raw_agent_runs_tools_counts_tokens_and_keeps_thought_signatures(tmp_pat
     assert second[3] == {"role": "tool", "tool_call_id": "c1", "content": "wrote parsers/hn.py"}
 
 
+def test_tool_log_shows_the_arguments_but_not_file_contents(tmp_path: Path, capsys) -> None:
+    # real-gh-2019: the cascade spent 30 turns on greps that found nothing, and the log
+    # showed only "no matches", not what was searched where.
+    (tmp_path / "parsers").mkdir()
+    (tmp_path / "page.html").write_text("<p>hi</p>", encoding="utf-8")
+    calls = [
+        {"id": "g", "type": "function", "function": {"name": "grep", "arguments": json.dumps(
+            {"path": "page.html", "pattern": "class=\"Box-row\""})}},
+        {"id": "w", "type": "function", "function": {"name": "write_file", "arguments": json.dumps(
+            {"path": "parsers/hn.py", "content": "SECRET_LOOKING_BODY = 1\n"})}},
+    ]  # fmt: skip
+    client = FakeClient([_completion(calls), _completion(content="done")])
+    raw_agent.run_raw_agent(_gemini(), "PROMPT", tmp_path, budget=0.0, client=client)
+    err = capsys.readouterr().err
+    assert "tool grep(path='page.html', pattern='class=\"Box-row\"'): no matches" in err
+    assert "tool write_file(path='parsers/hn.py', content=<24 chars>): wrote" in err
+    assert "SECRET_LOOKING_BODY" not in err
+
+
 def test_daily_quota_stops_cleanly_without_retrying(tmp_path: Path) -> None:
     client = FakeClient([_rate_limit("Quota exceeded: GenerateRequestsPerDayPerProjectPerModel")])
     result = raw_agent.run_raw_agent(_gemini(), "PROMPT", tmp_path, budget=0.0, client=client)

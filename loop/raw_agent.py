@@ -83,6 +83,19 @@ TOOLS = [
 ]
 
 
+def _describe_args(args: object) -> str:
+    """Tool arguments for the log: what was searched or read where, never a file body."""
+    if not isinstance(args, dict):
+        return "?"
+    parts = []
+    for key, value in args.items():
+        if key == "content":
+            parts.append(f"content=<{len(str(value))} chars>")
+        else:
+            parts.append(f"{key}={value!r}"[:120])
+    return ", ".join(parts)
+
+
 class QuotaExhausted(Exception):
     """The provider keeps refusing with 429 (or names a daily quota): stop, resume later."""
 
@@ -311,13 +324,14 @@ def run_raw_agent(
                 subtype = "success" if choice.finish_reason == "stop" else str(choice.finish_reason)
                 break
             for call in calls:
-                name = call["function"]["name"]
+                name, args = call["function"]["name"], {}
                 try:
                     args = json.loads(call["function"].get("arguments") or "{}")
                     output = run_tool(workdir, name, args)
                 except Exception as exc:  # tool errors go back to the model, not up
                     output = f"ERROR {type(exc).__name__}: {exc}"
-                log(f"tool {name}: {output.splitlines()[0][:100] if output else ''}")
+                first_line = output.splitlines()[0][:100] if output else ""
+                log(f"tool {name}({_describe_args(args)}): {first_line}")
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": output})
     except QuotaExhausted as exc:
         subtype, final_text = "rate_limited", str(exc)
