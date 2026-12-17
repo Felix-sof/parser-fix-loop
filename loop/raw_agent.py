@@ -64,9 +64,16 @@ TOOLS = [
     _tool(
         "grep",
         "Search one file for a Python regular expression. Returns up to 30 matches, "
-        "each with its character offset and 150 characters of context on each side.",
+        "each with its character offset and 150 characters of context on each side. "
+        "If the regex finds nothing, the pattern is tried again as plain text.",
         {"path": {"type": "string"}, "pattern": {"type": "string"}},
         ["path", "pattern"],
+    ),
+    _tool(
+        "list_dir",
+        "List the files (with sizes) and folders in a repository folder.",
+        {"path": {"type": "string", "description": "Repo-relative folder, default ."}},
+        [],
     ),
     _tool(
         "write_file",
@@ -112,9 +119,39 @@ def _resolve(workdir: Path, path: str) -> Path:
     return full
 
 
+def _listing(folder: Path, limit: int = 60) -> str:
+    entries = sorted(p for p in folder.iterdir() if not p.name.startswith((".git", "__pycache__")))
+    names = [f"{p.name}/" if p.is_dir() else f"{p.name} ({p.stat().st_size} bytes)"
+             for p in entries[:limit]]  # fmt: skip
+    more = [f"... {len(entries) - limit} more"] if len(entries) > limit else []
+    return ", ".join(names + more) or "(empty)"
+
+
+def _read_text(workdir: Path, path: str) -> str:
+    """A file's text; a wrong path is answered with what is there instead."""
+    full = _resolve(workdir, path)
+    if full.is_dir():
+        raise ValueError(f"{path} is a directory, holding: {_listing(full)}")
+    if not full.exists():
+        parent = full.parent
+        while not parent.exists():
+            parent = parent.parent
+        where = parent.relative_to(workdir.resolve()).as_posix()
+        raise FileNotFoundError(f"no file {path}; {where} holds: {_listing(parent)}")
+    return full.read_text(encoding="utf-8", errors="replace")
+
+
+def _grep_hits(matches: list[re.Match], text: str) -> str:
+    hits = []
+    for match in matches[:30]:
+        a, b = max(0, match.start() - 150), match.end() + 150
+        hits.append(f"@{match.start()}: {text[a:b]!r}")
+    return "\n".join(hits)
+
+
 def run_tool(workdir: Path, name: str, args: dict) -> str:
     if name == "read_file":
-        text = _resolve(workdir, args["path"]).read_text(encoding="utf-8", errors="replace")
+        text = _read_text(workdir, args["path"])
         start = int(args.get("offset") or 0)
         length = min(int(args.get("length") or MAX_READ_CHARS), MAX_READ_CHARS)
         return (
@@ -122,12 +159,24 @@ def run_tool(workdir: Path, name: str, args: dict) -> str:
             + text[start : start + length]
         )
     if name == "grep":
-        text = _resolve(workdir, args["path"]).read_text(encoding="utf-8", errors="replace")
-        hits = []
-        for match in list(re.finditer(args["pattern"], text))[:30]:
-            a, b = max(0, match.start() - 150), match.end() + 150
-            hits.append(f"@{match.start()}: {text[a:b]!r}")
-        return "\n".join(hits) or "no matches"
+        path, pattern = args["path"], args["pattern"]
+        text = _read_text(workdir, path)
+        try:
+            matches = list(re.finditer(pattern, text))
+        except re.error:
+            matches = []  # text copied from a page is rarely a valid regex
+        if matches:
+            return _grep_hits(matches, text)
+        # Copied page text is full of ( ) [ ] . ? +; as a regex it may match nothing.
+        literal = list(re.finditer(re.escape(pattern), text))
+        if literal:
+            return "no regex matches; as plain text:\n" + _grep_hits(literal, text)
+        return f"no matches in {path} ({len(text)} chars)"
+    if name == "list_dir":
+        folder = _resolve(workdir, args.get("path") or ".")
+        if not folder.is_dir():
+            raise ValueError(f"{args.get('path')} is not a folder")
+        return _listing(folder)
     if name == "write_file":
         if not WRITABLE.match(args["path"]):
             raise ValueError("only parsers/<name>.py may be written")
