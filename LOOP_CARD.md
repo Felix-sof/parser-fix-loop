@@ -146,17 +146,22 @@ agent like the cases), checked against values read by hand. The direction is rev
 from a live breakage (an old page meets today's parser), but the task is the same: a
 layout the parser has never seen, without breaking the current fixtures.
 
-First scores on the 8 original-target cases (run 49870839678; the other 4 are queued),
-with 95% Wilson intervals:
+Scores so far (matrix through run 50015630092, 2026-12-17: 44 of 50 cases on the model
+variants; the free daily quota ran out before 2 compound PyPI cases and the python.org,
+RubyGems and arXiv real cases, which the daily resume picks up), with 95% Wilson intervals:
 
-| Variant | Synthetic (19) | Real-world (8) |
-|---|---|---|
-| `cascade-gemini` (default) | 19/19, 83-100% | 5/8 (62%), 31-86% |
-| `raw-api-gemini` | 18/19, 75-99% | 7/8 (88%), 53-98% |
-| `no-model-baseline` | 9/19, 27-68% | 0/8, 0-32% |
+| Variant | Synthetic | of them compound (two changes) | Real-world |
+|---|---|---|---|
+| `cascade-gemini` (default) | 36/36, 90-100% | 8/8, 68-100% | 5/8 (62%), 31-86% |
+| `raw-api-gemini` | 31/36, 71-94% | 4/8, 22-78% | 7/8 (88%), 53-98% |
+| `no-model-baseline` | 13/38, 21-50% | 2/10 | 0/12, 0-24% |
 
 - **Real redesigns are harder** than the synthetic set, as expected: the no-model step
-  fixes none, and the default variant drops from 19/19 to 5/8.
+  fixes none, and the default variant drops from 36/36 to 5/8.
+- **Compound cases are where turns run out.** All 4 raw-api misses on them stopped at the
+  30-turn cap (`error_max_turns`); the cascade's one 30-turn run still left a passing fix.
+  The cascade's model step is the same model and tool loop starting from a clean parser,
+  so on single runs this gap is as likely run-to-run variance as a real difference.
 - **Raw-api ahead of cascade on real cases is not significant** at n=8 (the intervals
   overlap widely). `--repeat 3` exists to settle it; the cascade stays the default until
   repeated runs say otherwise.
