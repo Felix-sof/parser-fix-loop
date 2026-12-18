@@ -43,3 +43,9 @@ py-iso-dates,raw-api-gemini,gemini-3.5-flash-lite,gemini,python_releases,medium,
 py-ol-to-ul,raw-api-gemini,gemini-3.5-flash-lite,gemini,python_releases,medium,False,True,True,True,True,0.0,0.043004,132980,1244,18,248.4,1,success,,1
 py-rename-number,raw-api-gemini,gemini-3.5-flash-lite,gemini,python_releases,easy,False,True,True,True,True,0.0,0.054474,171095,1258,19,224.4,1,success,,1
 pypi-x-label-time,raw-api-gemini,gemini-3.5-flash-lite,gemini,pypi,hard,False,True,True,True,True,0.0,0.031147,95556,992,12,706.2,1,success,,1
+pypi-x-rename-label,raw-api-gemini,gemini-3.5-flash-lite,gemini,pypi,hard,False,True,True,True,True,0.0,0.042466,129877,1401,16,400.0,1,success,,1
+pypi-x-split-time,raw-api-gemini,gemini-3.5-flash-lite,gemini,pypi,hard,False,True,True,True,True,0.0,0.033355,101967,1106,13,256.8,1,success,,1
+real-arxiv-2018,raw-api-gemini,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.042795,133742,1069,16,284.6,1,success,,1
+real-arxiv-2021,raw-api-gemini,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.077214,241254,1935,21,331.0,1,success,,1
+real-gem-2021,raw-api-gemini,gemini-3.5-flash-lite,gemini,rubygems,real,False,True,True,True,True,0.0,0.081028,239886,3625,23,396.8,1,success,,1
+real-py-2018,raw-api-gemini,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.023786,70287,1080,10,256.7,1,success,,1
