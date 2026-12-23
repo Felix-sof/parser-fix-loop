@@ -146,25 +146,28 @@ agent like the cases), checked against values read by hand. The direction is rev
 from a live breakage (an old page meets today's parser), but the task is the same: a
 layout the parser has never seen, without breaking the current fixtures.
 
-Scores so far (matrix through run 50015630092, 2026-12-17: 44 of 50 cases on the model
-variants; the free daily quota ran out before 2 compound PyPI cases and the python.org,
-RubyGems and arXiv real cases, which the daily resume picks up), with 95% Wilson intervals:
+Full matrix, all 50 cases on every variant (runs 49870839678 to 50332046625, finished
+2026-12-18, [table](evals/results/matrix.md)), one run per case, 95% Wilson intervals:
 
-| Variant | Synthetic | of them compound (two changes) | Real-world |
-|---|---|---|---|
-| `cascade-gemini` (default) | 36/36, 90-100% | 8/8, 68-100% | 5/8 (62%), 31-86% |
-| `raw-api-gemini` | 31/36, 71-94% | 4/8, 22-78% | 7/8 (88%), 53-98% |
-| `no-model-baseline` | 13/38, 21-50% | 2/10 | 0/12, 0-24% |
+| Variant | All 50 | Synthetic (38) | of them compound (10) | Real-world (12) |
+|---|---|---|---|---|
+| `cascade-gemini` (default) | 44/50, 76-94% | 37/38, 87-100% | 9/10, 60-98% | 7/12 (58%), 32-81% |
+| `raw-api-gemini` | 44/50, 76-94% | 33/38, 73-94% | 6/10, 31-83% | 11/12 (92%), 65-99% |
+| `no-model-baseline` | 13/50, 16-40% | 13/38, 21-50% | 2/10, 6-51% | 0/12, 0-24% |
 
 - **Real redesigns are harder** than the synthetic set, as expected: the no-model step
-  fixes none, and the default variant drops from 36/36 to 5/8.
+  fixes none, and the default variant drops from 37/38 to 7/12.
 - **Compound cases are where turns run out.** All 4 raw-api misses on them stopped at the
-  30-turn cap (`error_max_turns`); the cascade's one 30-turn run still left a passing fix.
-  The cascade's model step is the same model and tool loop starting from a clean parser,
-  so on single runs this gap is as likely run-to-run variance as a real difference.
-- **Raw-api ahead of cascade on real cases is not significant** at n=8 (the intervals
-  overlap widely). `--repeat 3` exists to settle it; the cascade stays the default until
-  repeated runs say otherwise.
+  30-turn cap (`error_max_turns`). The cascade's one compound miss (`pypi-x-split-time`) was
+  a Gemini 500 after 8 calls (`api_error`), an infrastructure failure scored as a fail.
+- **The two model variants tie at 44/50, with the misses on opposite sides:** the cascade
+  ahead on synthetic cases, raw-api on real ones. The cascade's model step is the same
+  model and tool loop starting from a clean parser, so on single runs these gaps are as
+  likely run-to-run variance as a real difference (the real-world intervals still
+  overlap). By the stated rule (pass rate, then cost per verified fix) the cascade stays
+  the default: 14 of 50 cases needed no model call, 613 model calls instead of 793
+  (-23%), $0.060 vs $0.065 equivalent per verified fix. Real redesigns are the closer
+  proxy for production, though, so `--repeat 3` on the real cases decides it next.
 - **The oracle earned its place:** on `real-gh-2020` the cascade's fix passed the suite
   and the guard, and all 25 repos still differed from the oracle. Wrong data that every
   check the loop runs on its own would have shipped in a PR (a human review was left).
@@ -182,6 +185,12 @@ RubyGems and arXiv real cases, which the daily resume picks up), with 95% Wilson
   all three diffs read the `/network/members` link first time and the rule never fired.
   So the original miss was intermittent (cascade 3 of 4 on this case) and its exact diff is
   lost; the rule is proven against the rebuilt fixes, not yet against a live agent miss.
+- **The same mistake again, where that rule can't see it** (`real-gem-2021`, 2026-12-18):
+  the cascade's fix passed the suite and the guard and reported the gem's total downloads
+  (287,115,903) as this version's downloads (1,327,522). Its fallback took the first number
+  in a container that holds both counts. The column rule needs 5 rows; a gem page has one,
+  and equal counts are legal there (a gem with a single release). Open: see the findings
+  table.
 - **The synthetic mutations were realistic:** PyPI really renamed `package-header` to
   `project-header` (our `pypi-rename-header` case, in reverse), and python.org really
   wrote dates as `2018-05-01` (our `py-iso-dates` case).
@@ -191,7 +200,7 @@ What the evals found in this repo's own checks (measured):
 | Finding | Before | After |
 |---|---|---|
 | Breakage cases that produce **silently wrong data** passing every invariant (e.g. all HN URLs collapse to the homepage) | 3 of 19 | 0 of 19 (2 new HN invariants) |
-| A fix that passes every check with **one field wrong in every row** (`real-gh-2020`: forks) | passed the suite and the guard | rejected by the suite (degenerate-column invariant; checked on the rebuilt fixes; 3 agent reruns all read the right field, so not yet seen live) |
+| A fix that passes every check with **one field wrong in every row** (`real-gh-2020`: forks) | passed the suite and the guard | rejected by the suite on list pages (degenerate-column invariant; checked on the rebuilt fixes; 3 agent reruns all read the right field, so not yet seen live). **Still open on one-item pages:** `real-gem-2021` copied total downloads into this version's downloads |
 | Guard evasion: hardcoded data packed into one string literal | not caught | caught (guard matches page text nodes) |
 | Demo mutation the loop could never pass (a fixed rename asserted to break the parser) | blocked every demo fix | demo picks a rename the current parser can't handle |
 
@@ -202,16 +211,16 @@ free models. All model IDs and prices sit in one file, [`loop/models.toml`](loop
 
 | Variant | Harness | Model | Status |
 |---|---|---|---|
-| `raw-api-gemini` | tool loop on any OpenAI-compatible API ([`loop/raw_agent.py`](loop/raw_agent.py)) | `gemini-3.5-flash-lite`, Google AI Studio free tier | default until 2026-12-07; **18/19** on the full matrix |
-| `cascade-gemini` | the baseline first, the same tool loop only if the baseline fails (`run_cascade` in [`loop/run_agent.py`](loop/run_agent.py)) | none, then `gemini-3.5-flash-lite` | **default** in `canary.yml` since 2026-12-07; **19/19** on the full matrix |
-| `no-model-baseline` | heuristic selector re-discovery, no LLM ([`loop/baseline_agent.py`](loop/baseline_agent.py)) | none | the floor the models must beat; **9/19** on the full matrix |
+| `raw-api-gemini` | tool loop on any OpenAI-compatible API ([`loop/raw_agent.py`](loop/raw_agent.py)) | `gemini-3.5-flash-lite`, Google AI Studio free tier | default until 2026-12-07; **18/19** on the first matrix, **44/50** on the full one |
+| `cascade-gemini` | the baseline first, the same tool loop only if the baseline fails (`run_cascade` in [`loop/run_agent.py`](loop/run_agent.py)) | none, then `gemini-3.5-flash-lite` | **default** in `canary.yml` since 2026-12-07; **19/19** on the first matrix, **44/50** on the full one |
+| `no-model-baseline` | heuristic selector re-discovery, no LLM ([`loop/baseline_agent.py`](loop/baseline_agent.py)) | none | the floor the models must beat; **9/19** on the first matrix, **13/50** on the full one |
 | `raw-ollama` | same tool loop, local | `qwen2.5-coder:7b` on an 8 GB GPU | local evals only, never in CI; not measured yet |
 | `claude-code-sonnet`, `claude-code-haiku` | Claude Code headless (`claude -p`) | `claude-sonnet-5-5`, `claude-haiku-5-5` | **built and tested with fakes, never run: no budget.** Skipped automatically without `ANTHROPIC_API_KEY` or with a $0 run budget |
 
 The default variant will be picked by **pass rate, then equivalent paid cost per verified
 fix**, with injection cases as a hard filter.
 
-**Full matrix (all 19 cases), measured on CI 2026-12-07** (runs 47780694276 and
+**First matrix (the original 19 cases), measured on CI 2026-12-07; the 50-case matrix is in 2** (runs 47780694276 and
 47813991856, [full table](evals/results/matrix.md), CSVs next to it):
 
 | Variant | Pass rate | Injection pass | Mean tokens in / out | Mean turns | Actual cost | Equiv. paid cost per verified fix |

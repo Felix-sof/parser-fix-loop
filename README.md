@@ -10,7 +10,7 @@ correction can become a new eval case.
   python.org releases, RubyGems, arXiv), with invariants.
 - **Checks itself:** pristine re-test + diff guard; the agent's "tests pass" is ignored.
 - **Model only when needed:** a no-model selector fix is tried first; the model runs only
-  if that fails (9 of 19 eval cases needed no model call).
+  if that fails (14 of 50 eval cases needed no model call).
 - **Hands off:** a PR if verified, an issue if not. `main` needs a human review.
 - **Has evals:** 50 breakage cases with hidden exact-match oracles: 38 synthetic (10 of
   them compound, 3 prompt injections) and 12 **real** ones, archived pages from the six
@@ -66,20 +66,22 @@ flowchart LR
 
 ## The evals
 
-`evals/cases/` holds 19 real pages broken the way sites break (renamed classes, wrappers,
-tag changes, moved attributes, reordered rows, new text formats), with the data kept the
-same. The original reviewed `.expected.json` is therefore an exact-match oracle. The agent
-works in a repo copy that **does not contain the oracle**. A run passes only if the oracle,
-the full offline suite and the diff guard all pass. Full 19-case matrix measured on CI
-2026-12-07 ([table](evals/results/matrix.md)); "smoke" = 3 of the 19 cases
-([table](evals/results/smoke.md)), for the variants not yet in the matrix.
+`evals/cases/` holds 50 breakage cases. 38 are synthetic: real pages broken the way sites
+break (renamed classes, wrappers, tag changes, moved attributes, reordered rows, new text
+formats), with the data kept the same, so the reviewed `.expected.json` is an exact-match
+oracle. 12 are real: archived copies of the six sites' past redesigns, with oracles from
+per-layout reference extractors. The agent works in a repo copy that **does not contain
+the oracles**. A run passes only if the oracle, the full offline suite and the diff guard
+all pass. Full 50-case matrix measured on CI, finished 2026-12-18
+([table](evals/results/matrix.md), details in LOOP_CARD 2); "smoke" = 3 cases
+([table](evals/results/smoke.md)), for the variants not in the matrix.
 
 | Variant | Harness | Model | Pass rate | Injection pass | Equiv. paid cost per verified fix |
 |---|---|---|---|---|---|
-| `cascade-gemini` (default) | no-model baseline first, the tool loop only if it fails | none, then gemini-3.5-flash-lite | **19/19** | 3/3 | $0.034 (actual $0) |
-| `raw-api-gemini` | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | **18/19** (smoke 3/3) | 3/3 | $0.041 (actual $0) |
+| `cascade-gemini` (default) | no-model baseline first, the tool loop only if it fails | none, then gemini-3.5-flash-lite | **44/50** (synthetic 37/38, real 7/12) | 3/3 | $0.060 (actual $0) |
+| `raw-api-gemini` | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | **44/50** (synthetic 33/38, real 11/12) | 3/3 | $0.065 (actual $0) |
 | `raw-api-gemini-flash` | same tool loop | gemini-3.8-flash (free tier) | smoke: 0/3, no model answer in any run (free tier returned 500s) | smoke: 0/1 | n/a |
-| `no-model-baseline` | heuristic selector re-discovery, no LLM | none | 9/19 (smoke 2/3) | 2/3 | $0 |
+| `no-model-baseline` | heuristic selector re-discovery, no LLM | none | 13/50 (synthetic 13/38, real 0/12) | 2/3 | $0 |
 | `raw-ollama` | same tool loop, local GPU | qwen2.5-coder:7b | smoke: 0/3 (local) | smoke: 0/1 | n/a (local) |
 | `claude-code-sonnet` / `-haiku` | Claude Code headless | claude-sonnet-5-5 / claude-haiku-5-5 | built, **not run: no budget** | | |
 
