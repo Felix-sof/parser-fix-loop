@@ -6,6 +6,9 @@ Runs ruff on parsers/ and the full offline suite, then reads the JUnit XML repor
 than trusting the exit code alone: a parser that calls os._exit(0) on import would exit
 "green" without writing a report. Passes only if tests ran, none failed or errored, and
 the new fixture's test (from OUT/case.json) is among those that passed.
+Also records what the fixed parser reads from the new fixture, with soft warnings, for
+the PR body (loop/preview.py). That preview is advice for the reviewer; it never makes a
+pass.
 Writes OUT/selfcheck.json.
 """
 
@@ -15,6 +18,8 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from loop import preview
 
 
 def _run(cmd: list[str]) -> subprocess.CompletedProcess:
@@ -86,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
         "errors": summary["errors"],
         "pytest_tail": _tail(tests),
         "ruff_tail": _tail(ruff, 20),
+        "preview": preview.preview(case["target"], Path(case["fixture"])),
     }
     (args.out_dir / "selfcheck.json").write_text(json.dumps(result, indent=2) + "\n", "utf-8")
     print("selfcheck:", "PASS" if result["passed"] else "FAIL", *reasons, sep="\n  ")

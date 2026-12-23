@@ -57,6 +57,40 @@ def _fence(text: str, limit: int = 3000) -> str:
     return f"```\n{text}\n```"
 
 
+PREVIEW_ROWS = 5
+
+
+def _data_row(selfcheck: dict) -> list[str]:
+    """The table row that points the reviewer at the data, when there is a preview."""
+    data = selfcheck.get("preview")
+    if not data:
+        return []
+    warnings = data.get("warnings") or []
+    value = f"{len(warnings)}: check the data below by hand" if warnings else "none"
+    return [f"| Data warnings | {value} |"]
+
+
+def _data_section(selfcheck: dict) -> list[str]:
+    """What the fixed parser reads from the new page. The tests say the data is legal; only
+    a look at it says it is right (real-gem-2021 copied one count into another)."""
+    data = selfcheck.get("preview")
+    if not data:
+        return []
+    lines = ["", "### What the fixed parser reads from the new page"]
+    if data.get("error"):
+        return lines + ["The fixed parser failed on it:", _fence(data["error"])]
+    count, rows = data.get("count", 0), data.get("rows") or []
+    shown = f"; the first {PREVIEW_ROWS}:" if count > PREVIEW_ROWS else ":"
+    lines += [
+        "Output of the code under review: compare it with the page. "
+        f"{count} item{'' if count == 1 else 's'}{shown}",
+        _fence(json.dumps(rows[:PREVIEW_ROWS], indent=2, ensure_ascii=False)),
+    ]
+    if data.get("warnings"):
+        lines += ["", "### Check by hand", *[f"- {w}" for w in data["warnings"]]]
+    return lines
+
+
 def _also_broken(detect: dict) -> list[str]:
     """Table rows naming the run's other broken targets, if any."""
     mine = detect.get("broken_target")
@@ -108,7 +142,9 @@ def build_body(out_dir: Path, verified: bool) -> str:
         f"| Independent re-test | {'PASS' if selfcheck.get('passed') else 'FAIL'} |",
         f"| Diff guard | {'PASS' if guard.get('passed') else 'FAIL'} |",
         f"| Run | {run_url} |",
+        *_data_row(selfcheck),
         *_also_broken(detect),
+        *_data_section(selfcheck),
         "",
         "### What the canary saw",
         _fence(failure.get("detail", "")),

@@ -106,6 +106,9 @@ def build_row(out_dir: Path, run_budget_usd: float | None) -> dict:
             cost is not None and run_budget_usd is not None and cost > run_budget_usd
         ),
         "selfcheck_passed": selfcheck.get("passed"),
+        "data_warnings": (
+            len(selfcheck["preview"].get("warnings") or []) if selfcheck.get("preview") else None
+        ),
         "guard_passed": guard.get("passed"),
         "outcome": handoff.get("outcome") or detect.get("status", "unknown"),
         "pr_url": handoff.get("pr_url"),

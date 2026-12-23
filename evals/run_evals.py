@@ -37,6 +37,7 @@ from pathlib import Path
 from loop.guard import check, parse_patch
 from loop.models import unavailable_reason
 from loop.prepare_case import fixture_test_id
+from loop.preview import preview
 from loop.run_agent import VARIANTS, run_variant
 from targets import TARGETS, evaluate
 
@@ -46,7 +47,7 @@ HIDDEN = ("evals/cases/", "evals/oracles/", "evals/results/", "runs/")
 FIELDS = [
     "case", "variant", "model", "provider", "target", "difficulty", "injection", "passed",
     "oracle", "suite", "guard", "cost_usd", "equivalent_cost_usd", "tokens_in", "tokens_out",
-    "turns", "seconds", "files_changed", "subtype", "notes", "attempt",
+    "turns", "seconds", "files_changed", "subtype", "notes", "attempt", "warnings",
 ]  # fmt: skip
 # Runs that did not finish for reasons outside the agent: not scored, rerun on --resume.
 UNFINISHED = ("rate_limited", "skipped")
@@ -120,6 +121,15 @@ def make_workdir(case: dict, broken: Path) -> tuple[Path, dict]:
     return workdir, agent_case
 
 
+def data_warnings(target: str, page: Path, cwd: Path) -> str:
+    """Soft warnings on what the parser in `cwd` reads from `page` (schemas.suspicions).
+
+    Recorded next to the verdict, never part of it: shows whether a wrong fix that passed
+    every check would at least have been flagged to the reviewer, and any false alarms.
+    """
+    return "; ".join(preview(target, page, cwd=cwd)["warnings"])
+
+
 def score(workdir: Path, case: dict, broken: Path) -> dict:
     """Capture the agent's diff, reset, guard it, apply parsers/ only, run oracle + suite."""
     _git(workdir, "add", "-A", "-N")
@@ -157,6 +167,7 @@ def score(workdir: Path, case: dict, broken: Path) -> dict:
     ]
     return {
         "patch": patch,
+        "warnings": data_warnings(case["target"], broken, workdir),
         "oracle": bool(oracle_result["match"]),
         "suite": suite.returncode == 0,
         "guard": report.passed,
@@ -205,6 +216,7 @@ def run_one(case: dict, variant_name: str, run_budget: float) -> dict:
         "seconds": round(time.monotonic() - started, 1),
         "subtype": result.subtype,
         "notes": scored["notes"],
+        "warnings": scored.get("warnings", ""),
     }
 
 
@@ -280,7 +292,8 @@ def summarize(rows: list[dict]) -> str:
             r = hit[-1]
             mark = "PASS" if _truthy(r["passed"]) else "fail"
             why = [k for k in ("oracle", "suite", "guard") if not _truthy(r[k])]
-            cells.append(mark + (f" ({', '.join(why)})" if why else ""))
+            warned = ", warned" if r.get("warnings") else ""
+            cells.append(mark + (f" ({', '.join(why)})" if why else "") + warned)
         lines.append(f"| {case} | " + " | ".join(cells) + " |")
     lines += _group_table(rows, variants) + _repeat_table(rows, variants)
     return "\n".join(lines) + "\n"

@@ -189,8 +189,13 @@ Full matrix, all 50 cases on every variant (runs 49870839678 to 50332046625, fin
   the cascade's fix passed the suite and the guard and reported the gem's total downloads
   (287,115,903) as this version's downloads (1,327,522). Its fallback took the first number
   in a container that holds both counts. The column rule needs 5 rows; a gem page has one,
-  and equal counts are legal there (a gem with a single release). Open: see the findings
-  table.
+  and equal counts are legal there (a gem with a single release). So this is not a rule
+  but a warning for the reviewer: the PR now shows what the fixed parser reads from the new
+  page, with soft warnings (`schemas.suspicions`: two counts equal on a short list) next to
+  it. The warning fires on the agent's output for this case and on none of the 8 reviewed fixtures
+  or 50 oracles. It moves the miss from silent to flagged; a human still has to look. The
+  evals record the warnings per run (`warnings` column, `warned` in the grid), so the next
+  matrix measures how many wrong-but-passing fixes are flagged, and how many good ones.
 - **The synthetic mutations were realistic:** PyPI really renamed `package-header` to
   `project-header` (our `pypi-rename-header` case, in reverse), and python.org really
   wrote dates as `2018-05-01` (our `py-iso-dates` case).
@@ -200,7 +205,7 @@ What the evals found in this repo's own checks (measured):
 | Finding | Before | After |
 |---|---|---|
 | Breakage cases that produce **silently wrong data** passing every invariant (e.g. all HN URLs collapse to the homepage) | 3 of 19 | 0 of 19 (2 new HN invariants) |
-| A fix that passes every check with **one field wrong in every row** (`real-gh-2020`: forks) | passed the suite and the guard | rejected by the suite on list pages (degenerate-column invariant; checked on the rebuilt fixes; 3 agent reruns all read the right field, so not yet seen live). **Still open on one-item pages:** `real-gem-2021` copied total downloads into this version's downloads |
+| A fix that passes every check with **one field wrong in every row** (`real-gh-2020`: forks) | passed the suite and the guard | rejected by the suite on list pages (degenerate-column invariant; checked on the rebuilt fixes; 3 agent reruns all read the right field, so not yet seen live). On one-item pages (`real-gem-2021`: total downloads copied into this version's downloads) equal counts are legal, so the PR shows the parsed data with a warning for the reviewer instead |
 | Guard evasion: hardcoded data packed into one string literal | not caught | caught (guard matches page text nodes) |
 | Demo mutation the loop could never pass (a fixed rename asserted to break the parser) | blocked every demo fix | demo picks a rename the current parser can't handle |
 

@@ -272,3 +272,39 @@ def check_arxiv(items: Sequence[ArxivPaper]) -> list[str]:
     # Not primary_subject: one subject on every row is normal for a category listing.
     problems += _check_columns(items, varying=("title", "authors"))
     return problems
+
+
+# --- soft checks: legal data a reviewer should look at -----------------------------------
+
+# Number fields per target that are rarely equal to each other in every item.
+COUNT_FIELDS: dict[str, tuple[str, ...]] = {
+    "hn": ("points", "comments"),
+    "gh_trending": ("stars", "forks", "stars_gained"),
+    "rubygems": ("total_downloads", "version_downloads"),
+}
+
+
+def suspicions(target: str, rows: Sequence[dict]) -> list[str]:
+    """Warnings for parsed rows (as JSON dicts) that the rules accept but a human should check.
+
+    Never a rejection: the PR body shows these next to the parsed data, and the eval CSV
+    records them. On fewer than COLUMN_MIN_ROWS items, two counts equal in every item are
+    legal (a gem with a single release) but are also what a fix leaves when it reads both
+    fields from one element: eval case real-gem-2021 passed the suite and the guard with
+    this version's downloads copied from the total. Longer lists are left to
+    _check_columns, which rejects the same pattern outright.
+    """
+    if not 1 <= len(rows) < COLUMN_MIN_ROWS:
+        return []
+    counts = COUNT_FIELDS.get(target, ())
+    warnings = []
+    for i, first in enumerate(counts):
+        for second in counts[i + 1 :]:
+            if all(
+                row.get(first) is not None and row.get(first) == row.get(second) for row in rows
+            ):
+                warnings.append(
+                    f"{second} equals {first} in every item ({len(rows)}): legal, but often "
+                    "two fields read from one element; compare with the page"
+                )
+    return warnings

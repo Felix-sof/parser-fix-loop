@@ -111,6 +111,7 @@ def test_scoring(monkeypatch, tmp_path, rename_case, make_edit, passed, failed_c
     failed = [k for k in ("oracle", "suite", "guard") if not row[k]]
     assert row["passed"] is passed, row
     assert failed == failed_checks, row
+    assert row["warnings"] == "", row  # an HN page of 30 stories: nothing to flag
     # The agent's diff is kept for diagnosis (the CSV only says what failed, not why).
     patches = list(tmp_path.glob(f"{case['id']}-claude-code-haiku-*.diff"))
     assert len(patches) == (1 if row["files_changed"] else 0)
