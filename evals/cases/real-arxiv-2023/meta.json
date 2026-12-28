@@ -1,0 +1,10 @@
+{
+  "id": "real-arxiv-2023",
+  "target": "arxiv",
+  "mutation": "2023 layout: <dl> without id, ids in span.list-identifier, 'Authors:' label",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20230601073403id_/https://arxiv.org/list/cs.AI/recent",
+  "baseline_breaks": "invariant",
+  "split": "holdout"
+}

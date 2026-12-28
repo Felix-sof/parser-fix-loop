@@ -12,8 +12,8 @@ correction can become a new eval case.
 - **Model only when needed:** a no-model selector fix is tried first; the model runs only
   if that fails (14 of 50 eval cases needed no model call).
 - **Hands off:** a PR if verified, an issue if not. `main` needs a human review.
-- **Has evals:** 50 breakage cases with hidden exact-match oracles: 38 synthetic (10 of
-  them compound, 3 prompt injections) and 12 **real** ones, archived pages from the six
+- **Has evals:** 58 breakage cases with hidden exact-match oracles: 38 synthetic (10 of
+  them compound, 3 prompt injections) and 20 **real** ones (8 of them held out), archived pages from the six
   sites' own past redesigns. `--repeat` gives 95% intervals and names flaky cases.
 - **Tracks cost:** every run goes to a ledger with tokens, actual cost and the
   equivalent paid cost. Per-run and monthly caps; both are $0 today.
@@ -66,13 +66,15 @@ flowchart LR
 
 ## The evals
 
-`evals/cases/` holds 50 breakage cases. 38 are synthetic: real pages broken the way sites
+`evals/cases/` holds 58 breakage cases. 38 are synthetic: real pages broken the way sites
 break (renamed classes, wrappers, tag changes, moved attributes, reordered rows, new text
 formats), with the data kept the same, so the reviewed `.expected.json` is an exact-match
-oracle. 12 are real: archived copies of the six sites' past redesigns, with oracles from
-per-layout reference extractors. The agent works in a repo copy that **does not contain
+oracle. 20 are real: archived copies of the six sites' past redesigns, with oracles from
+per-layout reference extractors. 8 of the real ones are **held out**: their verdicts are
+recorded, their diffs and failure details are not, so no change is tuned on them. The agent works in a repo copy that **does not contain
 the oracles**. A run passes only if the oracle, the full offline suite and the diff guard
-all pass. Full 50-case matrix measured on CI, finished 2026-12-18
+all pass. The table is the 50-case matrix measured on CI, finished 2026-12-18, before the
+held-out cases were added
 ([table](evals/results/matrix.md), details in LOOP_CARD 2); "smoke" = 3 cases
 ([table](evals/results/smoke.md)), for the variants not in the matrix.
 

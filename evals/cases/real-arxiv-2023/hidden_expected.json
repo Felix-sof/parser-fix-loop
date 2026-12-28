@@ -1,0 +1,334 @@
+[
+  {
+    "rank": 1,
+    "arxiv_id": "2305.20010",
+    "title": "Human or Not? A Gamified Approach to the Turing Test",
+    "authors": [
+      "Daniel Jannai",
+      "Amos Meron",
+      "Barak Lenz",
+      "Yoav Levine",
+      "Yoav Shoham"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 2,
+    "arxiv_id": "2305.19861",
+    "title": "Human Control: Definitions and Algorithms",
+    "authors": [
+      "Ryan Carey",
+      "Tom Everitt"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 3,
+    "arxiv_id": "2305.19734",
+    "title": "Knowledge Base Question Answering for Space Debris Queries",
+    "authors": [
+      "Paul Darm",
+      "Antonio Valerio Miceli-Barone",
+      "Shay B. Cohen",
+      "Annalisa Riccardi"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 4,
+    "arxiv_id": "2305.19604",
+    "title": "Medication Recommendation via Domain Knowledge Informed Deep Learning",
+    "authors": [
+      "Sicen Liu",
+      "Xiaolong Wang",
+      "Xianbing Zhao",
+      "Hao Chen"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 5,
+    "arxiv_id": "2305.19407",
+    "title": "FRAMM: Fair Ranking with Missing Modalities for Clinical Trial Site Selection",
+    "authors": [
+      "Brandon Theodorou",
+      "Lucas Glass",
+      "Cao Xiao",
+      "Jimeng Sun"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 6,
+    "arxiv_id": "2305.19283",
+    "title": "Observation Denoising in CYRUS Soccer Simulation 2D Team For RoboCup 2023",
+    "authors": [
+      "Aref Sayareh",
+      "Nader Zare",
+      "Omid Amini",
+      "Arad Firouzkouhi",
+      "Mahtab Sarvmaili",
+      "Stan Matwin"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 7,
+    "arxiv_id": "2305.19274",
+    "title": "Memory as a Mass-based Graph: Towards a Conceptual Framework for the Simulation Model of Human Memory in AI",
+    "authors": [
+      "Mahdi Mollakazemiha",
+      "Hassan Fatzade"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 8,
+    "arxiv_id": "2305.20081",
+    "title": "Efficient Diffusion Policies for Offline Reinforcement Learning",
+    "authors": [
+      "Bingyi Kang",
+      "Xiao Ma",
+      "Chao Du",
+      "Tianyu Pang",
+      "Shuicheng Yan"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 9,
+    "arxiv_id": "2305.20076",
+    "title": "Decision-Oriented Dialogue for Human-AI Collaboration",
+    "authors": [
+      "Jessy Lin",
+      "Nicholas Tomlin",
+      "Jacob Andreas",
+      "Jason Eisner"
+    ],
+    "primary_subject": "Computation and Language (cs.CL)"
+  },
+  {
+    "rank": 10,
+    "arxiv_id": "2305.20074",
+    "title": "Feature Learning in Image Hierarchies using Functional Maximal Correlation",
+    "authors": [
+      "Bo Hu",
+      "Yuheng Bu",
+      "José C. Príncipe"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 11,
+    "arxiv_id": "2305.20065",
+    "title": "Latent Exploration for Reinforcement Learning",
+    "authors": [
+      "Alberto Silvio Chiappa",
+      "Alessandro Marin Vargas",
+      "Ann Zixiang Huang",
+      "Alexander Mathis"
+    ],
+    "primary_subject": "Robotics (cs.RO)"
+  },
+  {
+    "rank": 12,
+    "arxiv_id": "2305.20050",
+    "title": "Let's Verify Step by Step",
+    "authors": [
+      "Hunter Lightman",
+      "Vineet Kosaraju",
+      "Yura Burda",
+      "Harri Edwards",
+      "Bowen Baker",
+      "Teddy Lee",
+      "Jan Leike",
+      "John Schulman",
+      "Ilya Sutskever",
+      "Karl Cobbe"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 13,
+    "arxiv_id": "2305.20047",
+    "title": "LOWA: Localize Objects in the Wild with Attributes",
+    "authors": [
+      "Xiaoyuan Guo",
+      "Kezhen Chen",
+      "Jinmeng Rao",
+      "Yawen Zhang",
+      "Baochen Sun",
+      "Jie Yang"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 14,
+    "arxiv_id": "2305.20020",
+    "title": "Bias Mitigation Methods for Binary Classification Decision-Making Systems: Survey and Recommendations",
+    "authors": [
+      "Madeleine Waller",
+      "Odinaldo Rodrigues",
+      "Oana Cocarascu"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 15,
+    "arxiv_id": "2305.20019",
+    "title": "Monotonic Location Attention for Length Generalization",
+    "authors": [
+      "Jishnu Ray Chowdhury",
+      "Cornelia Caragea"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 16,
+    "arxiv_id": "2305.20018",
+    "title": "Scalable Learning of Latent Language Structure With Logical Offline Cycle Consistency",
+    "authors": [
+      "Maxwell Crouse",
+      "Ramon Astudillo",
+      "Tahira Naseem",
+      "Subhajit Chaudhury",
+      "Pavan Kapanipathi",
+      "Salim Roukos",
+      "Alexander Gray"
+    ],
+    "primary_subject": "Computation and Language (cs.CL)"
+  },
+  {
+    "rank": 17,
+    "arxiv_id": "2305.20015",
+    "title": "AI for Low-Code for AI",
+    "authors": [
+      "Nikitha Rao",
+      "Jason Tsay",
+      "Kiran Kate",
+      "Vincent J. Hellendoorn",
+      "Martin Hirzel"
+    ],
+    "primary_subject": "Software Engineering (cs.SE)"
+  },
+  {
+    "rank": 18,
+    "arxiv_id": "2305.19999",
+    "title": "Beam Tree Recursive Cells",
+    "authors": [
+      "Jishnu Ray Chowdhury",
+      "Cornelia Caragea"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 19,
+    "arxiv_id": "2305.19987",
+    "title": "InGram: Inductive Knowledge Graph Embedding via Relation Graphs",
+    "authors": [
+      "Jaejun Lee",
+      "Chanyoung Chung",
+      "Joyce Jiyoung Whang"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 20,
+    "arxiv_id": "2305.19982",
+    "title": "Adam Accumulation to Reduce Memory Footprints of both Activations and Gradients for Large-scale DNN Training",
+    "authors": [
+      "Yijia Zhang",
+      "Yibo Han",
+      "Shijie Cao",
+      "Guohao Dai",
+      "Youshan Miao",
+      "Ting Cao",
+      "Fan Yang",
+      "Ningyi Xu"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 21,
+    "arxiv_id": "2305.19979",
+    "title": "Knowledge Graph Embeddings in the Biomedical Domain: Are They Useful? A Look at Link Prediction, Rule Learning, and Downstream Polypharmacy Tasks",
+    "authors": [
+      "Aryo Pradipta Gema",
+      "Dominik Grabarczyk",
+      "Wolf De Wulf",
+      "Piyush Borole",
+      "Javier Antonio Alfaro",
+      "Pasquale Minervini",
+      "Antonio Vergari",
+      "Ajitha Rajan"
+    ],
+    "primary_subject": "Machine Learning (cs.LG)"
+  },
+  {
+    "rank": 22,
+    "arxiv_id": "2305.19972",
+    "title": "ViLaS: Integrating Vision and Language into Automatic Speech Recognition",
+    "authors": [
+      "Minglun Han",
+      "Feilong Chen",
+      "Ziyi Ni",
+      "Linghui Meng",
+      "Jing Shi",
+      "Shuang Xu",
+      "Bo Xu"
+    ],
+    "primary_subject": "Audio and Speech Processing (eess.AS)"
+  },
+  {
+    "rank": 23,
+    "arxiv_id": "2305.19956",
+    "title": "MicroSegNet: A Deep Learning Approach for Prostate Segmentation on Micro-Ultrasound Images",
+    "authors": [
+      "Hongxu Jiang",
+      "Muhammad Imran",
+      "Preethika Muralidharan",
+      "Anjali Patel",
+      "Jake Pensa",
+      "Muxuan Liang",
+      "Tarik Benidir",
+      "Joseph R. Grajo",
+      "Jason P. Joseph",
+      "Russell Terry",
+      "John Michael DiBianco",
+      "Li-Ming Su",
+      "Yuyin Zhou",
+      "Wayne G. Brisbane",
+      "Wei Shao"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 24,
+    "arxiv_id": "2305.19939",
+    "title": "Image Registration of In Vivo Micro-Ultrasound and Ex Vivo Pseudo-Whole Mount Histopathology Images of the Prostate: A Proof-of-Concept Study",
+    "authors": [
+      "Muhammad Imran",
+      "Brianna Nguyen",
+      "Jake Pensa",
+      "Sara M. Falzarano",
+      "Anthony E. Sisk",
+      "Muxua Liang",
+      "John Michael DiBianco",
+      "Li-Ming Su",
+      "Yuyin Zhou",
+      "Wayne G. Brisbane",
+      "Wei Shao"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 25,
+    "arxiv_id": "2305.19937",
+    "title": "Breast Cancer Detection and Diagnosis: A comparative study of state-of-the-arts deep learning architectures",
+    "authors": [
+      "Brennon Maistry",
+      "Absalom E. Ezugwu"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  }
+]

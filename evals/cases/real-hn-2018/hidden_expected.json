@@ -1,0 +1,272 @@
+[
+  {
+    "id": 17208876,
+    "rank": 1,
+    "title": "California approves $768M for electric vehicles",
+    "url": "https://www.sfchronicle.com/business/article/Energy-revolution-California-approves-massive-12957685.php",
+    "points": 193,
+    "author": "prostoalex",
+    "comments": 186
+  },
+  {
+    "id": 17205441,
+    "rank": 2,
+    "title": "Mozilla Project Fusion: Tor Integration into Firefox",
+    "url": "https://trac.torproject.org/projects/tor/wiki/org/meetings/2018Rome/Notes/FusionProject",
+    "points": 493,
+    "author": "jerheinze",
+    "comments": 198
+  },
+  {
+    "id": 17208004,
+    "rank": 3,
+    "title": "What is 1e100.net?",
+    "url": "https://support.google.com/faqs/answer/174717?hl=en",
+    "points": 210,
+    "author": "jstrieb",
+    "comments": 71
+  },
+  {
+    "id": 17205865,
+    "rank": 4,
+    "title": "Ask HN: Who is hiring? (June 2018)",
+    "url": "https://news.ycombinator.com/item?id=17205865",
+    "points": 309,
+    "author": "whoishiring",
+    "comments": 550
+  },
+  {
+    "id": 17209632,
+    "rank": 5,
+    "title": "Plants repeatedly got rid of their ability to obtain their own nitrogen",
+    "url": "https://arstechnica.com/science/2018/05/plants-repeatedly-got-rid-of-their-ability-to-obtain-their-own-nitrogen/",
+    "points": 62,
+    "author": "curtis",
+    "comments": 22
+  },
+  {
+    "id": 17210537,
+    "rank": 6,
+    "title": "F*EX – Frams' Fast File EXchange",
+    "url": "http://fex.rus.uni-stuttgart.de/",
+    "points": 30,
+    "author": "Tomte",
+    "comments": 6
+  },
+  {
+    "id": 17210880,
+    "rank": 7,
+    "title": "A 64yo put his life savings in his carry-on. US took it without charging him",
+    "url": "https://www.washingtonpost.com/news/wonk/wp/2018/05/31/a-64-year-old-put-his-life-savings-in-his-carry-on-u-s-customs-took-it-without-charging-him-with-a-crime/",
+    "points": 116,
+    "author": "dankohn1",
+    "comments": 71
+  },
+  {
+    "id": 17209456,
+    "rank": 8,
+    "title": "A 'self-eating' rocket engine could put satellites in orbit more easily",
+    "url": "https://phys.org/news/2018-05-aim-stars-rocket.html",
+    "points": 53,
+    "author": "curtis",
+    "comments": 21
+  },
+  {
+    "id": 17210378,
+    "rank": 9,
+    "title": "Show HN: An Almost Ideal React Image Component",
+    "url": "https://github.com/stereobooster/react-ideal-image/blob/master/introduction.md",
+    "points": 41,
+    "author": "stereobooster",
+    "comments": 11
+  },
+  {
+    "id": 17211176,
+    "rank": 10,
+    "title": "Revive – Fast, configurable, extensible linter for Go",
+    "url": "https://github.com/mgechev/revive",
+    "points": 18,
+    "author": "angelinaii",
+    "comments": 0
+  },
+  {
+    "id": 17209199,
+    "rank": 11,
+    "title": "Announcing Cachix – Binary Cache as a Service",
+    "url": "https://domenkozar.com/2018/06/01/announcing-cachix-binary-cache-as-a-service/",
+    "points": 45,
+    "author": "mpweiher",
+    "comments": 3
+  },
+  {
+    "id": 17210164,
+    "rank": 12,
+    "title": "YouTube’s top creators are burning out and breaking down en masse",
+    "url": "https://www.polygon.com/2018/6/1/17413542/burnout-mental-health-awareness-youtube-elle-mills-el-rubius-bobby-burns-pewdiepie",
+    "points": 118,
+    "author": "ilamont",
+    "comments": 74
+  },
+  {
+    "id": 17205470,
+    "rank": 13,
+    "title": "Flattr now deletes your web browsing history within 3 months",
+    "url": "https://www.ctrl.blog/entry/flattr-gdpr",
+    "points": 113,
+    "author": "d2wa",
+    "comments": 80
+  },
+  {
+    "id": 17203048,
+    "rank": 14,
+    "title": "Sudden Neolithic population drop was the result of brutal warfare: study",
+    "url": "https://www.express.co.uk/news/science/967289/neolithic-population-drop-brutal-warfare-y-chromosome-scientists-research",
+    "points": 73,
+    "author": "montrose",
+    "comments": 42
+  },
+  {
+    "id": 17210964,
+    "rank": 15,
+    "title": "Pixelfed: Open Source ActivityPub-Based Photo Sharing App",
+    "url": "http://pixelfed.social",
+    "points": 11,
+    "author": "KirinDave",
+    "comments": 3
+  },
+  {
+    "id": 17209832,
+    "rank": 16,
+    "title": "Lottie for Android, iOS, React Native, and Web",
+    "url": "http://airbnb.io/lottie/",
+    "points": 22,
+    "author": "quickthrower2",
+    "comments": 4
+  },
+  {
+    "id": 17211311,
+    "rank": 17,
+    "title": "GOES-17 Releases ‘First Light’ Imagery from Its Advanced Baseline Imager (ABI)",
+    "url": "https://www.nesdis.noaa.gov/content/goes-17-releases-%E2%80%98first-light%E2%80%99-imagery-its-advanced-baseline-imager-abi",
+    "points": 4,
+    "author": "el_duderino",
+    "comments": 0
+  },
+  {
+    "id": 17204879,
+    "rank": 18,
+    "title": "Where did the wheel group get its name?",
+    "url": "https://unix.stackexchange.com/questions/1262/where-did-the-wheel-group-get-its-name",
+    "points": 133,
+    "author": "adtac",
+    "comments": 37
+  },
+  {
+    "id": 17208293,
+    "rank": 19,
+    "title": "Microsoft and GitHub have held acquisition talks",
+    "url": "http://www.businessinsider.com/2-billion-startup-github-could-be-for-sale-microsoft-2018-5",
+    "points": 232,
+    "author": "coloneltcb",
+    "comments": 291
+  },
+  {
+    "id": 17204463,
+    "rank": 20,
+    "title": "Released and Certified: Qt Safe Renderer",
+    "url": "https://blog.qt.io/blog/2018/05/31/function-safety-certified-qt-safe-renderer/",
+    "points": 173,
+    "author": "ofrzeta",
+    "comments": 96
+  },
+  {
+    "id": 17203825,
+    "rank": 21,
+    "title": "My favorite things that are coming with Julia 1.0",
+    "url": "https://white.ucc.asn.au/2018/06/01/Julia-Favourite-New-Things.html",
+    "points": 193,
+    "author": "oxinabox",
+    "comments": 169
+  },
+  {
+    "id": 17205877,
+    "rank": 22,
+    "title": "The Terrifying Lessons of a Pandemic Simulation",
+    "url": "https://www.newyorker.com/science/elements/the-terrifying-lessons-of-a-pandemic-simulation",
+    "points": 85,
+    "author": "scentoni",
+    "comments": 42
+  },
+  {
+    "id": 17203903,
+    "rank": 23,
+    "title": "Bypassing website anti-scraping protections",
+    "url": "https://kb.apify.com/tips-and-tricks/several-tips-how-to-bypass-website-anti-scraping-protections",
+    "points": 190,
+    "author": "jardah",
+    "comments": 92
+  },
+  {
+    "id": 17211051,
+    "rank": 24,
+    "title": "Inside the business model of botnets",
+    "url": "https://arxiv.org/abs/1804.10848",
+    "points": 5,
+    "author": "KeepTalking",
+    "comments": 0
+  },
+  {
+    "id": 17207649,
+    "rank": 25,
+    "title": "Removing Trending From Facebook",
+    "url": "https://newsroom.fb.com/news/2018/06/removing-trending/",
+    "points": 85,
+    "author": "champagnepapi",
+    "comments": 83
+  },
+  {
+    "id": 17210998,
+    "rank": 26,
+    "title": "Password Hacking on TENEX: Using Paged Virtual Memory to Break Security",
+    "url": "https://www.sjoerdlangkemper.nl/2016/11/01/tenex-password-bug/",
+    "points": 4,
+    "author": "msla",
+    "comments": 0
+  },
+  {
+    "id": 17210297,
+    "rank": 27,
+    "title": "OneSignal Is Hiring a Senior UI/UX Designer",
+    "url": "https://onesignal.com/careers#senior_ui_ux",
+    "points": null,
+    "author": null,
+    "comments": null
+  },
+  {
+    "id": 17209127,
+    "rank": 28,
+    "title": "Neighbourly by Google",
+    "url": "https://neighbourly.google.com/",
+    "points": 118,
+    "author": "prostoalex",
+    "comments": 123
+  },
+  {
+    "id": 17208892,
+    "rank": 29,
+    "title": "Google Won't Renew Contract for Project Maven, Pentagon Drone AI Imaging Program",
+    "url": "https://gizmodo.com/google-plans-not-to-renew-its-contract-for-project-mave-1826488620",
+    "points": 100,
+    "author": "mark-ruwt",
+    "comments": 88
+  },
+  {
+    "id": 17204712,
+    "rank": 30,
+    "title": "Japan Fights Crowds of Crows (2008)",
+    "url": "https://www.nytimes.com/2008/05/07/world/asia/07crows.html",
+    "points": 73,
+    "author": "DyslexicAtheist",
+    "comments": 74
+  }
+]

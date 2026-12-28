@@ -1,0 +1,10 @@
+{
+  "id": "real-gh-2018",
+  "target": "gh_trending",
+  "mutation": "2018 layout: li cards, h3 names, forks link ends in /network, no forks link on a repo without forks",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20180603013357id_/https://github.com/trending",
+  "baseline_breaks": "invariant",
+  "split": "holdout"
+}

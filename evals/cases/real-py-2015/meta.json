@@ -1,0 +1,10 @@
+{
+  "id": "real-py-2015",
+  "target": "python_releases",
+  "mutation": "2015 layout: ISO release dates (2015-05-23)",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20150608021907id_/https://www.python.org/downloads/",
+  "baseline_breaks": "crash",
+  "split": "holdout"
+}

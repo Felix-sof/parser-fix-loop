@@ -1,0 +1,10 @@
+{
+  "id": "real-pypi-2020",
+  "target": "pypi",
+  "mutation": "2020 layout: package-header classes, 'Released:' label without <strong>",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20200602075051id_/https://pypi.org/project/httpx/",
+  "baseline_breaks": "crash",
+  "split": "holdout"
+}

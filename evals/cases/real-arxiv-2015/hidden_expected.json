@@ -1,0 +1,287 @@
+[
+  {
+    "rank": 1,
+    "arxiv_id": "1507.04630",
+    "title": "Optimizing the computation of overriding",
+    "authors": [
+      "Piero Andrea Bonatti",
+      "Iliana Mineva Petrova",
+      "Luigi Sauro"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 2,
+    "arxiv_id": "1507.04635",
+    "title": "Black-Box Policy Search with Probabilistic Programs",
+    "authors": [
+      "Jan-Willem van de Meent",
+      "David Tolpin",
+      "Brooks Paige",
+      "Frank Wood"
+    ],
+    "primary_subject": "Machine Learning (stat.ML)"
+  },
+  {
+    "rank": 3,
+    "arxiv_id": "1507.04124",
+    "title": "On the Computability of Solomonoff Induction and Knowledge-Seeking",
+    "authors": [
+      "Jan Leike",
+      "Marcus Hutter"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 4,
+    "arxiv_id": "1507.04091",
+    "title": "Evidential relational clustering using medoids",
+    "authors": [
+      "Kuang Zhou",
+      "Arnaud Martin",
+      "Quan Pan",
+      "Zhun-Ga Liu"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 5,
+    "arxiv_id": "1507.04296",
+    "title": "Massively Parallel Methods for Deep Reinforcement Learning",
+    "authors": [
+      "Arun Nair",
+      "Praveen Srinivasan",
+      "Sam Blackwell",
+      "Cagdas Alcicek",
+      "Rory Fearon",
+      "Alessandro De Maria",
+      "Vedavyas Panneershelvam",
+      "Mustafa Suleyman",
+      "Charles Beattie",
+      "Stig Petersen",
+      "Shane Legg",
+      "Volodymyr Mnih",
+      "Koray Kavukcuoglu",
+      "David Silver"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 6,
+    "arxiv_id": "1507.04285",
+    "title": "Learning Action Models: Qualitative Approach",
+    "authors": [
+      "Thomas Bolander",
+      "Nina Gierasimczuk"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 7,
+    "arxiv_id": "1507.04126",
+    "title": "Revisiting AdaBoost for Cost-Sensitive Classification. Part II: Empirical Analysis",
+    "authors": [
+      "Iago Landesa-Vázquez",
+      "José Luis Alba-Castro"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 8,
+    "arxiv_id": "1507.04125",
+    "title": "Revisiting AdaBoost for Cost-Sensitive Classification. Part I: Theoretical Perspective",
+    "authors": [
+      "Iago Landesa-Vázquez",
+      "José Luis Alba-Castro"
+    ],
+    "primary_subject": "Computer Vision and Pattern Recognition (cs.CV)"
+  },
+  {
+    "rank": 9,
+    "arxiv_id": "1507.04121",
+    "title": "Solomonoff Induction Violates Nicod's Criterion",
+    "authors": [
+      "Jan Leike",
+      "Marcus Hutter"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 10,
+    "arxiv_id": "1507.03979",
+    "title": "Planning as Tabled Logic Programming",
+    "authors": [
+      "Neng-Fa Zhou",
+      "Roman Bartak",
+      "Agostino Dovier"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 11,
+    "arxiv_id": "1507.03923",
+    "title": "Rewriting recursive aggregates in answer set programming: back to monotonicity",
+    "authors": [
+      "Mario Alviano",
+      "Wolfgang Faber",
+      "Martin Gebser"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 12,
+    "arxiv_id": "1507.03922",
+    "title": "Complexity and Compilation of GZ-Aggregates in Answer Set Programming",
+    "authors": [
+      "Mario Alviano",
+      "Nicola Leone"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 13,
+    "arxiv_id": "1507.03920",
+    "title": "Fuzzy Answer Set Computation via Satisfiability Modulo Theories",
+    "authors": [
+      "Mario Alviano",
+      "Rafael Penaloza"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 14,
+    "arxiv_id": "1507.03638",
+    "title": "Experimental analysis of data-driven control for a building heating system",
+    "authors": [
+      "Giuseppe Tommaso Costanzo",
+      "Sandro Iacovella",
+      "Frederik Ruelens",
+      "T. Leurs",
+      "Bert Claessens"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 15,
+    "arxiv_id": "1507.03826",
+    "title": "Modelling Structured Societies: a Multi-relational Approach to Context Permeability",
+    "authors": [
+      "Davide Nunes",
+      "Luis Antunes"
+    ],
+    "primary_subject": "Multiagent Systems (cs.MA)"
+  },
+  {
+    "rank": 16,
+    "arxiv_id": "1507.03719",
+    "title": "A New Framework for Distributed Submodular Maximization",
+    "authors": [
+      "Rafael da Ponte Barbosa",
+      "Alina Ene",
+      "Huy L. Nguyen",
+      "Justin Ward"
+    ],
+    "primary_subject": "Data Structures and Algorithms (cs.DS)"
+  },
+  {
+    "rank": 17,
+    "arxiv_id": "1507.03663",
+    "title": "Twist your logic with TouIST",
+    "authors": [
+      "Khaled Skander Ben Slimane",
+      "Alexis Comte",
+      "Olivier Gasquet",
+      "Abdelwahab Heba",
+      "Olivier Lezaud",
+      "Frederic Maris",
+      "Mael Valais"
+    ],
+    "primary_subject": "Computers and Society (cs.CY)"
+  },
+  {
+    "rank": 18,
+    "arxiv_id": "1507.02084",
+    "title": "Shedding Light on the Asymmetric Learning Capability of AdaBoost",
+    "authors": [
+      "Iago Landesa-Vázquez",
+      "José Luis Alba-Castro"
+    ],
+    "primary_subject": "Learning (cs.LG)"
+  },
+  {
+    "rank": 19,
+    "arxiv_id": "1507.03257",
+    "title": "Use of the Triangular Fuzzy Numbers for Student Assessment",
+    "authors": [
+      "Michael Voskoglou"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 20,
+    "arxiv_id": "1507.03181",
+    "title": "A Probabilistic Approach to Knowledge Translation",
+    "authors": [
+      "Shangpu Jiang",
+      "Daniel Lowd",
+      "Dejing Dou"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 21,
+    "arxiv_id": "1507.03168",
+    "title": "Using Bayesian Network Representations for Effective Sampling from Generative Network Models",
+    "authors": [
+      "Pablo Robles-Granda",
+      "Sebastian Moreno",
+      "Jennifer Neville"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 22,
+    "arxiv_id": "1507.03097",
+    "title": "Ontology Matching with Knowledge Rules",
+    "authors": [
+      "Shangpu Jiang",
+      "Daniel Lowd",
+      "Dejing Dou"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 23,
+    "arxiv_id": "1507.03045",
+    "title": "Markov Logic Networks for Natural Language Question Answering",
+    "authors": [
+      "Tushar Khot",
+      "Niranjan Balasubramanian",
+      "Eric Gribkoff",
+      "Ashish Sabharwal",
+      "Peter Clark",
+      "Oren Etzioni"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 24,
+    "arxiv_id": "1507.02912",
+    "title": "First-order integer programming for MAP problems",
+    "authors": [
+      "James Cussens"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  },
+  {
+    "rank": 25,
+    "arxiv_id": "1507.02873",
+    "title": "Lazy Explanation-Based Approximation for Probabilistic Logic Programming",
+    "authors": [
+      "Joris Renkens",
+      "Angelika Kimmig",
+      "Luc De Raedt"
+    ],
+    "primary_subject": "Artificial Intelligence (cs.AI)"
+  }
+]

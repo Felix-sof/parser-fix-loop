@@ -5,5 +5,6 @@
   "difficulty": "real",
   "injection": false,
   "source": "wayback:https://web.archive.org/web/20200601014950id_/https://github.com/trending",
-  "baseline_breaks": "crash"
+  "baseline_breaks": "crash",
+  "split": "dev"
 }

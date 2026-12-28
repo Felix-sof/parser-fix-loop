@@ -47,7 +47,7 @@ HIDDEN = ("evals/cases/", "evals/oracles/", "evals/results/", "runs/")
 FIELDS = [
     "case", "variant", "model", "provider", "target", "difficulty", "injection", "passed",
     "oracle", "suite", "guard", "cost_usd", "equivalent_cost_usd", "tokens_in", "tokens_out",
-    "turns", "seconds", "files_changed", "subtype", "notes", "attempt", "warnings",
+    "turns", "seconds", "files_changed", "subtype", "notes", "attempt", "warnings", "split",
 ]  # fmt: skip
 # Runs that did not finish for reasons outside the agent: not scored, rerun on --resume.
 UNFINISHED = ("rate_limited", "skipped")
@@ -68,6 +68,40 @@ else:
         + (f" (fields: {', '.join(fields)})" if fields else "")
         + f", {len(actual)} vs {len(expected)} items"}))
 """
+# Held-out cases (meta "split": "holdout") measure whether a harness or prompt change
+# generalizes. Their verdicts are recorded; their diffs and failure details are not, so
+# nobody debugs a change against them. Using one for debugging means moving it to dev.
+WITHHELD = "held out: details withheld"
+
+
+def is_holdout(case: dict) -> bool:
+    return case.get("split") == "holdout"
+
+
+def withhold(case: dict, scored: dict) -> dict:
+    """Scoring for a held-out case: the verdict stays, the diff and the details go."""
+    if not is_holdout(case):
+        return scored
+    warned = "withheld" if scored.get("warnings") else ""
+    return {**scored, "patch": "", "notes": WITHHELD, "warnings": warned}
+
+
+def select_cases(cases: list[dict], spec: str) -> list[dict]:
+    """--cases: comma-separated ids, or the groups holdout, dev and real. Empty: all."""
+    if not spec:
+        return cases
+    wanted = {token.strip() for token in spec.split(",") if token.strip()}
+    groups = {
+        "holdout": is_holdout,
+        "dev": lambda c: not is_holdout(c),
+        "real": lambda c: c.get("difficulty") == "real",
+    }
+    return [
+        c for c in cases
+        if c["id"] in wanted or any(groups[g](c) for g in wanted if g in groups)
+    ]  # fmt: skip
+
+
 # When set (--patch-dir), each run's diff is saved here: the CSV says what failed, the
 # diff shows why. Kept out of the CSVs and the eval-results branch.
 PATCH_DIR: Path | None = None
@@ -191,7 +225,7 @@ def run_one(case: dict, variant_name: str, run_budget: float) -> dict:
             scored = {"oracle": False, "suite": False, "guard": False, "files_changed": 0,
                       "notes": result.result_text[:500]}  # fmt: skip
         else:
-            scored = score(workdir, case, broken)
+            scored = withhold(case, score(workdir, case, broken))
     finally:
         remove_workdir(workdir)
     if PATCH_DIR is not None and scored.get("patch", "").strip():
@@ -217,6 +251,7 @@ def run_one(case: dict, variant_name: str, run_budget: float) -> dict:
         "subtype": result.subtype,
         "notes": scored["notes"],
         "warnings": scored.get("warnings", ""),
+        "split": case.get("split", "dev"),
     }
 
 
@@ -311,14 +346,17 @@ def wilson(passed: int, runs: int, z: float = 1.96) -> tuple[float, float] | Non
 
 
 def _group(row: dict) -> str:
-    """Real-world cases (archived redesigns, corrected PRs) versus synthetic mutations."""
+    """Synthetic mutations, real-world cases (archived redesigns, corrected PRs), and the
+    held-out real cases, which are never used to debug a change."""
+    if row.get("split") == "holdout":
+        return "holdout"
     return "real-world" if row.get("difficulty") == "real" else "synthetic"
 
 
 def _group_table(rows: list[dict], variants: list[str]) -> list[str]:
     lines = ["", "| Variant | Group | Pass | 95% interval |", "|---|---|---|---|"]
     for variant in variants:
-        for group in ("synthetic", "real-world"):
+        for group in ("synthetic", "real-world", "holdout"):
             runs = [r for r in rows if r["variant"] == variant and _group(r) == group]
             if not runs:
                 continue
@@ -403,7 +441,7 @@ def _migrate(path: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--variants", default="raw-api-gemini,no-model-baseline")
-    parser.add_argument("--cases", default="", help="comma-separated ids (default: all)")
+    parser.add_argument("--cases", default="", help="ids or holdout/dev/real (default: all)")
     parser.add_argument("--max-usd", type=float, default=0.0, help="cap for paid variants")
     parser.add_argument("--run-budget-usd", type=float, default=0.0, help="per paid run")
     parser.add_argument("--csv", type=Path, default=None)
@@ -435,9 +473,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     cases = [json.loads((d / "meta.json").read_text("utf-8")) for d in sorted(CASES_DIR.iterdir())]
-    if args.cases:
-        wanted = args.cases.split(",")
-        cases = [c for c in cases if c["id"] in wanted]
+    cases = select_cases(cases, args.cases)
     variants = []
     for name in (v.strip() for v in args.variants.split(",") if v.strip()):
         reason = unavailable_reason(VARIANTS[name], args.run_budget_usd)

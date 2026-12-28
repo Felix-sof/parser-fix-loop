@@ -119,6 +119,29 @@ SPOT_CHECKS = {
     "real-pypi-2023": (0, {"name": "httpx", "version": "0.24.1",
                            "summary": "The next generation HTTP client.",
                            "release_date": "2023-05-19T00:50:54Z"}),
+    # Held-out cases (added 2026-12-28), read off the raw HTML the same way.
+    "real-hn-2018": (0, {"id": 17208876, "rank": 1,
+                         "title": "California approves $768M for electric vehicles",
+                         "points": 193, "author": "prostoalex", "comments": 186}),
+    "real-gh-2018": (0, {"rank": 1, "full_name": "ry/deno",
+                         "description": "A secure TypeScript runtime on V8",
+                         "language": "TypeScript", "stars": 7869, "forks": 298,
+                         "stars_gained": 752}),
+    "real-pypi-2020": (0, {"name": "httpx", "version": "0.13.3",
+                           "summary": "The next generation HTTP client.",
+                           "release_date": "2020-05-29T10:30:07Z"}),
+    "real-pypi-2021": (0, {"name": "httpx", "version": "0.18.2",
+                           "release_date": "2021-06-17T10:31:31Z"}),
+    "real-py-2015": (0, {"version": "2.7.10", "release_date": "2015-05-23",
+                         "url": "https://www.python.org/downloads/release/python-2710/"}),
+    "real-gem-2023": (0, {"name": "rails", "version": "7.0.5", "release_date": "2023-05-24",
+                          "total_downloads": 436083799, "version_downloads": 54122}),
+    "real-arxiv-2015": (0, {"rank": 1, "arxiv_id": "1507.04630",
+                            "title": "Optimizing the computation of overriding",
+                            "authors": ["Piero Andrea Bonatti", "Iliana Mineva Petrova",
+                                        "Luigi Sauro"]}),
+    "real-arxiv-2023": (0, {"rank": 1, "arxiv_id": "2305.20010",
+                            "title": "Human or Not? A Gamified Approach to the Turing Test"}),
 }  # fmt: skip
 
 
@@ -129,3 +152,34 @@ def test_oracle_matches_values_read_by_hand(case_id: str) -> None:
     expected = json.loads((CASES_DIR / case_id / "hidden_expected.json").read_text("utf-8"))
     item = expected[index]
     assert {key: item[key] for key in fields} == fields
+
+
+@needs_oracles
+def test_a_repo_without_forks_shows_no_forks_link_and_reads_as_zero() -> None:
+    # 2018 Trending omits the forks link on a repo with no forks (card 22, read by hand:
+    # 96 stars, 82 stars today, no /network link).
+    expected = json.loads((CASES_DIR / "real-gh-2018" / "hidden_expected.json").read_text("utf-8"))
+    card = expected[21]
+    assert card["full_name"] == "trueadm/ssr-with-prepack-hackathon"
+    assert (card["stars"], card["forks"], card["stars_gained"]) == (96, 0, 82)
+
+
+# The held-out cases. Harness and prompt changes are never debugged on these: the evals
+# withhold their diffs and failure details (run_evals.is_holdout). Moving a case out of
+# this set spends it, so the set is pinned here and a change shows up in review.
+HOLDOUT = {
+    "real-hn-2018", "real-gh-2018", "real-pypi-2020", "real-pypi-2021",
+    "real-py-2015", "real-gem-2023", "real-arxiv-2015", "real-arxiv-2023",
+}  # fmt: skip
+
+
+@needs_oracles
+def test_the_holdout_set_is_pinned_and_covers_every_target() -> None:
+    from evals.oracles.real_cases import SNAPSHOTS
+
+    held = {snap.case_id for snap in SNAPSHOTS if snap.split == "holdout"}
+    assert held == HOLDOUT
+    assert {snap.target for snap in SNAPSHOTS if snap.split == "holdout"} == set(TARGETS)
+    for case_dir in CASES_DIR.iterdir():
+        meta = json.loads((case_dir / "meta.json").read_text(encoding="utf-8"))
+        assert run_evals.is_holdout(meta) == (meta["id"] in HOLDOUT), meta["id"]

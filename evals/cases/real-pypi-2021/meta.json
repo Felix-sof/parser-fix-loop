@@ -1,0 +1,10 @@
+{
+  "id": "real-pypi-2021",
+  "target": "pypi",
+  "mutation": "2021 layout: package-header classes, 'Released:' label without <strong>",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20210630090354id_/https://pypi.org/project/httpx/",
+  "baseline_breaks": "crash",
+  "split": "holdout"
+}

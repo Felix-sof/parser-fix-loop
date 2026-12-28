@@ -1,0 +1,10 @@
+{
+  "id": "real-gem-2023",
+  "target": "rubygems",
+  "mutation": "2023 layout, before the redesign: BEM classes, version in i.page__subheading, release date only in the versions list",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20230528055444id_/https://rubygems.org/gems/rails",
+  "baseline_breaks": "crash",
+  "split": "holdout"
+}

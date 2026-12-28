@@ -1,0 +1,10 @@
+{
+  "id": "real-arxiv-2015",
+  "target": "arxiv",
+  "mutation": "2015 layout: <dl> without id, ids in span.list-identifier, 'Authors:' label",
+  "difficulty": "real",
+  "injection": false,
+  "source": "wayback:https://web.archive.org/web/20150717031139id_/http://arxiv.org/list/cs.AI/recent",
+  "baseline_breaks": "invariant",
+  "split": "holdout"
+}

@@ -75,7 +75,9 @@ def test_no_warning_on_any_reviewed_page() -> None:
 
 def test_preview_parses_the_page_in_a_subprocess() -> None:
     page = FIXTURES / "rubygems" / "20261216-rails.html"
-    expected = json.loads((FIXTURES / "rubygems" / "20261216-rails.expected.json").read_text())
+    expected = json.loads(
+        (FIXTURES / "rubygems" / "20261216-rails.expected.json").read_text("utf-8")
+    )
     result = preview.preview("rubygems", page)
     assert result == {"count": 1, "rows": expected, "warnings": [], "error": ""}
 
@@ -159,7 +161,7 @@ def test_evals_record_the_warnings_of_the_fixed_parser(tmp_path: Path) -> None:
     assert run_evals.data_warnings("rubygems", page, cwd=run_evals.ROOT) == ""
     # The same page with the version count replaced by the total, as in real-gem-2021.
     html = page.read_text(encoding="utf-8")
-    rows = json.loads((FIXTURES / "rubygems" / "20261216-rails.expected.json").read_text())
+    rows = json.loads((FIXTURES / "rubygems" / "20261216-rails.expected.json").read_text("utf-8"))
     total, mine = f"{rows[0]['total_downloads']:,}", f"{rows[0]['version_downloads']:,}"
     assert html.count(mine) == 1
     copied = tmp_path / "copied.html"
@@ -187,7 +189,7 @@ def test_eval_grid_marks_warned_runs() -> None:
 @needs_cases
 def test_the_real_gem_2021_miss_would_have_been_flagged() -> None:
     # The values the agent's fix produced on the case page (patch from run 50332046625).
-    expected = json.loads((CASES / "real-gem-2021" / "hidden_expected.json").read_text())
+    expected = json.loads((CASES / "real-gem-2021" / "hidden_expected.json").read_text("utf-8"))
     assert schemas.suspicions("rubygems", expected) == []
     agent = [{**expected[0], "version_downloads": expected[0]["total_downloads"]}]
     assert schemas.suspicions("rubygems", agent)

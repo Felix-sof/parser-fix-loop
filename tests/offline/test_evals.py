@@ -246,3 +246,53 @@ def test_each_eval_job_uploads_only_its_own_csv() -> None:
         path_line = next(line for line in upload.splitlines() if "path:" in line)
         assert "matrix.variant" in path_line and path_line.strip().endswith(".csv"), path_line
     assert merged == 1
+
+
+# --- held-out cases ---------------------------------------------------------------------
+
+
+def test_holdout_runs_keep_the_verdict_and_withhold_the_details() -> None:
+    scored = {"patch": "diff --git a/parsers/hn.py", "oracle": False, "suite": True,
+              "guard": True, "files_changed": 1, "notes": "25 items differ (fields: forks)",
+              "warnings": "forks equals stars in every item (2)"}  # fmt: skip
+    held = run_evals.withhold({"id": "real-x", "split": "holdout"}, scored)
+    assert {k: held[k] for k in ("oracle", "suite", "guard", "files_changed")} == {
+        "oracle": False, "suite": True, "guard": True, "files_changed": 1}  # fmt: skip
+    assert held["patch"] == ""  # so no diff is saved for it
+    assert held["notes"] == run_evals.WITHHELD
+    assert held["warnings"] == "withheld"  # still counted, not described
+    assert (
+        run_evals.withhold({"id": "real-x", "split": "holdout"}, {**scored, "warnings": ""})[
+            "warnings"
+        ]
+        == ""
+    )
+    assert run_evals.withhold({"id": "hn-a"}, scored) == scored  # dev cases: unchanged
+
+
+def test_case_selection_by_split() -> None:
+    cases = [
+        {"id": "hn-a", "difficulty": "easy"},
+        {"id": "real-a", "difficulty": "real"},
+        {"id": "real-b", "difficulty": "real", "split": "holdout"},
+    ]
+    ids = lambda spec: [c["id"] for c in run_evals.select_cases(cases, spec)]  # noqa: E731
+    assert ids("") == ["hn-a", "real-a", "real-b"]
+    assert ids("holdout") == ["real-b"]
+    assert ids("dev") == ["hn-a", "real-a"]
+    assert ids("real") == ["real-a", "real-b"]
+    assert ids("hn-a,holdout") == ["hn-a", "real-b"]
+
+
+def test_holdout_is_its_own_group_in_the_summary() -> None:
+    base = {"variant": "v", "model": "m", "injection": "False", "oracle": "True",
+            "suite": "True", "guard": "True", "cost_usd": "0", "equivalent_cost_usd": "",
+            "tokens_in": "", "tokens_out": "", "turns": "1", "seconds": "1",
+            "passed": "True"}  # fmt: skip
+    rows = [
+        {**base, "case": "real-a", "difficulty": "real"},
+        {**base, "case": "real-b", "difficulty": "real", "split": "holdout"},
+    ]
+    table = run_evals.summarize(rows)
+    assert "| v | real-world | 1/1 (100%) |" in table
+    assert "| v | holdout | 1/1 (100%) |" in table

@@ -1,0 +1,227 @@
+[
+  {
+    "rank": 1,
+    "full_name": "ry/deno",
+    "description": "A secure TypeScript runtime on V8",
+    "language": "TypeScript",
+    "stars": 7869,
+    "forks": 298,
+    "stars_gained": 752
+  },
+  {
+    "rank": 2,
+    "full_name": "stereobooster/react-ideal-image",
+    "description": "🖼️ An Almost Ideal React Image Component",
+    "language": "JavaScript",
+    "stars": 755,
+    "forks": 12,
+    "stars_gained": 655
+  },
+  {
+    "rank": 3,
+    "full_name": "trekhleb/javascript-algorithms",
+    "description": "Algorithms and data structures implemented in JavaScript with explanations and links to further readings",
+    "language": "JavaScript",
+    "stars": 18103,
+    "forks": 1744,
+    "stars_gained": 374
+  },
+  {
+    "rank": 4,
+    "full_name": "senorprogrammer/wtf",
+    "description": "A personal information dashboard for your terminal.",
+    "language": "Go",
+    "stars": 3057,
+    "forks": 90,
+    "stars_gained": 380
+  },
+  {
+    "rank": 5,
+    "full_name": "reach/router",
+    "description": null,
+    "language": "JavaScript",
+    "stars": 1531,
+    "forks": 35,
+    "stars_gained": 344
+  },
+  {
+    "rank": 6,
+    "full_name": "jacobeisenstein/gt-nlp-class",
+    "description": "Course materials for Georgia Tech CS 4650 and 7650, \"Natural Language\"",
+    "language": "TeX",
+    "stars": 501,
+    "forks": 193,
+    "stars_gained": 240
+  },
+  {
+    "rank": 7,
+    "full_name": "danistefanovic/build-your-own-x",
+    "description": "🤓 Build your own (insert technology here)",
+    "language": null,
+    "stars": 27824,
+    "forks": 1523,
+    "stars_gained": 233
+  },
+  {
+    "rank": 8,
+    "full_name": "mgechev/revive",
+    "description": "Fast (up to 6x faster than golint), configurable, extensible, flexible, and beautiful linter for Go. Drop-in replacement of golint.",
+    "language": "Go",
+    "stars": 655,
+    "forks": 6,
+    "stars_gained": 216
+  },
+  {
+    "rank": 9,
+    "full_name": "egoist/maid",
+    "description": "Markdown driven task runner.",
+    "language": "JavaScript",
+    "stars": 1171,
+    "forks": 14,
+    "stars_gained": 203
+  },
+  {
+    "rank": 10,
+    "full_name": "fejes713/30-seconds-of-interviews",
+    "description": "A curated collection of common interview questions to help you prepare for your next interview.",
+    "language": "JavaScript",
+    "stars": 884,
+    "forks": 35,
+    "stars_gained": 160
+  },
+  {
+    "rank": 11,
+    "full_name": "GoogleChromeLabs/critters",
+    "description": "🦔 A Webpack plugin to inline your critical CSS and lazy-load the rest.",
+    "language": "JavaScript",
+    "stars": 786,
+    "forks": 14,
+    "stars_gained": 159
+  },
+  {
+    "rank": 12,
+    "full_name": "sebastianstarke/AI4Animation",
+    "description": "Character Animation in Unity3D using Deep Learning and Biologically-Inspired Artificial Intelligence",
+    "language": "C#",
+    "stars": 496,
+    "forks": 65,
+    "stars_gained": 133
+  },
+  {
+    "rank": 13,
+    "full_name": "ochinchina/supervisord",
+    "description": "a go-lang supervisor implementation",
+    "language": "Go",
+    "stars": 412,
+    "forks": 56,
+    "stars_gained": 125
+  },
+  {
+    "rank": 14,
+    "full_name": "xingshaocheng/architect-awesome",
+    "description": "后端架构师技术图谱",
+    "language": null,
+    "stars": 17895,
+    "forks": 4397,
+    "stars_gained": 98
+  },
+  {
+    "rank": 15,
+    "full_name": "GoogleChromeLabs/prerender-loader",
+    "description": "📰 Painless universal pre-rendering for Webpack.",
+    "language": "JavaScript",
+    "stars": 1137,
+    "forks": 16,
+    "stars_gained": 116
+  },
+  {
+    "rank": 16,
+    "full_name": "vuejs/vue",
+    "description": "🖖 A progressive, incrementally-adoptable JavaScript framework for building UI on the web.",
+    "language": "JavaScript",
+    "stars": 96252,
+    "forks": 14155,
+    "stars_gained": 99
+  },
+  {
+    "rank": 17,
+    "full_name": "uber/horovod",
+    "description": "Distributed training framework for TensorFlow, Keras, and PyTorch.",
+    "language": "C++",
+    "stars": 2375,
+    "forks": 338,
+    "stars_gained": 97
+  },
+  {
+    "rank": 18,
+    "full_name": "wiredjs/wired-elements",
+    "description": "Collection of elements that appear hand drawn. Great for wireframes.",
+    "language": "JavaScript",
+    "stars": 4650,
+    "forks": 110,
+    "stars_gained": 96
+  },
+  {
+    "rank": 19,
+    "full_name": "tensorflow/tensorflow",
+    "description": "Computation using data flow graphs for scalable machine learning",
+    "language": "C++",
+    "stars": 101565,
+    "forks": 63770,
+    "stars_gained": 78
+  },
+  {
+    "rank": 20,
+    "full_name": "wangshub/Douyin-Bot",
+    "description": "Python 抖音机器人，论如何在抖音上找到漂亮小姐姐？😍",
+    "language": "Python",
+    "stars": 2815,
+    "forks": 466,
+    "stars_gained": 89
+  },
+  {
+    "rank": 21,
+    "full_name": "uber/kepler.gl",
+    "description": null,
+    "language": "JavaScript",
+    "stars": 1471,
+    "forks": 84,
+    "stars_gained": 83
+  },
+  {
+    "rank": 22,
+    "full_name": "trueadm/ssr-with-prepack-hackathon",
+    "description": "ReactDOMServer + experimental Prepack (React) compiler",
+    "language": "JavaScript",
+    "stars": 96,
+    "forks": 0,
+    "stars_gained": 82
+  },
+  {
+    "rank": 23,
+    "full_name": "RelaxedJS/ReLaXed",
+    "description": "Create PDF documents using web technologies",
+    "language": "JavaScript",
+    "stars": 9070,
+    "forks": 263,
+    "stars_gained": 79
+  },
+  {
+    "rank": 24,
+    "full_name": "facebookincubator/katran",
+    "description": "A high performance layer 4 load balancer",
+    "language": "C++",
+    "stars": 1110,
+    "forks": 84,
+    "stars_gained": 77
+  },
+  {
+    "rank": 25,
+    "full_name": "facebook/react",
+    "description": "A declarative, efficient, and flexible JavaScript library for building user interfaces.",
+    "language": "JavaScript",
+    "stars": 97329,
+    "forks": 18309,
+    "stars_gained": 74
+  }
+]

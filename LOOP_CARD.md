@@ -117,9 +117,9 @@ Four independent layers, none of which trust the agent's own report:
    JUnit report, not the exit code (a parser calling `os._exit(0)` would look green).
 2. **Diff guard.** Only `parsers/*.py` may change, at most 150 lines. No OS, network or
    process imports, no `open`/`eval`/`exec`, no text copied from the page (hardcoding).
-3. **Hidden-oracle evals.** 50 breakage cases with exact-match oracles the agent never
+3. **Hidden-oracle evals.** 58 breakage cases with exact-match oracles the agent never
    sees: 38 synthetic mutations that keep the page's data the same (so a reviewed
-   `.expected.json` is the oracle), and 12 real ones (below).
+   `.expected.json` is the oracle), and 20 real ones, 8 of them held out (below).
 4. **Human review.** `main` is protected and needs 1 approving review plus green CI.
    The loop opens PRs and issues; it has no way to merge.
 
@@ -196,6 +196,24 @@ Full matrix, all 50 cases on every variant (runs 49870839678 to 50332046625, fin
   or 50 oracles. It moves the miss from silent to flagged; a human still has to look. The
   evals record the warnings per run (`warnings` column, `warned` in the grid), so the next
   matrix measures how many wrong-but-passing fixes are flagged, and how many good ones.
+- **Held-out cases (added 2026-12-28).** Every harness change so far was debugged on the
+  real cases it is then scored on (`harness-tools` on the `real-gh-2019` log), and the real
+  cases nobody debugged are all ones both variants already pass, so they could show a
+  regression but not an improvement. So 8 new archived pages, at least one per target,
+  were added as a held-out set: HN 2018, GitHub Trending 2018, PyPI 2020 and 2021,
+  python.org 2015, RubyGems 2023, arXiv 2015 and 2023. Their oracles come from the same
+  reference extractors, checked against values read off the raw HTML. In the evals
+  (`run_evals.withhold`) they keep their verdict, but their diff is not saved and their
+  failure details are replaced by "held out", so a change can't be tuned on them; using
+  one for debugging means moving it to dev, and the set is pinned in
+  `test_real_cases.HOLDOUT` so that shows in review. Not enforced: the Actions logs still
+  show the agent's tool calls; not reading them is a rule, not a lock. Selection: 12
+  candidate years were tried; 3 had no snapshot the archive API would return, and
+  python.org 2021 was dropped because today's parser already reads it. One extractor
+  change was needed: 2018 Trending shows no forks link on a repo without forks, read as 0
+  (checked by hand on that card). Building them also found a bug in the case builder:
+  rebuilding from a committed page read it with `read_text`, which turns CRLF into LF, and
+  wrote the converted page back; it now reads the bytes as they are.
 - **The synthetic mutations were realistic:** PyPI really renamed `package-header` to
   `project-header` (our `pypi-rename-header` case, in reverse), and python.org really
   wrote dates as `2018-05-01` (our `py-iso-dates` case).

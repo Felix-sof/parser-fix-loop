@@ -49,6 +49,7 @@ class Snapshot:
     url: str  # the page as the loop fetches it
     layout: str  # what changed versus today's page, for meta.json
     archived: str = ""  # the URL the archive holds, when it differs from `url`
+    split: str = "dev"  # "holdout": never used to debug a change (run_evals.withhold)
 
     @property
     def archive_url(self) -> str:
@@ -91,6 +92,29 @@ SNAPSHOTS = [
     Snapshot("real-arxiv-2021", "arxiv", "20210606231621", ARXIV_LIST,
              "2021 layout: <dl> without id, ids in span.list-identifier, 'Authors:' label",
              archived=ARXIV_LIST),
+    # Held out (added 2026-12-28): one or two per target, never used to debug a change.
+    Snapshot("real-hn-2018", "hn", "20180601235408", HN,
+             "2018 layout: title link is a.storylink, no span.titleline", split="holdout"),
+    Snapshot("real-gh-2018", "gh_trending", "20180603013357", GH,
+             "2018 layout: li cards, h3 names, forks link ends in /network, no forks link "
+             "on a repo without forks", split="holdout"),
+    Snapshot("real-pypi-2020", "pypi", "20200602075051", PYPI,
+             "2020 layout: package-header classes, 'Released:' label without <strong>",
+             split="holdout"),
+    Snapshot("real-pypi-2021", "pypi", "20210630090354", PYPI,
+             "2021 layout: package-header classes, 'Released:' label without <strong>",
+             split="holdout"),
+    Snapshot("real-py-2015", "python_releases", "20150608021907", PY,
+             "2015 layout: ISO release dates (2015-05-23)", split="holdout"),
+    Snapshot("real-gem-2023", "rubygems", "20230528055444", GEM,
+             "2023 layout, before the redesign: BEM classes, version in i.page__subheading, "
+             "release date only in the versions list", split="holdout"),
+    Snapshot("real-arxiv-2015", "arxiv", "20150717031139", ARXIV_LIST,
+             "2015 layout: <dl> without id, ids in span.list-identifier, 'Authors:' label",
+             archived="http://arxiv.org/list/cs.AI/recent", split="holdout"),
+    Snapshot("real-arxiv-2023", "arxiv", "20230601073403", ARXIV_LIST,
+             "2023 layout: <dl> without id, ids in span.list-identifier, 'Authors:' label",
+             archived=ARXIV_LIST, split="holdout"),
 ]  # fmt: skip
 
 
@@ -185,7 +209,8 @@ def extract_gh(html: str) -> list[dict]:
         stars = card.css_first('a[href$="/stargazers"]')
         forks = [a for a in card.css("a[href]") if _FORKS.search(a.attributes["href"])]
         gained = _GAINED.search(" ".join(card.text().split()))
-        if name is None or stars is None or len(forks) != 1 or gained is None:
+        # No forks link at all: 2018 Trending omits it on a repo without forks.
+        if name is None or stars is None or len(forks) > 1 or gained is None:
             raise ValueError(f"repo card {rank} lacks name, stars, forks or stars gained")
         description = card.css_first("p")
         if description is not None and "Built by" in description.text():
@@ -197,7 +222,7 @@ def extract_gh(html: str) -> list[dict]:
                 description=_squash(description),
                 language=_squash(card.css_first('[itemprop="programmingLanguage"]')),
                 stars=_int(stars.text()),
-                forks=_int(forks[0].text()),
+                forks=_int(forks[0].text()) if forks else 0,
                 stars_gained=_int(gained.group(1)),
             ).model_dump(mode="json")
         )
@@ -361,6 +386,7 @@ def build(snap: Snapshot, html: str) -> dict:
         "injection": False,
         "source": f"wayback:{snap.archive_url}",
         "baseline_breaks": breaks,
+        "split": snap.split,
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return meta
@@ -375,7 +401,10 @@ def main(argv: list[str] | None = None) -> int:
         for snap in SNAPSHOTS:
             page = CASES_DIR / snap.case_id / "broken.html"
             if page.exists() and not args.refetch:
-                html = page.read_text(encoding="utf-8")
+                # newline="": keep the bytes as fetched (read_text would turn CRLF into LF,
+                # and build() would write the converted page back).
+                with page.open(encoding="utf-8", newline="") as handle:
+                    html = handle.read()
             else:
                 html = fetch_snapshot(client, snap)
                 time.sleep(PAUSE_S)
