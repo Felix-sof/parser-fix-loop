@@ -176,6 +176,8 @@ Full matrix, all 50 cases on every variant (runs 49870839678 to 50332046625, fin
   from a daily schedule after the main matrix. Set 2 was built from one dev case's log;
   the 8 held-out cases say whether it generalizes. It becomes the default only if it is
   ahead on the held-out cases and not behind on the rest.
+  When the last run is in, the evals workflow opens one issue, assigned to the owner, with
+  the report and the rule's verdict (`evals/ab_report.py`); it switches nothing itself.
 - **The oracle earned its place:** on `real-gh-2020` the cascade's fix passed the suite
   and the guard, and all 25 repos still differed from the oracle. Wrong data that every
   check the loop runs on its own would have shipped in a PR (a human review was left).

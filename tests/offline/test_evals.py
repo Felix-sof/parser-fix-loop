@@ -312,3 +312,17 @@ def test_the_tool_set_ab_runs_on_its_own_schedule() -> None:
     assert f"({ab} && '2') || '1'" in workflow
     assert '--cases "$CASES"' in workflow and '--repeat "$REPEAT"' in workflow
     assert {"cascade-gemini", "cascade-gemini-tools2"} <= set(variants())
+
+
+def test_a_finished_ab_opens_one_issue_for_a_human() -> None:
+    workflow = (run_evals.ROOT / ".github" / "workflows" / "evals.yml").read_text("utf-8")
+    persist = workflow[workflow.index("\n  persist:") :]
+    assert "issues: write" in persist and "contents: write" in persist
+    step = persist[persist.index("When the tool-set A/B is complete") :]
+    assert "if: env.MATRIX_NAME == 'ab-tools'" in step
+    assert "python -m evals.ab_report" in step and '[ -f "$report" ] || exit 0' in step
+    assert "gh issue list --label ab-result --state all" in step  # once, ever
+    assert "--assignee" in step  # so the owner is notified
+    # The run job, which executes agent code, still cannot write anything.
+    run_job = workflow[workflow.index("\n  run:") : workflow.index("\n  persist:")]
+    assert "issues: write" not in run_job and "contents: write" not in run_job

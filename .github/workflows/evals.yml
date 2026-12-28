@@ -131,6 +131,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write # push to the eval-results branch only
+      issues: write # one issue when the tool-set A/B is complete
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
@@ -166,3 +167,22 @@ jobs:
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -qm "evals: run ${GITHUB_RUN_ID} (${MATRIX_NAME})"
           git push -q origin eval-results
+      - name: When the tool-set A/B is complete, open one issue with the report
+        # Runs for days on the free quota; this is how a human hears it is done. The
+        # report applies the rule written before the runs; it changes nothing itself.
+        if: env.MATRIX_NAME == 'ab-tools'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report="$RUNNER_TEMP/ab-report.md"
+          uv run python -m evals.ab_report \
+            --csv "$RUNNER_TEMP"/eval-results/evals/results/ab-tools-*.csv \
+            --baseline "${VARIANTS%%,*}" --candidate "${VARIANTS##*,}" \
+            --repeat "$REPEAT" --out "$report"
+          [ -f "$report" ] || exit 0
+          if [ -n "$(gh issue list --label ab-result --state all --json number --jq '.[].number')" ]; then
+            echo "already reported"; exit 0
+          fi
+          gh label create ab-result --color 5319e7 --description "An eval A/B finished" --force
+          gh issue create --title "A/B finished: ${VARIANTS##*,} vs ${VARIANTS%%,*}" \
+            --label ab-result --assignee "${{ github.repository_owner }}" --body-file "$report"
