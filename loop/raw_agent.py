@@ -48,7 +48,8 @@ def _tool(name: str, description: str, properties: dict, required: list[str]) ->
     }
 
 
-TOOLS = [
+# Tool set 1: what the default variant uses. Set 2 (below) is opt-in per variant.
+TOOLS_V1 = [
     _tool(
         "read_file",
         "Read part of a text file in the repository. Returns at most 20000 characters "
@@ -81,6 +82,33 @@ TOOLS = [
         [],
     ),
 ]
+
+
+def _with_set_2_changes(tools: list[dict]) -> list[dict]:
+    """Set 2: grep says it falls back to plain text, and a list_dir tool is added."""
+    out = []
+    for tool in tools:
+        if tool["function"]["name"] == "grep":
+            tool = json.loads(json.dumps(tool))
+            tool["function"]["description"] += (
+                " If the regex finds nothing, the pattern is tried again as plain text."
+            )
+        out.append(tool)
+        if tool["function"]["name"] == "grep":
+            out.append(
+                _tool(
+                    "list_dir",
+                    "List the files (with sizes) and folders in a repository folder.",
+                    {"path": {"type": "string", "description": "Repo-relative folder, default ."}},
+                    [],
+                )
+            )
+    return out
+
+
+# Tool set 2 (from the real-gh-2019 log: a list_dir that did not exist, bare path errors,
+# 11 greps that found nothing). Measured against set 1 as `cascade-gemini-tools2`.
+TOOLS_V2 = _with_set_2_changes(TOOLS_V1)
 
 
 def _describe_args(args: object) -> str:
@@ -148,6 +176,72 @@ def run_tool(workdir: Path, name: str, args: dict) -> str:
         )
         return "\n".join((proc.stdout + proc.stderr).splitlines()[-60:])
     raise ValueError(f"unknown tool {name}")
+
+
+def _listing(folder: Path, limit: int = 60) -> str:
+    entries = sorted(p for p in folder.iterdir() if not p.name.startswith((".git", "__pycache__")))
+    names = [f"{p.name}/" if p.is_dir() else f"{p.name} ({p.stat().st_size} bytes)"
+             for p in entries[:limit]]  # fmt: skip
+    more = [f"... {len(entries) - limit} more"] if len(entries) > limit else []
+    return ", ".join(names + more) or "(empty)"
+
+
+def _read_text(workdir: Path, path: str) -> str:
+    """A file's text; a wrong path is answered with what is there instead."""
+    full = _resolve(workdir, path)
+    if full.is_dir():
+        raise ValueError(f"{path} is a directory, holding: {_listing(full)}")
+    if not full.exists():
+        parent = full.parent
+        while not parent.exists():
+            parent = parent.parent
+        where = parent.relative_to(workdir.resolve()).as_posix()
+        raise FileNotFoundError(f"no file {path}; {where} holds: {_listing(parent)}")
+    return full.read_text(encoding="utf-8", errors="replace")
+
+
+def _grep_hits(matches: list[re.Match], text: str) -> str:
+    hits = []
+    for match in matches[:30]:
+        a, b = max(0, match.start() - 150), match.end() + 150
+        hits.append(f"@{match.start()}: {text[a:b]!r}")
+    return "\n".join(hits)
+
+
+def run_tool_v2(workdir: Path, name: str, args: dict) -> str:
+    """Tool set 2: wrong paths name what exists, grep falls back to plain text, list_dir."""
+    if name == "read_file":
+        text = _read_text(workdir, args["path"])
+        start = int(args.get("offset") or 0)
+        length = min(int(args.get("length") or MAX_READ_CHARS), MAX_READ_CHARS)
+        return (
+            f"[{len(text)} chars total, showing {start}..{start + length}]\n"
+            + text[start : start + length]
+        )
+    if name == "grep":
+        path, pattern = args["path"], args["pattern"]
+        text = _read_text(workdir, path)
+        try:
+            matches = list(re.finditer(pattern, text))
+        except re.error:
+            matches = []  # text copied from a page is rarely a valid regex
+        if matches:
+            return _grep_hits(matches, text)
+        # Copied page text is full of ( ) [ ] . ? +; as a regex it may match nothing.
+        literal = list(re.finditer(re.escape(pattern), text))
+        if literal:
+            return "no regex matches; as plain text:\n" + _grep_hits(literal, text)
+        return f"no matches in {path} ({len(text)} chars)"
+    if name == "list_dir":
+        folder = _resolve(workdir, args.get("path") or ".")
+        if not folder.is_dir():
+            raise ValueError(f"{args.get('path')} is not a folder")
+        return _listing(folder)
+    return run_tool(workdir, name, args)  # write_file and run_tests are the same
+
+
+# tools = N in loop/models.toml picks the list offered to the model and the code behind it.
+TOOL_SETS = {1: (TOOLS_V1, run_tool), 2: (TOOLS_V2, run_tool_v2)}
 
 
 class Throttle:
@@ -222,10 +316,7 @@ def _assistant_message(message) -> dict:
     return dumped
 
 
-TOOL_NAMES = {tool["function"]["name"] for tool in TOOLS}
-
-
-def text_tool_calls(content: str | None, turn: int) -> list[dict]:
+def text_tool_calls(content: str | None, turn: int, tools: list[dict] = TOOLS_V1) -> list[dict]:
     """Tool calls a model wrote as JSON text instead of in `tool_calls`.
 
     qwen2.5-coder via Ollama's OpenAI endpoint answers with content like
@@ -233,6 +324,7 @@ def text_tool_calls(content: str | None, turn: int) -> list[dict]:
     one of our tools with an arguments object count; anything else stays a final answer.
     Returned in the structured tool_calls shape, so the history the model sees is normal.
     """
+    names = {tool["function"]["name"] for tool in tools}
     decoder, calls, index = json.JSONDecoder(), [], 0
     text = content or ""
     while (start := text.find("{", index)) >= 0:
@@ -243,7 +335,7 @@ def text_tool_calls(content: str | None, turn: int) -> list[dict]:
             continue
         if (
             isinstance(obj, dict)
-            and obj.get("name") in TOOL_NAMES
+            and obj.get("name") in names
             and isinstance(obj.get("arguments", {}), dict)
         ):
             calls.append(
@@ -271,6 +363,7 @@ def run_raw_agent(
     provider = variant.provider
     assert provider is not None, f"{variant.name} has no provider"
     client = client or make_client(provider)
+    tools, execute = TOOL_SETS[variant.tools]
     messages: list = [
         {"role": "system", "content": SECURITY_NOTE},
         {"role": "user", "content": prompt},
@@ -300,7 +393,7 @@ def run_raw_agent(
                 deadline=deadline,
                 model=variant.model,
                 messages=messages,
-                tools=TOOLS,
+                tools=tools,
                 max_tokens=MAX_OUTPUT_TOKENS,
             )
             turns += 1
@@ -314,7 +407,7 @@ def run_raw_agent(
                 )
             choice = response.choices[0]
             message = _assistant_message(choice.message)
-            calls = message.get("tool_calls") or text_tool_calls(message["content"], turns)
+            calls = message.get("tool_calls") or text_tool_calls(message["content"], turns, tools)
             if calls and not message.get("tool_calls"):
                 log(f"{len(calls)} tool call(s) parsed from text content")
                 message = {"role": "assistant", "content": None, "tool_calls": calls}
@@ -327,7 +420,7 @@ def run_raw_agent(
                 name, args = call["function"]["name"], {}
                 try:
                     args = json.loads(call["function"].get("arguments") or "{}")
-                    output = run_tool(workdir, name, args)
+                    output = execute(workdir, name, args)
                 except Exception as exc:  # tool errors go back to the model, not up
                     output = f"ERROR {type(exc).__name__}: {exc}"
                 first_line = output.splitlines()[0][:100] if output else ""

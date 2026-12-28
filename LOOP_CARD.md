@@ -168,6 +168,14 @@ Full matrix, all 50 cases on every variant (runs 49870839678 to 50332046625, fin
   the default: 14 of 50 cases needed no model call, 613 model calls instead of 793
   (-23%), $0.060 vs $0.065 equivalent per verified fix. Real redesigns are the closer
   proxy for production, though, so `--repeat 3` on the real cases decides it next.
+- **Next: the tool-set A/B (started 2026-12-28).** The real-gh-2019 log showed the cascade
+  spending its 30 turns on a `list_dir` tool that did not exist, bare path errors and 11
+  greps that found nothing. Tool set 2 answers those steps with a way forward. It is a
+  variant, not a change to the default, so both sets run in one result set (`ab-tools`):
+  case by case on all 20 real cases, 2 runs each, on the same days and the same model,
+  from a daily schedule after the main matrix. Set 2 was built from one dev case's log;
+  the 8 held-out cases say whether it generalizes. It becomes the default only if it is
+  ahead on the held-out cases and not behind on the rest.
 - **The oracle earned its place:** on `real-gh-2020` the cascade's fix passed the suite
   and the guard, and all 25 repos still differed from the oracle. Wrong data that every
   check the loop runs on its own would have shipped in a PR (a human review was left).
@@ -236,6 +244,7 @@ free models. All model IDs and prices sit in one file, [`loop/models.toml`](loop
 |---|---|---|---|
 | `raw-api-gemini` | tool loop on any OpenAI-compatible API ([`loop/raw_agent.py`](loop/raw_agent.py)) | `gemini-3.5-flash-lite`, Google AI Studio free tier | default until 2026-12-07; **18/19** on the first matrix, **44/50** on the full one |
 | `cascade-gemini` | the baseline first, the same tool loop only if the baseline fails (`run_cascade` in [`loop/run_agent.py`](loop/run_agent.py)) | none, then `gemini-3.5-flash-lite` | **default** in `canary.yml` since 2026-12-07; **19/19** on the first matrix, **44/50** on the full one |
+| `cascade-gemini-tools2` | the cascade with tool set 2: a `list_dir` tool, path errors that name what exists, grep falling back to plain text (`TOOL_SETS` in [`loop/raw_agent.py`](loop/raw_agent.py)) | none, then `gemini-3.5-flash-lite` | **eval-only**, being measured against `cascade-gemini` in the `ab-tools` matrix |
 | `no-model-baseline` | heuristic selector re-discovery, no LLM ([`loop/baseline_agent.py`](loop/baseline_agent.py)) | none | the floor the models must beat; **9/19** on the first matrix, **13/50** on the full one |
 | `raw-ollama` | same tool loop, local | `qwen2.5-coder:7b` on an 8 GB GPU | local evals only, never in CI; not measured yet |
 | `claude-code-sonnet`, `claude-code-haiku` | Claude Code headless (`claude -p`) | `claude-sonnet-5-5`, `claude-haiku-5-5` | **built and tested with fakes, never run: no budget.** Skipped automatically without `ANTHROPIC_API_KEY` or with a $0 run budget |

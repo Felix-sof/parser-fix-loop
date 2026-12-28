@@ -296,3 +296,19 @@ def test_holdout_is_its_own_group_in_the_summary() -> None:
     table = run_evals.summarize(rows)
     assert "| v | real-world | 1/1 (100%) |" in table
     assert "| v | holdout | 1/1 (100%) |" in table
+
+
+def test_the_tool_set_ab_runs_on_its_own_schedule() -> None:
+    # Both variants case by case in one result set, so they share days and model state;
+    # the default variant and the main matrix keep their own schedule.
+    from loop.models import variants
+
+    workflow = (run_evals.ROOT / ".github" / "workflows" / "evals.yml").read_text("utf-8")
+    ab = "github.event.schedule == '11 11 * * *'"
+    assert '- cron: "41 9 * * *"' in workflow and '- cron: "11 11 * * *"' in workflow
+    assert f"({ab} && 'cascade-gemini,cascade-gemini-tools2')" in workflow
+    assert f"({ab} && 'ab-tools') || 'matrix'" in workflow
+    assert f"({ab} && 'real') || ''" in workflow
+    assert f"({ab} && '2') || '1'" in workflow
+    assert '--cases "$CASES"' in workflow and '--repeat "$REPEAT"' in workflow
+    assert {"cascade-gemini", "cascade-gemini-tools2"} <= set(variants())

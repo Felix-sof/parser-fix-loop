@@ -82,6 +82,7 @@ held-out cases were added
 |---|---|---|---|---|---|
 | `cascade-gemini` (default) | no-model baseline first, the tool loop only if it fails | none, then gemini-3.5-flash-lite | **44/50** (synthetic 37/38, real 7/12) | 3/3 | $0.060 (actual $0) |
 | `raw-api-gemini` | OpenAI-compatible tool loop | gemini-3.5-flash-lite (free tier) | **44/50** (synthetic 33/38, real 11/12) | 3/3 | $0.065 (actual $0) |
+| `cascade-gemini-tools2` | the cascade with tool set 2 (list_dir, helpful path errors, plain-text grep fallback) | none, then gemini-3.5-flash-lite | **being measured** (`ab-tools`: 20 real cases x 2, against `cascade-gemini`) | | |
 | `raw-api-gemini-flash` | same tool loop | gemini-3.8-flash (free tier) | smoke: 0/3, no model answer in any run (free tier returned 500s) | smoke: 0/1 | n/a |
 | `no-model-baseline` | heuristic selector re-discovery, no LLM | none | 13/50 (synthetic 13/38, real 0/12) | 2/3 | $0 |
 | `raw-ollama` | same tool loop, local GPU | qwen2.5-coder:7b | smoke: 0/3 (local) | smoke: 0/1 | n/a (local) |

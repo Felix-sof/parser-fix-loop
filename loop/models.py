@@ -35,6 +35,7 @@ class Variant:
     kind: str  # "raw-api" | "baseline" | "cascade" | "claude-code"
     model: str
     provider: Provider | None = None
+    tools: int = 1  # raw-api tool set (loop/raw_agent.TOOL_SETS)
 
     @property
     def paid(self) -> bool:
@@ -69,7 +70,9 @@ def variants() -> dict[str, Variant]:
         if provider is not None:  # a variant may override the model or any setting
             provider = replace(provider, **{k: v for k, v in raw.items() if k in settings})
         model = raw.get("model") or (provider.model if provider else "none")
-        found[name] = Variant(name=name, kind=raw["kind"], model=model, provider=provider)
+        found[name] = Variant(
+            name=name, kind=raw["kind"], model=model, provider=provider, tools=raw.get("tools", 1)
+        )
     return found
 
 

@@ -62,6 +62,13 @@ kind = "baseline"
 kind = "cascade"
 provider = "gemini"
 
+# Same as cascade-gemini, with tool set 2 (list_dir, helpful path errors, plain-text grep
+# fallback). Eval-only until the "ab-tools" matrix says whether it helps.
+[variants.cascade-gemini-tools2]
+kind = "cascade"
+provider = "gemini"
+tools = 2
+
 [variants.claude-code-sonnet]
 kind = "claude-code"
 model = "claude-sonnet-5-5"

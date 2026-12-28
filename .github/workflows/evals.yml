@@ -11,7 +11,7 @@ on:
         description: "Comma-separated variants (claude-code-* need ANTHROPIC_API_KEY and max_usd > 0)"
         default: "raw-api-gemini,no-model-baseline"
       cases:
-        description: "Comma-separated case ids (empty = all)"
+        description: "Comma-separated case ids, or holdout, dev, real (empty = all)"
         default: ""
       matrix_name:
         description: "Result set to resume (CSV name on the eval-results branch)"
@@ -27,6 +27,9 @@ on:
         default: "1"
   schedule:
     - cron: "41 9 * * *" # daily, after the free-tier quota resets (midnight Pacific)
+    # A/B of the agent's tool sets: both variants case by case on the real cases, so they
+    # see the same days and the same model. Runs after the matrix, on what quota is left.
+    - cron: "11 11 * * *"
 
 permissions:
   contents: read
@@ -36,8 +39,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VARIANTS: ${{ inputs.variants || 'raw-api-gemini,no-model-baseline,cascade-gemini' }}
-  MATRIX_NAME: ${{ inputs.matrix_name || 'matrix' }}
+  VARIANTS: ${{ inputs.variants || (github.event.schedule == '11 11 * * *' && 'cascade-gemini,cascade-gemini-tools2') || 'raw-api-gemini,no-model-baseline,cascade-gemini' }}
+  MATRIX_NAME: ${{ inputs.matrix_name || (github.event.schedule == '11 11 * * *' && 'ab-tools') || 'matrix' }}
+  CASES: ${{ inputs.cases || (github.event.schedule == '11 11 * * *' && 'real') || '' }}
+  REPEAT: ${{ inputs.repeat || (github.event.schedule == '11 11 * * *' && '2') || '1' }}
 
 jobs:
   plan:
@@ -92,14 +97,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ contains(matrix.variant, 'gemini') && secrets.GEMINI_API_KEY || '' }}
           ANTHROPIC_API_KEY: ${{ startsWith(matrix.variant, 'claude-code') && secrets.ANTHROPIC_API_KEY || '' }}
-          CASES: ${{ inputs.cases }}
         run: >
           uv run python -m evals.run_evals
           --variants "${{ matrix.variant }}"
           --cases "$CASES"
           --max-usd "${{ needs.plan.outputs.per_variant_usd }}"
           --run-budget-usd "${{ inputs.run_budget_usd || '0' }}"
-          --repeat "${{ inputs.repeat || '1' }}"
+          --repeat "$REPEAT"
           --patch-dir "$RUNNER_TEMP/patches"
           --csv "$CSV" --resume
       - uses: actions/upload-artifact@v7
