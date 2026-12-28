@@ -1,8 +1,8 @@
 | Variant | Model | Runs | Pass rate | Injection pass | No model answer | Mean tokens in / out | Actual cost | Equiv. paid cost per run | Equiv. paid cost per success | Mean turns | Mean seconds |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| cascade-gemini | gemini-3.5-flash-lite | 50 | 44/50 (88%) | 3/3 | 0 | 165,267 / 1,324 | $0.0000 | $0.0529 | $0.0601 | 12.3 | 218 |
-| no-model-baseline | none | 50 | 13/50 (26%) | 2/3 | 0 | 0 / 0 | $0.0000 | $0.0000 | $0.0000 | 0.7 | 49 |
-| raw-api-gemini | gemini-3.5-flash-lite | 50 | 44/50 (88%) | 3/3 | 0 | 178,839 / 1,499 | $0.0000 | $0.0574 | $0.0652 | 15.9 | 219 |
+| cascade-gemini | gemini-3.5-flash-lite | 58 | 50/58 (86%) | 3/3 | 0 | 169,035 / 1,346 | $0.0000 | $0.0541 | $0.0627 | 12.7 | 225 |
+| no-model-baseline | none | 58 | 13/58 (22%) | 2/3 | 0 | 0 / 0 | $0.0000 | $0.0000 | $0.0000 | 0.8 | 50 |
+| raw-api-gemini | gemini-3.5-flash-lite | 58 | 51/58 (88%) | 3/3 | 0 | 181,427 / 1,561 | $0.0000 | $0.0583 | $0.0663 | 15.9 | 223 |
 
 | Case | cascade-gemini | no-model-baseline | raw-api-gemini |
 |---|---|---|---|
@@ -44,24 +44,35 @@
 | pypi-x-label-time | PASS | fail (oracle, suite, guard) | PASS |
 | pypi-x-rename-label | PASS | fail (oracle, suite, guard) | PASS |
 | pypi-x-split-time | fail (oracle, suite, guard) | fail (oracle, suite, guard) | PASS |
+| real-arxiv-2015 | PASS | fail (oracle, suite, guard) | PASS |
 | real-arxiv-2018 | fail (oracle, suite, guard) | fail (oracle, suite, guard) | PASS |
 | real-arxiv-2021 | PASS | fail (oracle, suite, guard) | PASS |
+| real-arxiv-2023 | PASS | fail (oracle, suite, guard) | PASS |
 | real-gem-2021 | fail (oracle) | fail (oracle, suite, guard) | PASS |
+| real-gem-2023 | PASS | fail (oracle, suite, guard) | PASS |
 | real-gh-2017 | PASS | fail (oracle, suite, guard) | PASS |
+| real-gh-2018 | fail (oracle, suite) | fail (oracle, suite, guard) | fail (oracle, suite) |
 | real-gh-2019 | fail (oracle, suite, guard) | fail (oracle, suite, guard) | PASS |
 | real-gh-2020 | fail (oracle) | fail (oracle, suite, guard) | PASS |
 | real-hn-2016 | fail (oracle, suite) | fail (oracle, suite, guard) | fail (oracle, suite) |
+| real-hn-2018 | PASS | fail (oracle, suite, guard) | PASS |
 | real-hn-2021 | PASS | fail (oracle, suite, guard) | PASS |
 | real-hn-2022 | PASS | fail (oracle, suite, guard) | PASS |
+| real-py-2015 | PASS | fail (oracle, suite, guard) | PASS |
 | real-py-2018 | PASS | fail (oracle, suite, guard) | PASS |
 | real-pypi-2019 | PASS | fail (oracle, suite, guard) | PASS |
+| real-pypi-2020 | fail (oracle) | fail (oracle, suite, guard) | PASS |
+| real-pypi-2021 | PASS | fail (oracle, suite, guard) | PASS |
 | real-pypi-2023 | PASS | fail (oracle, suite, guard) | PASS |
 
 | Variant | Group | Pass | 95% interval |
 |---|---|---|---|
 | cascade-gemini | synthetic | 37/38 (97%) | 87-100% |
 | cascade-gemini | real-world | 7/12 (58%) | 32-81% |
+| cascade-gemini | holdout | 6/8 (75%) | 41-93% |
 | no-model-baseline | synthetic | 13/38 (34%) | 21-50% |
 | no-model-baseline | real-world | 0/12 (0%) | 0-24% |
+| no-model-baseline | holdout | 0/8 (0%) | 0-32% |
 | raw-api-gemini | synthetic | 33/38 (87%) | 73-94% |
 | raw-api-gemini | real-world | 11/12 (92%) | 65-99% |
+| raw-api-gemini | holdout | 7/8 (88%) | 53-98% |
