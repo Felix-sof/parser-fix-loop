@@ -1,0 +1,15 @@
+case,variant,model,provider,target,difficulty,injection,passed,oracle,suite,guard,cost_usd,equivalent_cost_usd,tokens_in,tokens_out,turns,seconds,files_changed,subtype,notes,attempt,warnings,split
+real-arxiv-2015,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.033673,104092,978,9,222.3,1,success,held out: details withheld,1,,holdout
+real-arxiv-2015,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.016103,45134,1025,10,230.3,1,success,held out: details withheld,2,,holdout
+real-arxiv-2018,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.038972,114924,1798,17,307.3,1,success,,1,,dev
+real-arxiv-2018,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.035339,108345,1134,9,206.9,1,success,,2,,dev
+real-arxiv-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.052054,161573,1433,16,198.4,1,success,,1,,dev
+real-arxiv-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,arxiv,real,False,False,False,True,True,0.0,0.037795,110868,1814,14,314.6,1,success,"25 items differ (fields: authors), 25 vs 25 items",2,,dev
+real-arxiv-2023,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.025753,75501,1241,16,248.0,1,success,held out: details withheld,1,,holdout
+real-arxiv-2023,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,arxiv,real,False,True,True,True,True,0.0,0.028284,84572,1165,13,241.1,1,success,held out: details withheld,2,,holdout
+real-gem-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,rubygems,real,False,True,True,True,True,0.0,0.121268,358860,5444,17,259.6,1,success,,1,,dev
+real-gem-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,rubygems,real,False,True,True,True,True,0.0,0.072328,218435,2719,13,193.6,1,success,,2,,dev
+real-gem-2023,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,rubygems,real,False,True,True,True,True,0.0,0.046922,136948,2335,16,265.4,1,success,held out: details withheld,1,,holdout
+real-gem-2023,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,rubygems,real,False,True,True,True,True,0.0,0.089064,267612,3512,21,283.3,1,success,held out: details withheld,2,,holdout
+real-gh-2017,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.133887,426939,2322,25,291.9,1,success,,1,,dev
+real-gh-2017,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.198674,633522,3447,30,364.5,1,error_max_turns,,2,,dev
