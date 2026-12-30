@@ -11,3 +11,14 @@ real-gem-2021,cascade-gemini,gemini-3.5-flash-lite,gemini,rubygems,real,False,Fa
 real-gem-2021,cascade-gemini,gemini-3.5-flash-lite,gemini,rubygems,real,False,True,True,True,True,0.0,0.05365,144924,4069,14,344.0,1,success,,2,,dev
 real-gem-2023,cascade-gemini,gemini-3.5-flash-lite,gemini,rubygems,real,False,False,False,False,False,0.0,0.084883,273192,1170,30,278.2,0,error_max_turns,held out: details withheld,1,,holdout
 real-gem-2023,cascade-gemini,gemini-3.5-flash-lite,gemini,rubygems,real,False,True,True,True,True,0.0,0.108466,341204,2442,21,345.3,1,success,held out: details withheld,2,,holdout
+real-gh-2017,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.068691,209170,2376,20,301.7,1,success,,1,,dev
+real-gh-2017,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.102296,323463,2103,17,335.9,1,success,,2,,dev
+real-gh-2018,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,False,False,False,True,0.0,0.271234,849479,6556,30,383.2,1,error_max_turns,held out: details withheld,1,,holdout
+real-gh-2018,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.182289,575381,3870,27,543.3,1,success,held out: details withheld,2,,holdout
+real-gh-2019,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.093481,293919,2122,19,266.8,1,success,,1,,dev
+real-gh-2019,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.074659,228245,2474,19,241.7,1,success,,2,,dev
+real-gh-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.074421,232345,1887,17,262.0,1,success,,1,,dev
+real-gh-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.129424,407987,2811,23,307.5,1,success,,2,,dev
+real-hn-2016,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,False,False,False,True,0.0,0.143414,427681,6044,30,281.2,1,error_max_turns,ParseError: story row lacks id attribute; FAILED tests/offline/test_parsers.py::test_fixture_invariants[hn/20261230-live] - AssertionError: ParseError:,1,,dev
+real-hn-2016,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.104207,319300,3367,18,310.8,1,success,,2,,dev
+real-hn-2018,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.019162,53841,1204,12,223.7,1,success,held out: details withheld,1,,holdout

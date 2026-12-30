@@ -13,3 +13,17 @@ real-gem-2023,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,rubygems,real,F
 real-gem-2023,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,rubygems,real,False,True,True,True,True,0.0,0.089064,267612,3512,21,283.3,1,success,held out: details withheld,2,,holdout
 real-gh-2017,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.133887,426939,2322,25,291.9,1,success,,1,,dev
 real-gh-2017,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.198674,633522,3447,30,364.5,1,error_max_turns,,2,,dev
+real-gh-2018,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,False,False,False,True,0.0,0.144042,453157,3238,30,304.1,1,error_max_turns,held out: details withheld,1,,holdout
+real-gh-2018,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,False,False,True,True,0.0,0.198792,618283,5323,30,335.3,1,error_max_turns,held out: details withheld,2,,holdout
+real-gh-2019,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.054819,165106,2115,17,300.8,1,success,,1,,dev
+real-gh-2019,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.087757,270933,2591,22,362.0,1,success,,2,,dev
+real-gh-2020,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.137458,434009,2902,21,268.6,1,success,,1,,dev
+real-gh-2020,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,gh_trending,real,False,True,True,True,True,0.0,0.076015,237842,1865,15,252.0,1,success,,2,,dev
+real-hn-2016,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.093119,280905,3539,21,300.8,1,success,,1,,dev
+real-hn-2016,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.07687,237041,2303,16,299.0,1,success,,2,,dev
+real-hn-2018,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.03712,113434,1236,12,204.2,1,success,held out: details withheld,1,,holdout
+real-hn-2018,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.046167,143473,1250,13,225.6,1,success,held out: details withheld,2,,holdout
+real-hn-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.042571,131155,1290,13,176.5,1,success,,1,,dev
+real-hn-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.031501,94654,1242,13,182.9,1,success,,2,,dev
+real-hn-2022,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.032354,97723,1215,12,219.7,1,success,,1,,dev
+real-hn-2022,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.032818,99184,1225,12,249.2,1,success,,2,,dev

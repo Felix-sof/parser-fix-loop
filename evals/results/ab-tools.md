@@ -1,7 +1,7 @@
 | Variant | Model | Runs | Pass rate | Injection pass | No model answer | Mean tokens in / out | Actual cost | Equiv. paid cost per run | Equiv. paid cost per success | Mean turns | Mean seconds |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| cascade-gemini | gemini-3.5-flash-lite | 12 | 10/12 (83%) | 0/0 | 0 | 226,072 / 2,321 | $0.0000 | $0.0736 | $0.0883 | 20.0 | 290 |
-| cascade-gemini-tools2 | gemini-3.5-flash-lite | 14 | 13/14 (93%) | 0/0 | 0 | 203,380 / 2,169 | $0.0000 | $0.0664 | $0.0715 | 16.1 | 259 |
+| cascade-gemini | gemini-3.5-flash-lite | 23 | 19/23 (83%) | 0/0 | 0 | 288,421 / 2,725 | $0.0000 | $0.0933 | $0.1130 | 20.5 | 302 |
+| cascade-gemini-tools2 | gemini-3.5-flash-lite | 28 | 25/28 (89%) | 0/0 | 0 | 222,294 / 2,204 | $0.0000 | $0.0722 | $0.0809 | 16.9 | 261 |
 
 | Case | cascade-gemini | cascade-gemini-tools2 |
 |---|---|---|
@@ -11,16 +11,23 @@
 | real-arxiv-2023 | PASS | PASS |
 | real-gem-2021 | 1/2 | PASS |
 | real-gem-2023 | 1/2 | PASS |
-| real-gh-2017 | not run | PASS |
+| real-gh-2017 | PASS | PASS |
+| real-gh-2018 | 1/2 | fail (oracle) |
+| real-gh-2019 | PASS | PASS |
+| real-gh-2020 | PASS | PASS |
+| real-hn-2016 | 1/2 | PASS |
+| real-hn-2018 | PASS | PASS |
+| real-hn-2021 | not run | PASS |
+| real-hn-2022 | not run | PASS |
 
 | Variant | Group | Pass | 95% interval |
 |---|---|---|---|
-| cascade-gemini | real-world | 5/6 (83%) | 44-97% |
-| cascade-gemini | holdout | 5/6 (83%) | 44-97% |
-| cascade-gemini-tools2 | real-world | 7/8 (88%) | 53-98% |
-| cascade-gemini-tools2 | holdout | 6/6 (100%) | 61-100% |
+| cascade-gemini | real-world | 12/14 (86%) | 60-96% |
+| cascade-gemini | holdout | 7/9 (78%) | 45-94% |
+| cascade-gemini-tools2 | real-world | 17/18 (94%) | 74-99% |
+| cascade-gemini-tools2 | holdout | 8/10 (80%) | 49-94% |
 
 | Variant | Cases run more than once | Always pass | Never pass | Flaky | Flaky cases |
 |---|---|---|---|---|---|
-| cascade-gemini | 6 | 4 | 0 | 2 | real-gem-2021, real-gem-2023 |
-| cascade-gemini-tools2 | 7 | 6 | 0 | 1 | real-arxiv-2021 |
+| cascade-gemini | 11 | 7 | 0 | 4 | real-gem-2021, real-gem-2023, real-gh-2018, real-hn-2016 |
+| cascade-gemini-tools2 | 14 | 12 | 1 | 1 | real-arxiv-2021 |
