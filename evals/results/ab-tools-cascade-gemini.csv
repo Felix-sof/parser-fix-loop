@@ -22,3 +22,20 @@ real-gh-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,gh_trending,real,False,
 real-hn-2016,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,False,False,False,True,0.0,0.143414,427681,6044,30,281.2,1,error_max_turns,ParseError: story row lacks id attribute; FAILED tests/offline/test_parsers.py::test_fixture_invariants[hn/20261230-live] - AssertionError: ParseError:,1,,dev
 real-hn-2016,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.104207,319300,3367,18,310.8,1,success,,2,,dev
 real-hn-2018,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.019162,53841,1204,12,223.7,1,success,held out: details withheld,1,,holdout
+real-hn-2018,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.058728,184152,1393,17,258.0,1,success,held out: details withheld,2,,holdout
+real-hn-2021,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.015004,40980,1084,9,156.2,1,success,,1,,dev
+real-hn-2021,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,False,False,False,False,0.0,0.099684,322440,1181,30,278.5,0,error_max_turns,ParseError: story row 27347818 lacks rank or title link; no change to parser code; FAILED tests/offline/test_parsers.py::test_fixture_invariants[hn/20261231-live] - AssertionError: ParseError:,2,,dev
+real-hn-2022,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.023322,68572,1100,11,224.8,1,success,,1,,dev
+real-hn-2022,cascade-gemini,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.033312,102016,1083,10,218.7,1,success,,2,,dev
+real-py-2015,cascade-gemini,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.034626,105669,1170,12,224.0,1,success,held out: details withheld,1,,holdout
+real-py-2015,cascade-gemini,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.032614,99322,1127,12,225.9,1,success,held out: details withheld,2,,holdout
+real-py-2018,cascade-gemini,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.018649,54012,978,8,148.8,1,success,,1,,dev
+real-py-2018,cascade-gemini,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.018686,53960,999,8,150.9,1,success,,2,,dev
+real-pypi-2019,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.05798,185076,983,14,234.2,1,success,,1,,dev
+real-pypi-2019,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.038528,120784,917,13,229.4,1,success,,2,,dev
+real-pypi-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.031411,97954,810,11,215.1,1,success,held out: details withheld,1,,holdout
+real-pypi-2020,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.052029,161890,1385,13,280.8,1,success,held out: details withheld,2,,holdout
+real-pypi-2021,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.0372,116610,887,13,231.9,1,success,held out: details withheld,1,,holdout
+real-pypi-2021,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,False,False,True,True,0.0,0.041951,127494,1481,13,279.3,1,success,held out: details withheld,2,,holdout
+real-pypi-2023,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.024136,73135,878,11,218.0,1,success,,1,,dev
+real-pypi-2023,cascade-gemini,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.024246,73195,915,11,219.0,1,success,,2,,dev

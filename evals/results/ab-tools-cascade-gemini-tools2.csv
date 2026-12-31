@@ -27,3 +27,15 @@ real-hn-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,Tr
 real-hn-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.031501,94654,1242,13,182.9,1,success,,2,,dev
 real-hn-2022,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.032354,97723,1215,12,219.7,1,success,,1,,dev
 real-hn-2022,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,hn,real,False,True,True,True,True,0.0,0.032818,99184,1225,12,249.2,1,success,,2,,dev
+real-py-2015,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.0144,39418,1030,8,151.6,1,success,held out: details withheld,1,,holdout
+real-py-2015,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.018138,51818,1037,9,156.8,1,success,held out: details withheld,2,,holdout
+real-py-2018,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.018114,50754,1155,14,185.1,1,success,,1,,dev
+real-py-2018,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,python_releases,real,False,True,True,True,True,0.0,0.033373,102027,1106,12,223.5,1,success,,2,,dev
+real-pypi-2019,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,pypi,real,False,False,False,True,True,0.0,0.023827,68524,1308,12,233.2,1,success,"1 items differ (fields: summary), 1 vs 1 items",1,,dev
+real-pypi-2019,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,pypi,real,False,False,False,True,True,0.0,0.033532,102631,1097,15,191.9,1,success,"1 items differ (fields: summary), 1 vs 1 items",2,,dev
+real-pypi-2020,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.026585,81332,874,11,225.5,1,success,held out: details withheld,1,,holdout
+real-pypi-2020,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,pypi,real,False,False,False,True,True,0.0,0.029486,86545,1409,14,238.0,1,success,held out: details withheld,2,,holdout
+real-pypi-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,pypi,real,False,False,False,True,True,0.0,0.030385,92259,1083,17,255.8,1,success,held out: details withheld,1,,holdout
+real-pypi-2021,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.020104,56747,1232,18,208.5,1,success,held out: details withheld,2,,holdout
+real-pypi-2023,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,pypi,real,False,True,True,True,True,0.0,0.021052,60924,1110,17,264.2,1,success,,1,,dev
+real-pypi-2023,cascade-gemini-tools2,gemini-3.5-flash-lite,gemini,pypi,real,False,False,False,True,True,0.0,0.013598,38094,868,9,105.7,1,success,"1 items differ (fields: summary), 1 vs 1 items",2,,dev
